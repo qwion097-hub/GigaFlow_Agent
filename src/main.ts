@@ -42,13 +42,18 @@ bot.on("callback_query:data", async (ctx) => {
 bot.on("message", async (ctx) => {
   const user = ctx.from.id;
   const msg = ctx.message;
-  const text = msg.text?.trim() ?? "";
+  const text = msg.text === "/start demo" ? "/demo" : msg.text?.trim() ?? "";
+  const local = !process.env.GIGACHAT_AUTH_KEY;
+  if (local && text === "/start")
+    return ctx.reply("GigaFlow · локальное демо\n/demo — пример профиля\n/task Позвонить Антону — добавить задачу\n/memory — мои записи");
   if (text.startsWith("/start"))
     return ctx.reply(
       "GigaFlow · тестовая версия\n/demo — вымышленный профиль. /memory — записи. Отправьте голосовое до минуты, фото чека или /task с задачей. Для обработки используем сервисы Сбера. Используйте тестовые данные.",
     );
   if (text === "/demo" || text === "/clear") {
     db.profile(user, text === "/demo");
+    if (local && text === "/demo")
+      return ctx.reply("GigaFlow · локальное демо с вымышленными данными. Сервисы Сбера пока отключены.\nСпросите «Что обещал Антон?» или «Сколько я потратил?»\n/task Позвонить Антону — добавить задачу\n/memory — посмотреть записи\n/clear — скрыть демо");
     return ctx.reply(
       text === "/demo"
         ? "Демо включено. Спросите «Что обещал Антон?» или «Сколько я потратил?»\n/deep Стоит ли нанимать дизайнера?\n/draw Северное сияние\n/clear — скрыть демо"
@@ -60,6 +65,13 @@ bot.on("message", async (ctx) => {
     return ctx.reply(memory.slice(0, 4000) || "Пока пусто. Попробуйте /demo");
   if (!admins.includes(String(user)) && !db.quota(user))
     return ctx.reply("40 запросов за день. Попробуйте завтра.");
+  if (local && !text.startsWith("/task ")) {
+    if (memory.startsWith("Дизайнер Антон")) {
+      if (/антон|дизайнер/i.test(text)) return ctx.reply("Антон пришлёт два макета к пятнице. Бюджет 18 000 ₽.");
+      if (/трат|расход/i.test(text)) return ctx.reply("В демо за неделю 1 550 ₽. Кофе 350 ₽ и такси 1 200 ₽.");
+    }
+    return ctx.reply("Пока доступно локальное демо. Попробуйте /demo, /task или /memory.");
+  }
   if (text.startsWith("/draw "))
     return ctx.replyWithPhoto(
       new InputFile(await picture(text.slice(6)), "art.png"),
@@ -85,7 +97,7 @@ bot.on("message", async (ctx) => {
       else photo = bytes;
     }
     const id = user + "-" + msg.message_id;
-    const content = db.draft(user, id, await extract(input, photo));
+    const content = db.draft(user, id, local ? { tasks: [input.slice(0, 160)], expenses: [] } : await extract(input, photo));
     if (!content)
       return ctx.reply(
         "Не удалось выделить задачи или траты. Уточните формулировку.",
@@ -117,4 +129,4 @@ bot.catch(async ({ ctx }) => {
     .catch(() => {});
 });
 if (process.env.SPEAKER_SECRET) speaker(process.env.SPEAKER_SECRET);
-await bot.start();
+await bot.start({ onStart: () => console.log("Polling started") });
