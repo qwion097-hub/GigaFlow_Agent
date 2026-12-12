@@ -1,0 +1,15 @@
+[Unit]
+Description=GigaFlow Telegram
+After=network-online.target
+
+[Service]
+User=gigaflow
+WorkingDirectory=/opt/gigaflow
+EnvironmentFile=/opt/gigaflow/.env
+ExecStart=/usr/bin/node src/main.ts
+Restart=on-failure
+RestartSec=10
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

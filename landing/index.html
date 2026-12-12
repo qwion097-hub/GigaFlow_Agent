@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>GigaFlow — личный помощник в Telegram</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      background: #f6f7ef;
+      color: #122d27;
+      font:
+        17px/1.5 Arial,
+        sans-serif;
+      max-width: 1320px;
+      padding: 0 5%;
+    }
+    header,
+    nav,
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    header {
+      padding: 26px 0;
+      border-bottom: 1px solid #ccd5ca;
+    }
+    strong {
+      font-size: 26px;
+      letter-spacing: -1px;
+    }
+    strong:before {
+      content: "✳";
+      color: #008655;
+      margin-right: 8px;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6%;
+      align-items: center;
+      padding: 7% 0;
+    }
+    h1 {
+      font-size: clamp(54px, 6.6vw, 102px);
+      letter-spacing: -0.072em;
+      line-height: 0.98;
+      margin: 24px 0;
+    }
+    p {
+      max-width: 460px;
+      color: #425950;
+      font-size: 20px;
+    }
+    small {
+      font: 13px monospace;
+      letter-spacing: 1px;
+    }
+    #cta {
+      display: inline-block;
+      background: #123d32;
+      color: white;
+      padding: 16px 26px;
+      border-radius: 32px;
+      margin-top: 18px;
+    }
+    aside {
+      background:
+        radial-gradient(ellipse at 86% 20%, #cfff77, transparent 55%),
+        linear-gradient(140deg, #16ae83, #004945);
+      border-radius: 36px;
+      padding: 9% 7%;
+      position: relative;
+      overflow: hidden;
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    article {
+      position: relative;
+      background: #fffffff5;
+      border-radius: 25px;
+      padding: 7%;
+      box-shadow: 0 30px 60px #00342c40;
+    }
+    button {
+      border: none;
+      background: #eef2ec;
+      color: inherit;
+      font: inherit;
+      font-size: 14px;
+      padding: 10px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+    }
+    button[aria-pressed="true"] {
+      background: #163c32;
+      color: white;
+    }
+    nav {
+      justify-content: start;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #q,
+    #a {
+      padding: 15px 19px;
+      white-space: pre-line;
+      border-radius: 20px;
+      margin-top: 24px;
+    }
+    #q {
+      margin-left: 13%;
+      background: #c9f894;
+      border-bottom-right-radius: 4px;
+    }
+    #a {
+      background: #edf1eb;
+      margin-right: 5%;
+      border-bottom-left-radius: 4px;
+      min-height: 145px;
+    }
+    #service {
+      display: block;
+      color: #12654d;
+      margin-top: 20px;
+    }
+    footer {
+      border-top: 1px solid #ccd5ca;
+      padding: 25px 0;
+      flex-wrap: wrap;
+    }
+    footer span {
+      font-size: 15px;
+    }
+    @media (max-width: 820px) {
+      main {
+        display: block;
+      }
+      aside {
+        margin-top: 36px;
+      }
+      header a {
+        font-size: 14px;
+      }
+      article {
+        padding: 5%;
+      }
+      button {
+        padding: 9px;
+      }
+      p {
+        font-size: 18px;
+      }
+    }
+  </style>
+  <header>
+    <strong>GigaFlow</strong
+    ><a href="https://github.com/qwion097-hub/GigaFlow_Agent">GitHub ↗</a>
+  </header>
+  <main>
+    <section>
+      <small>ТЕСТОВЫЙ БОТ · TELEGRAM</small>
+      <h1>Сказали.<br />Записали.<br />Вспомнили.</h1>
+      <p>
+        Наговорите планы по дороге домой. GigaFlow выделит задачи, запомнит
+        расходы и напомнит, что обещал подрядчик.
+      </p>
+      <a id="cta" href="#examples">Посмотреть примеры ↓</a>
+    </section>
+    <aside id="examples">
+      <canvas width="700" height="700"></canvas>
+      <article>
+        <nav></nav>
+        <div aria-live="polite">
+          <div id="q"></div>
+          <div id="a"></div>
+          <small id="service"></small>
+        </div>
+      </article>
+    </aside>
+  </main>
+  <footer>
+    <span><b>SaluteSpeech</b> · голос и озвучка</span
+    ><span><b>GigaChat</b> · задачи и память</span
+    ><span><b>Kandinsky</b> · иллюстрации по /draw</span>
+  </footer>
+  <script>
+    const samples = [
+      [
+        "Голос",
+        "Завтра в десять созвон с Антоном, ещё надо забрать макеты в пятницу.",
+        "Сохранить две задачи?\n\n○   Завтра, 10:00 — созвон с Антоном\n○   В пятницу — забрать макеты",
+        "SaluteSpeech + GigaChat",
+      ],
+      [
+        "Память",
+        "Что обещал Антон?",
+        "К пятнице Антон пришлёт два макета. На дизайн вы заложили 18 000 ₽.",
+        "GigaChat · память",
+      ],
+      [
+        "Чек",
+        "Фото чека из кофейни",
+        "Кофейня · 350 ₽\n\nЗаписать в расходы?",
+        "GigaChat · анализ фото",
+      ],
+      [
+        "/deep",
+        "Стоит ли нанимать ещё одного дизайнера?",
+        "Дождитесь пятницы. Если макеты задержатся, отдайте второму дизайнеру одну задачу и сравните сроки и затраты.",
+        "GigaChat · разбор решения",
+      ],
+    ];
+    const el = (s) => document.querySelector(s);
+    samples.forEach(([label, q, a, service], i) => {
+      const b = document.createElement("button");
+      b.textContent = label;
+      b.onclick = () => {
+        document
+          .querySelectorAll("button")
+          .forEach((t) => t.setAttribute("aria-pressed", String(t === b)));
+        el("#q").textContent = q;
+        el("#a").textContent = a;
+        el("#service").textContent = service;
+      };
+      el("nav").append(b);
+      if (!i) b.click();
+    });
+    const pen = el("canvas").getContext("2d");
+    pen.strokeStyle = "#ffffff65";
+    for (let i = 0; i < 60; i++) {
+      pen.beginPath();
+      pen.moveTo(-20, 200 + i * 9);
+      pen.bezierCurveTo(280, 900 + i * 2, 400, -470 + i * 14, 760, 190 + i * 9);
+      pen.stroke();
+    }
+  </script>
+</html>

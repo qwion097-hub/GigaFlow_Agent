@@ -1,0 +1,23 @@
+{
+  "name": "gigaflow",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "test": "node --test test/*.test.ts",
+    "smoke": "npm test",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node --env-file-if-exists=.env scripts/site.mjs"
+  },
+  "dependencies": {
+    "grammy": "^1.37.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.2"
+  }
+}
