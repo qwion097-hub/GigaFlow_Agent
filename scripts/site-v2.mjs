@@ -30,7 +30,7 @@ a{color:inherit;text-decoration:none}
 .brand .mark{display:block}
 .nav-links{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:17px;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
-.nav-gh{border:1px solid var(--border2);border-radius:10px;padding:9px 17px;font-size:16px;color:var(--text)}
+.nav-gh{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);border-radius:10px;padding:9px 17px;font-size:16px;color:var(--text)}
 .lang{font-size:16px;color:var(--muted)}
 .lang:hover{color:var(--text)}
 /* hero */
@@ -43,7 +43,7 @@ h1{font-size:clamp(42px,4.7vw,58px);line-height:1.1;font-weight:600;letter-spaci
 h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);max-width:840px;font-size:23.5px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
-.btn{border-radius:12px;padding:16px 28px;font-size:19px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--text);background:var(--card)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:16px 28px;font-size:19px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--text);background:var(--card)}
 .btn:hover{border-color:var(--border2);background:var(--card2)}
 .btn.primary{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box}
 /* terminal */
@@ -85,8 +85,10 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 .ink-frame>.ink-card{flex:1}
 .ink-card{background:linear-gradient(180deg,var(--ink-raise),var(--ink-card));border:1px solid var(--ink-line);border-radius:10px;padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;gap:16px;transition:border-color .3s,box-shadow .35s}
 .ink-card:hover{border-color:var(--ink-line2);box-shadow:var(--ink-shadow)}
-.ink-card h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.ink-card p{font-size:17px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
+.ink-card h3{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.ink-card p{font-size:18px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
+.ink-brand{display:inline-flex;flex:none;color:var(--ink-soft)}
+.ink-brand svg{display:block}
 .ink-card>div:last-child{margin-top:auto}
 .ink-diagram{width:100%;height:auto;overflow:visible;display:block}
 .ink-wide-copy{display:grid;grid-template-columns:1fr;gap:18px}
@@ -140,6 +142,8 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 /* footer */
 footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 .f-in{display:flex;gap:34px;flex-wrap:wrap;align-items:center}
+.f-in a{display:inline-flex;align-items:center;gap:8px}
+.gh-ic{display:block;flex:none}
 .f-in .brand{font-size:16px}
 .f-note{margin-top:22px;font-family:var(--mono);font-size:15px;line-height:1.7}
 .f-note a{color:var(--muted)}
@@ -223,7 +227,9 @@ function diagram(lang) {
       <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
     </svg>
     <circle cx="${x + 8}" cy="${y + 8}" r="2.4" fill="${live ? "#22c55e" : "var(--ink-faint)"}" stroke="var(--ink-paper)" stroke-width="1.1"${live ? ' class="ink-presence"' : ""}/></g>`;
-  const team = [[58, 38, "A"], [104, 22, "M"], [150, 40, "K"], [46, 92, "D"], [146, 114, "S"]];
+  const tgLogo = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.4-.1-.6-.6-.2L6.1 12.3.9 10.6c-1.1-.4-1.1-1.1.2-1.6L20.6 2c.9-.3 1.7.2 1.3 2.3z"/></svg>`;
+  const gcLogo = (size, id) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="gcg${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcg${id})"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg>`;
+  const team = [[104, 16], [155, 53], [136, 114], [72, 114], [53, 53]];
   const L1 = "M117,67 C196,67 210,100 262,100";
   const L2 = "M117,73 C186,73 206,120 262,120";
   const R1 = "M378,100 C412,100 418,86 450,86";
@@ -279,7 +285,7 @@ function diagram(lang) {
               <rect x="-4" y="-4" width="124" height="52" rx="8" fill="none" stroke="var(--ink-line)"/>
               <rect width="116" height="44" rx="6" class="ink-node" style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"/>
               <g transform="translate(13,14)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
-              <text x="36" y="26" font-size="10" letter-spacing="1.4" font-weight="600" fill="var(--ink-soft)" ${mono}>GIGAFLOW</text>
+              <text x="36" y="26" font-size="11" letter-spacing="1.2" font-weight="600" fill="var(--ink-soft)" ${mono}>GIGAFLOW</text>
               <path d="M100 18l4 4-4 4" fill="none" stroke="var(--ink-muted)" stroke-width="1.3"/>
             </g>
             <g class="ink-stack">
@@ -288,7 +294,7 @@ function diagram(lang) {
               <g transform="translate(450,40)">
                 <g class="ink-sheet">
                   <rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
-                  <text x="10" y="16" font-size="7.5" fill="var(--ink-muted)" ${mono}>CORE.md</text>
+                  <text x="10" y="16" font-size="9" fill="var(--ink-muted)" ${mono}>CORE.md</text>
                   <rect x="10" y="24" width="64" height="5" rx="1" fill="var(--ink-ink)" opacity=".75"/>
                   <rect x="10" y="33" width="92" height="3" rx="1" fill="var(--ink-line2)"/>
                   <rect x="10" y="39" width="80" height="3" rx="1" fill="var(--ink-line2)"/>
@@ -299,7 +305,7 @@ function diagram(lang) {
             </g>
           </svg>
           <div class="ink-wide-copy">
-            <div><h3>${s.c1}</h3><p>${s.p1}</p></div>
+            <div><h3><span class="ink-brand">${tgLogo}</span><span>${s.c1}</span></h3><p>${s.p1}</p></div>
             <div><h3>${s.c2}</h3><p>${s.p2}</p></div>
           </div>
         </div>
@@ -312,16 +318,16 @@ function diagram(lang) {
             ${tiles.map(([x, y]) => `<path d="${tpath(x, y)}" class="ink-flow" data-side="tool"/>`).join("")}
             <g transform="translate(133,58)">
               <rect width="34" height="34" rx="7" class="ink-node" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>
-              <g transform="translate(8,8)" style="color:var(--ink-ink)">${mark(0, 0, 18)}</g>
+              <g transform="translate(8,8)">${gcLogo(18, "hub")}</g>
             </g>
             ${tiles.map(([x, y, letter, label], i) => `<g class="ink-tool" tabindex="0" data-label="${label}">
                 <rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(${x},${y})" style="color:var(--ink-ink)">${glyph(i)}</g>
-                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 21 : y + 28}" text-anchor="middle" font-size="8" fill="var(--ink-muted)" ${mono}>${label}</text>
+                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 21 : y + 28}" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)" ${mono}>${label}</text>
               </g>`).join("")}
-            <text class="ink-status" x="150" y="112" text-anchor="middle" font-size="7.5" fill="var(--ink-faint)" ${mono}>${s.idle}</text>
+            <text class="ink-status" x="150" y="112" text-anchor="middle" font-size="9" fill="var(--ink-faint)" ${mono}>${s.idle}</text>
           </svg>
-          <div><h3>${s.c3}</h3><p>${s.p3}</p></div>
+          <div><h3><span class="ink-brand">${gcLogo(20, "c3")}</span><span>${s.c3}</span></h3><p>${s.p3}</p></div>
         </div>
       </div>
 
@@ -339,14 +345,14 @@ function diagram(lang) {
             <path d="${carea}" fill="url(#inkArea)"/>
             <path d="${cline}" fill="none" stroke="var(--ink-ink)" stroke-width="1.5" opacity=".85"/>
             <line x1="14" x2="286" y1="${cpad}" y2="${cpad}" stroke="var(--ink-line2)" stroke-dasharray="3 4"/>
-            <text x="286" y="${cpad - 4}" text-anchor="end" font-size="7.5" fill="var(--ink-faint)" ${mono}>${s.limit}</text>
+            <text x="286" y="${cpad - 4}" text-anchor="end" font-size="9" fill="var(--ink-faint)" ${mono}>${s.limit}</text>
             <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.2" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
             <g class="ink-cursor">
               <line class="ink-cur-line" x1="${last[0].toFixed(1)}" x2="${last[0].toFixed(1)}" y1="8" y2="${chh - cpad}" stroke="var(--ink-ink)" stroke-opacity=".35"/>
               <circle class="ink-cur-dot" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.4" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
               <g class="ink-cur-label" transform="translate(${last[0].toFixed(1)},${(last[1] - 12).toFixed(1)})">
                 <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ink-inv)"/>
-                <text x="0" y="-1" text-anchor="middle" font-size="7.5" fill="var(--ink-inv-ink)" ${mono}>${vals[vals.length - 1]} / 100</text>
+                <text x="0" y="-1" text-anchor="middle" font-size="9" fill="var(--ink-inv-ink)" ${mono}>${vals[vals.length - 1]} / 100</text>
               </g>
             </g>
           </svg>
@@ -362,6 +368,7 @@ function page(lang) {
   // EN живёт в /en/, RU в /ru/; корень — языковой гейт. Ассеты у обеих на уровень выше.
   const A = "../";
   const other = ru ? "../en/" : "../ru/";
+  const GH = `<svg class="gh-ic" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>`;
   const t = ru ? {
     nav: ["Возможности", "Память", "Клуб", "Установка"],
     badge: "портфолио-проект · работает на GigaChat",
@@ -492,14 +499,14 @@ function page(lang) {
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="#">${MARK}<span>GIGAFLOW</span></a>
-  <nav class="nav-links">${navLinks}<a class="lang keep" href="${other}" onclick="try{localStorage.setItem('gf-lang','${ru ? "en" : "ru"}')}catch(e){}">${ru ? "EN" : "RU"}</a><a class="nav-gh keep" href="${REPO}" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="nav-links">${navLinks}<a class="lang keep" href="${other}" onclick="try{localStorage.setItem('gf-lang','${ru ? "en" : "ru"}')}catch(e){}">${ru ? "EN" : "RU"}</a><a class="nav-gh keep" href="${REPO}" target="_blank" rel="noopener">${GH}GitHub</a></nav>
 </div></header>
 
 <main>
 <section class="hero" style="border-bottom:1px solid var(--border)"><div class="wrap hero-in">
   <h1>${t.h1}</h1>
   <p class="sub">${t.sub}</p>
-  <div class="cta"><a class="btn primary" href="#install">${t.cta1}</a><a class="btn" href="${REPO}" target="_blank" rel="noopener">${t.cta2}</a></div>
+  <div class="cta"><a class="btn primary" href="#install">${t.cta1}</a><a class="btn" href="${REPO}" target="_blank" rel="noopener">${GH}${t.cta2}</a></div>
   <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span><button class="copy" data-copy="${curl}">copy</button></div><pre><span class="p">$</span> ${curl}</pre></div>
 </div></section>
 
@@ -541,7 +548,7 @@ function page(lang) {
 </main>
 
 <footer><div class="wrap">
-  <div class="f-in"><a class="brand" href="#">${MARK}<span>GIGAFLOW</span></a><a href="${REPO}" target="_blank" rel="noopener">GitHub</a><a href="#install">${t.k_install}</a><a class="lang" href="${other}" onclick="try{localStorage.setItem('gf-lang','${ru ? "en" : "ru"}')}catch(e){}">${ru ? "EN" : "RU"}</a></div>
+  <div class="f-in"><a class="brand" href="#">${MARK}<span>GIGAFLOW</span></a><a href="${REPO}" target="_blank" rel="noopener">${GH}GitHub</a><a href="#install">${t.k_install}</a><a class="lang" href="${other}" onclick="try{localStorage.setItem('gf-lang','${ru ? "en" : "ru"}')}catch(e){}">${ru ? "EN" : "RU"}</a></div>
   <p class="f-note">${t.f_note}</p>
 </div></footer>
 <script>document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})}));

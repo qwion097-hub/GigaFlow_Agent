@@ -35,7 +35,7 @@ a{color:inherit;text-decoration:none}
 .brand .mark{display:block}
 .nav-links{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:17px;color:var(--muted)}
 .nav-links a:hover{color:var(--text)}
-.nav-gh{border:1px solid var(--border2);border-radius:10px;padding:9px 17px;font-size:16px;color:var(--text)}
+.nav-gh{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);border-radius:10px;padding:9px 17px;font-size:16px;color:var(--text)}
 .lang{font-size:16px;color:var(--muted)}
 .lang:hover{color:var(--text)}
 /* hero */
@@ -48,7 +48,7 @@ h1{font-size:clamp(42px,4.7vw,58px);line-height:1.1;font-weight:600;letter-spaci
 h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);max-width:840px;font-size:23.5px}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
-.btn{border-radius:12px;padding:16px 28px;font-size:19px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--text);background:var(--card)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:16px 28px;font-size:19px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--text);background:var(--card)}
 .btn:hover{border-color:var(--border2);background:var(--card2)}
 .btn.primary{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box}
 /* terminal */
@@ -90,8 +90,10 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 .ink-frame>.ink-card{flex:1}
 .ink-card{background:linear-gradient(180deg,var(--ink-raise),var(--ink-card));border:1px solid var(--ink-line);border-radius:10px;padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;gap:16px;transition:border-color .3s,box-shadow .35s}
 .ink-card:hover{border-color:var(--ink-line2);box-shadow:var(--ink-shadow)}
-.ink-card h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
-.ink-card p{font-size:17px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
+.ink-card h3{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.ink-card p{font-size:18px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
+.ink-brand{display:inline-flex;flex:none;color:var(--ink-soft)}
+.ink-brand svg{display:block}
 .ink-card>div:last-child{margin-top:auto}
 .ink-diagram{width:100%;height:auto;overflow:visible;display:block}
 .ink-wide-copy{display:grid;grid-template-columns:1fr;gap:18px}
@@ -145,6 +147,8 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 /* footer */
 footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 .f-in{display:flex;gap:34px;flex-wrap:wrap;align-items:center}
+.f-in a{display:inline-flex;align-items:center;gap:8px}
+.gh-ic{display:block;flex:none}
 .f-in .brand{font-size:16px}
 .f-note{margin-top:22px;font-family:var(--mono);font-size:15px;line-height:1.7}
 .f-note a{color:var(--muted)}
@@ -153,14 +157,14 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="#"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a>
-  <nav class="nav-links"><a href="#features">Возможности</a><a href="#memory">Память</a><a href="#club">Клуб</a><a href="#install">Установка</a><a class="lang keep" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="nav-links"><a href="#features">Возможности</a><a href="#memory">Память</a><a href="#club">Клуб</a><a href="#install">Установка</a><a class="lang keep" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
 
 <main>
 <section class="hero" style="border-bottom:1px solid var(--border)"><div class="wrap hero-in">
   <h1>Личный ИИ-ассистент в Telegram,<br>на моделях <em>GigaChat</em></h1>
   <p class="sub">Голосовые, фото и пересланные посты становятся markdown-карточками в твоём Obsidian-хранилище. Клуб на один общий ключ: у каждого своя память и дневные лимиты. Всё — на своём VPS.</p>
-  <div class="cta"><a class="btn primary" href="#install">Установить за 5 минут</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener">Код на GitHub</a></div>
+  <div class="cta"><a class="btn primary" href="#install">Установить за 5 минут</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Код на GitHub</a></div>
   <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash">copy</button></div><pre><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash</pre></div>
 </div></section>
 
@@ -191,12 +195,12 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
             <rect width="640" height="190" fill="url(#inkGlow)"/>
             <g class="ink-team">
               <rect x="14" y="4" width="180" height="142" fill="transparent"/>
-              <line x1="58" y1="38" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="104" y1="22" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="150" y1="40" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="46" y1="92" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="146" y1="114" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>
+              <line x1="104" y1="16" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="155" y1="53" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="136" y1="114" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="72" y1="114" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="53" y1="53" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>
               <g transform="translate(91,57)">
                 <rect width="26" height="26" rx="5" class="ink-node"/>
                 <g transform="translate(5,5)" style="color:var(--ink-ink)"><g transform="translate(0,0) scale(0.1667)" fill="currentColor"><path d="M22 72 L42 26 h15 L37 72 Z"/><path d="M60 72 L74 40 h15 L75 72 Z"/><circle cx="76" cy="26" r="7"/></g></g>
               </g>
-              <g class="ink-av"><svg x="47" y="27" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+              <g class="ink-av"><svg x="93" y="5" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc0"><circle cx="11" cy="11" r="11"/></clipPath></defs>
       <g clip-path="url(#inkptc0)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d6d2"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
       <rect width="64" height="64" fill="url(#inkpt0)"/>
@@ -218,7 +222,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
     </svg></g>
       <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
     </svg>
-    <circle cx="66" cy="46" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="93" y="11" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+    <circle cx="112" cy="24" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="144" y="42" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc1"><circle cx="11" cy="11" r="11"/></clipPath></defs>
       <g clip-path="url(#inkptc1)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e3df"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
       <rect width="64" height="64" fill="url(#inkpt1)"/>
@@ -240,7 +244,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
     </svg></g>
       <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
     </svg>
-    <circle cx="112" cy="30" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="139" y="29" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+    <circle cx="163" cy="61" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="125" y="103" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc2"><circle cx="11" cy="11" r="11"/></clipPath></defs>
       <g clip-path="url(#inkptc2)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
       <rect width="64" height="64" fill="url(#inkpt2)"/>
@@ -262,7 +266,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
     </svg></g>
       <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
     </svg>
-    <circle cx="158" cy="48" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="35" y="81" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+    <circle cx="144" cy="122" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="61" y="103" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc3"><circle cx="11" cy="11" r="11"/></clipPath></defs>
       <g clip-path="url(#inkptc3)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dedbd6"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
       <rect width="64" height="64" fill="url(#inkpt3)"/>
@@ -284,7 +288,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
     </svg></g>
       <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
     </svg>
-    <circle cx="54" cy="100" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="135" y="103" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+    <circle cx="80" cy="122" r="2.4" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="42" y="42" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc4"><circle cx="11" cy="11" r="11"/></clipPath></defs>
       <g clip-path="url(#inkptc4)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3d0cb"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
       <rect width="64" height="64" fill="url(#inkpt4)"/>
@@ -306,7 +310,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
     </svg></g>
       <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
     </svg>
-    <circle cx="154" cy="122" r="2.4" fill="var(--ink-faint)" stroke="var(--ink-paper)" stroke-width="1.1"/></g>
+    <circle cx="61" cy="61" r="2.4" fill="var(--ink-faint)" stroke="var(--ink-paper)" stroke-width="1.1"/></g>
             </g>
             <path d="M117,67 C196,67 210,100 262,100" class="ink-flow" data-side="left"/>
             <path d="M117,73 C186,73 206,120 262,120" class="ink-flow ink-dash" data-side="left"/>
@@ -320,7 +324,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
               <rect x="-4" y="-4" width="124" height="52" rx="8" fill="none" stroke="var(--ink-line)"/>
               <rect width="116" height="44" rx="6" class="ink-node" style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"/>
               <g transform="translate(13,14)" style="color:var(--ink-ink)"><g transform="translate(0,0) scale(0.1667)" fill="currentColor"><path d="M22 72 L42 26 h15 L37 72 Z"/><path d="M60 72 L74 40 h15 L75 72 Z"/><circle cx="76" cy="26" r="7"/></g></g>
-              <text x="36" y="26" font-size="10" letter-spacing="1.4" font-weight="600" fill="var(--ink-soft)" font-family="var(--ink-mono)">GIGAFLOW</text>
+              <text x="36" y="26" font-size="11" letter-spacing="1.2" font-weight="600" fill="var(--ink-soft)" font-family="var(--ink-mono)">GIGAFLOW</text>
               <path d="M100 18l4 4-4 4" fill="none" stroke="var(--ink-muted)" stroke-width="1.3"/>
             </g>
             <g class="ink-stack">
@@ -329,7 +333,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
               <g transform="translate(450,40)">
                 <g class="ink-sheet">
                   <rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
-                  <text x="10" y="16" font-size="7.5" fill="var(--ink-muted)" font-family="var(--ink-mono)">CORE.md</text>
+                  <text x="10" y="16" font-size="9" fill="var(--ink-muted)" font-family="var(--ink-mono)">CORE.md</text>
                   <rect x="10" y="24" width="64" height="5" rx="1" fill="var(--ink-ink)" opacity=".75"/>
                   <rect x="10" y="33" width="92" height="3" rx="1" fill="var(--ink-line2)"/>
                   <rect x="10" y="39" width="80" height="3" rx="1" fill="var(--ink-line2)"/>
@@ -340,7 +344,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
             </g>
           </svg>
           <div class="ink-wide-copy">
-            <div><h3>Клуб в Telegram</h3><p>Сообщение → мост → агент. У каждого участника свой vault и дневные лимиты.</p></div>
+            <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.4-.1-.6-.6-.2L6.1 12.3.9 10.6c-1.1-.4-1.1-1.1.2-1.6L20.6 2c.9-.3 1.7.2 1.3 2.3z"/></svg></span><span>Клуб в Telegram</span></h3><p>Сообщение → мост → агент. У каждого участника свой vault и дневные лимиты.</p></div>
             <div><h3>Ночной rollup</h3><p>В 04:00 день сворачивается в карточки и CORE — память едет в каждом промпте.</p></div>
           </div>
         </div>
@@ -353,28 +357,28 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
             <path d="M133,75 H108 V34 H81" class="ink-flow" data-side="tool"/><path d="M133,75 H108 V116 H81" class="ink-flow" data-side="tool"/><path d="M167,75 H192 V34 H219" class="ink-flow" data-side="tool"/><path d="M167,75 H192 V116 H219" class="ink-flow" data-side="tool"/>
             <g transform="translate(133,58)">
               <rect width="34" height="34" rx="7" class="ink-node" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>
-              <g transform="translate(8,8)" style="color:var(--ink-ink)"><g transform="translate(0,0) scale(0.1875)" fill="currentColor"><path d="M22 72 L42 26 h15 L37 72 Z"/><path d="M60 72 L74 40 h15 L75 72 Z"/><circle cx="76" cy="26" r="7"/></g></g>
+              <g transform="translate(8,8)"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><defs><linearGradient id="gcghub" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcghub)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></g>
             </g>
             <g class="ink-tool" tabindex="0" data-label="2-Pro">
                 <rect x="51" y="19" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(66,34)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"/></g></g>
-                <text class="ink-tool-label" x="66" y="13" text-anchor="middle" font-size="8" fill="var(--ink-muted)" font-family="var(--ink-mono)">2-Pro</text>
+                <text class="ink-tool-label" x="66" y="13" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)" font-family="var(--ink-mono)">2-Pro</text>
               </g><g class="ink-tool" tabindex="0" data-label="2-Max">
                 <rect x="51" y="101" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(66,116)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -2 L0 -6 L6 -2 L0 2 Z"/><path d="M-6 2 L0 6 L6 2"/></g></g>
-                <text class="ink-tool-label" x="66" y="144" text-anchor="middle" font-size="8" fill="var(--ink-muted)" font-family="var(--ink-mono)">2-Max</text>
+                <text class="ink-tool-label" x="66" y="144" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)" font-family="var(--ink-mono)">2-Max</text>
               </g><g class="ink-tool" tabindex="0" data-label="3-Lightning">
                 <rect x="219" y="19" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(234,34)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 -7 L-5 2 H-1 L-2 7 L5 -2 H1 Z"/></g></g>
-                <text class="ink-tool-label" x="234" y="13" text-anchor="middle" font-size="8" fill="var(--ink-muted)" font-family="var(--ink-mono)">3-Lightning</text>
+                <text class="ink-tool-label" x="234" y="13" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)" font-family="var(--ink-mono)">3-Lightning</text>
               </g><g class="ink-tool" tabindex="0" data-label="3-Ultra">
                 <rect x="219" y="101" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(234,116)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -4 H6 L2 5 H-2 Z"/><path d="M-6 -4 L-2 0 L0 5 L2 0 L6 -4"/></g></g>
-                <text class="ink-tool-label" x="234" y="144" text-anchor="middle" font-size="8" fill="var(--ink-muted)" font-family="var(--ink-mono)">3-Ultra</text>
+                <text class="ink-tool-label" x="234" y="144" text-anchor="middle" font-size="9.5" fill="var(--ink-muted)" font-family="var(--ink-mono)">3-Ultra</text>
               </g>
-            <text class="ink-status" x="150" y="112" text-anchor="middle" font-size="7.5" fill="var(--ink-faint)" font-family="var(--ink-mono)">4 модели</text>
+            <text class="ink-status" x="150" y="112" text-anchor="middle" font-size="9" fill="var(--ink-faint)" font-family="var(--ink-mono)">4 модели</text>
           </svg>
-          <div><h3>Модели GigaChat</h3><p>2-Pro, 2-Max, 3-Lightning, 3-Ultra — живой каталог, переключение командой /model.</p></div>
+          <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcgc3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcgc3)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></span><span>Модели GigaChat</span></h3><p>2-Pro, 2-Max, 3-Lightning, 3-Ultra — живой каталог, переключение командой /model.</p></div>
         </div>
       </div>
 
@@ -392,14 +396,14 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
             <path d="M14.0,70.8C36.7,70.8 36.7,55.2 59.3,55.2C82.0,55.2 82.0,62.0 104.7,62.0C127.3,62.0 127.3,40.5 150.0,40.5C172.7,40.5 172.7,47.3 195.3,47.3C218.0,47.3 218.0,25.8 240.7,25.8C263.3,25.8 263.3,34.6 286.0,34.6 L286.0,112 L14.0,112 Z" fill="url(#inkArea)"/>
             <path d="M14.0,70.8C36.7,70.8 36.7,55.2 59.3,55.2C82.0,55.2 82.0,62.0 104.7,62.0C127.3,62.0 127.3,40.5 150.0,40.5C172.7,40.5 172.7,47.3 195.3,47.3C218.0,47.3 218.0,25.8 240.7,25.8C263.3,25.8 263.3,34.6 286.0,34.6" fill="none" stroke="var(--ink-ink)" stroke-width="1.5" opacity=".85"/>
             <line x1="14" x2="286" y1="14" y2="14" stroke="var(--ink-line2)" stroke-dasharray="3 4"/>
-            <text x="286" y="10" text-anchor="end" font-size="7.5" fill="var(--ink-faint)" font-family="var(--ink-mono)">лимит 100</text>
+            <text x="286" y="10" text-anchor="end" font-size="9" fill="var(--ink-faint)" font-family="var(--ink-mono)">лимит 100</text>
             <circle cx="286.0" cy="34.6" r="3.2" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
             <g class="ink-cursor">
               <line class="ink-cur-line" x1="286.0" x2="286.0" y1="8" y2="112" stroke="var(--ink-ink)" stroke-opacity=".35"/>
               <circle class="ink-cur-dot" cx="286.0" cy="34.6" r="3.4" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
               <g class="ink-cur-label" transform="translate(286.0,22.6)">
                 <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ink-inv)"/>
-                <text x="0" y="-1" text-anchor="middle" font-size="7.5" fill="var(--ink-inv-ink)" font-family="var(--ink-mono)">79 / 100</text>
+                <text x="0" y="-1" text-anchor="middle" font-size="9" fill="var(--ink-inv-ink)" font-family="var(--ink-mono)">79 / 100</text>
               </g>
             </g>
           </svg>
@@ -434,7 +438,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 </main>
 
 <footer><div class="wrap">
-  <div class="f-in"><a class="brand" href="#"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a><a href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener">GitHub</a><a href="#install">установка</a><a class="lang" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a></div>
+  <div class="f-in"><a class="brand" href="#"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a><a href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a href="#install">установка</a><a class="lang" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a></div>
   <p class="f-note">Учебный проект для портфолио. Не аффилирован со Сбером; GigaChat — товарный знак ПАО Сбербанк. Апстрим: <a href='https://github.com/smixs/iva-agent'>iva-agent</a> (MIT), фреймворк eve.</p>
 </div></footer>
 <script>document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})}));
