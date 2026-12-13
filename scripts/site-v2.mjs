@@ -40,8 +40,6 @@ a{color:inherit;text-decoration:none}
  radial-gradient(600px 260px at 70% 0%,rgba(106,92,255,.13),transparent 65%),
  radial-gradient(520px 240px at 25% 10%,rgba(33,160,56,.10),transparent 60%);pointer-events:none}
 .hero-in{position:relative;padding:96px 0 84px;display:grid;gap:22px}
-.badge{display:inline-flex;align-items:center;gap:8px;align-self:start;border:1px solid var(--border2);border-radius:999px;padding:5px 13px;font-family:var(--mono);font-size:12px;color:var(--muted)}
-.badge i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
 h1{font-size:clamp(30px,4.6vw,48px);line-height:1.14;font-weight:600;letter-spacing:-.02em;max-width:760px}
 h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);max-width:640px;font-size:17px}
@@ -286,7 +284,6 @@ function page(lang) {
 
 <main>
 <section class="hero" style="border-bottom:1px solid var(--border)"><div class="wrap hero-in">
-  <span class="badge"><i></i>${t.badge}</span>
   <h1>${t.h1}</h1>
   <p class="sub">${t.sub}</p>
   <div class="cta"><a class="btn primary" href="#install">${t.cta1}</a><a class="btn" href="${REPO}" target="_blank" rel="noopener">${t.cta2}</a></div>
