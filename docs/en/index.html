@@ -144,7 +144,7 @@ footer{padding:56px 0 64px;color:var(--faint);font-size:13px}
 
 <section id="how"><div class="wrap">
   <div class="k"><b>//</b> how it works</div><h2>No domain, no middleman</h2><p class="lead">The bridge long-polls Telegram, so any cheap VPS is enough. Incoming becomes memory and schedule — everything on your box.</p>
-  <div class="diagram flow"><svg viewBox="0 0 960 430" role="img">
+  <div class="diagram flow"><svg viewBox="0 0 960 404" role="img">
   <defs>
     <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#17171e"/><stop offset="1" stop-color="#0d0d11"/>
@@ -170,115 +170,110 @@ footer{padding:56px 0 64px;color:var(--faint);font-size:13px}
     <filter id="halo" x="-60%" y="-60%" width="220%" height="220%">
       <feGaussianBlur stdDeviation="7"/>
     </filter>
-    <marker id="ah-21a038" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#21a038"/></marker><marker id="ah-21d4fd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#21d4fd"/></marker><marker id="ah-6a5cff" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#6a5cff"/></marker>
+    <marker id="ah-21a038" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#21a038"/></marker><marker id="ah-21d4fd" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#21d4fd"/></marker><marker id="ah-6a5cff" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#6a5cff"/></marker><marker id="ah-4b4b55" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#8a8a95"/></marker>
   </defs>
 
-  <!-- глубина сцены: виньетка + точечная сетка -->
-  <rect x="0" y="0" width="960" height="430" fill="url(#vg)"/>
-  <rect x="14" y="10" width="932" height="410" rx="14" fill="url(#dots)"/>
+  <rect x="0" y="0" width="960" height="404" fill="url(#vg)"/>
+  <rect x="14" y="10" width="932" height="384" rx="14" fill="url(#dots)"/>
 
-  <!-- граница сервера -->
-  <rect x="512" y="112" width="432" height="252" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
-  <rect x="766" y="104" width="164" height="15" fill="#101013"/>
-  <text x="928" y="115" fill="#5a5a66" text-anchor="end" font-size="9.5" letter-spacing="1.5" font-family="ui-monospace,Menlo,monospace">YOUR VPS · 127.0.0.1</text>
+  <rect x="420" y="112" width="520" height="260" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
+  <rect x="764" y="104" width="168" height="15" fill="#101013"/>
+  <text x="926" y="115" fill="#5a5a66" text-anchor="end" font-size="10.5" letter-spacing="1.5" font-family="ui-monospace,Menlo,monospace">YOUR VPS · 127.0.0.1</text>
 
-  <!-- участники клуба: дуга с перекрытием -->
   <g>
     
-    <circle cx="96" cy="224" r="19" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
-    <circle cx="96" cy="224" r="19" fill="none" stroke="#21d4fd" stroke-width="1" opacity=".55"/>
-    <text x="96" y="228" fill="#21d4fd" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">A</text>
-    <circle cx="126" cy="202" r="19" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
-    <circle cx="126" cy="202" r="19" fill="none" stroke="#21a038" stroke-width="1" opacity=".55"/>
-    <text x="126" y="206" fill="#21a038" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">M</text>
-    <circle cx="158" cy="224" r="19" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
-    <circle cx="158" cy="224" r="19" fill="none" stroke="#6a5cff" stroke-width="1" opacity=".55"/>
-    <text x="158" y="228" fill="#6a5cff" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">K</text>
-    <circle cx="126" cy="246" r="19" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
-    <circle cx="126" cy="246" r="19" fill="none" stroke="#ececee" stroke-width="1" opacity=".55"/>
-    <text x="126" y="250" fill="#ececee" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">D</text>
-    <circle cx="126" cy="224" r="55" fill="none" stroke="rgba(255,255,255,.06)"/>
-    <text x="126" y="292" fill="#ececee" text-anchor="middle" font-size="11.5" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">CLUB MEMBERS</text>
-    <text x="126" y="310" fill="#5a5a66" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">own limits and memory</text>
+    <circle cx="74" cy="200" r="23" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
+    <circle cx="74" cy="200" r="23" fill="none" stroke="#21d4fd" stroke-width="1.2" opacity=".55"/>
+    <text x="74" y="205" fill="#21d4fd" text-anchor="middle" font-size="13" font-family="ui-monospace,Menlo,monospace">A</text>
+    <circle cx="106" cy="176" r="23" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
+    <circle cx="106" cy="176" r="23" fill="none" stroke="#21a038" stroke-width="1.2" opacity=".55"/>
+    <text x="106" y="181" fill="#21a038" text-anchor="middle" font-size="13" font-family="ui-monospace,Menlo,monospace">M</text>
+    <circle cx="138" cy="200" r="23" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
+    <circle cx="138" cy="200" r="23" fill="none" stroke="#6a5cff" stroke-width="1.2" opacity=".55"/>
+    <text x="138" y="205" fill="#6a5cff" text-anchor="middle" font-size="13" font-family="ui-monospace,Menlo,monospace">K</text>
+    <circle cx="106" cy="244" r="23" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
+    <circle cx="106" cy="244" r="23" fill="none" stroke="#ececee" stroke-width="1.2" opacity=".55"/>
+    <text x="106" y="249" fill="#ececee" text-anchor="middle" font-size="13" font-family="ui-monospace,Menlo,monospace">D</text>
+    <circle cx="106" cy="212" r="62" fill="none" stroke="rgba(255,255,255,.06)"/>
+    <text x="106" y="302" fill="#ececee" text-anchor="middle" font-size="13" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">CLUB MEMBERS</text>
+    <text x="106" y="322" fill="#5a5a66" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">own limits and memory</text>
   </g>
 
-  <!-- telegram -->
-  <rect x="266" y="168" width="168" height="84" rx="13" fill="url(#ng)" stroke="rgba(255,255,255,.14)" stroke-width="1.2" filter="url(#sh)"/>
-    <rect x="267" y="169" width="166" height="41" rx="12" fill="url(#hl)"/>
-  <text x="350" y="196" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">TELEGRAM</text>
-  <text x="350" y="214" fill="#8a8a95" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">long-poll</text>
-  <text x="350" y="233" fill="#5a5a66" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">voice · text · photo</text>
+  <rect x="196" y="162" width="186" height="118" rx="13" fill="url(#ng)" stroke="rgba(255,255,255,.14)" stroke-width="1.2" filter="url(#sh)"/>
+    <rect x="197" y="163" width="184" height="58" rx="12" fill="url(#hl)"/>
+  <text x="289" y="202" fill="#ececee" text-anchor="middle" font-size="15" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">TELEGRAM</text>
+  <text x="289" y="224" fill="#8a8a95" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">long-poll</text>
+  <text x="289" y="248" fill="#5a5a66" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">voice · text · photo</text>
 
-  <!-- gigachat api -->
-  <rect x="545" y="14" width="200" height="74" rx="13" fill="url(#ng)" stroke="rgba(33,212,253,.45)" stroke-width="1.2" filter="url(#sh)"/>
-    <rect x="546" y="15" width="198" height="36" rx="12" fill="url(#hl)"/>
-  <text x="645" y="38" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">GIGACHAT API</text>
-  <text x="645" y="54" fill="#5a5a66" text-anchor="middle" font-size="10" font-family="ui-monospace,Menlo,monospace">OAuth · 30 min token</text>
-  <rect x="530.195" y="60" width="41.787499999999994" height="18" rx="7" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
-    <text x="551.08875" y="72.5" fill="#21d4fd" text-anchor="middle" font-size="9.5" font-family="ui-monospace,Menlo,monospace">2-Pro</text><rect x="577.9825000000001" y="60" width="41.787499999999994" height="18" rx="7" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
-    <text x="598.87625" y="72.5" fill="#21d4fd" text-anchor="middle" font-size="9.5" font-family="ui-monospace,Menlo,monospace">2-Max</text><rect x="625.7700000000001" y="60" width="75.1325" height="18" rx="7" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
-    <text x="663.3362500000001" y="72.5" fill="#21d4fd" text-anchor="middle" font-size="9.5" font-family="ui-monospace,Menlo,monospace">3-Lightning</text><rect x="706.9025000000001" y="60" width="52.902499999999996" height="18" rx="7" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
-    <text x="733.3537500000001" y="72.5" fill="#21d4fd" text-anchor="middle" font-size="9.5" font-family="ui-monospace,Menlo,monospace">3-Ultra</text>
+  <rect x="442" y="12" width="260" height="98" rx="13" fill="url(#ng)" stroke="rgba(33,212,253,.45)" stroke-width="1.2" filter="url(#sh)"/>
+    <rect x="443" y="13" width="258" height="48" rx="12" fill="url(#hl)"/>
+  <text x="572" y="42" fill="#ececee" text-anchor="middle" font-size="15" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">GIGACHAT API</text>
+  <text x="572" y="61" fill="#5a5a66" text-anchor="middle" font-size="11.5" font-family="ui-monospace,Menlo,monospace">OAuth · 30 min token</text>
+  <rect x="445.005" y="72" width="46.7125" height="24" rx="8" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
+    <text x="468.36125" y="88" fill="#21d4fd" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">2-Pro</text><rect x="497.7175" y="72" width="46.7125" height="24" rx="8" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
+    <text x="521.07375" y="88" fill="#21d4fd" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">2-Max</text><rect x="550.43" y="72" width="83.5675" height="24" rx="8" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
+    <text x="592.2137499999999" y="88" fill="#21d4fd" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">3-Lightning</text><rect x="639.9975" y="72" width="58.997499999999995" height="24" rx="8" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
+    <text x="669.4962499999999" y="88" fill="#21d4fd" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">3-Ultra</text>
 
-  <!-- агент: ореол + корпус -->
-  <rect class="halo" x="524" y="164" width="242" height="100" rx="16" fill="none" stroke="url(#gg)" stroke-width="3" filter="url(#halo)" opacity=".5"/>
-  <rect x="520" y="160" width="250" height="100" rx="14" fill="url(#ng)" stroke="url(#gg)" stroke-width="1.6" filter="url(#sh)"/>
-  <rect x="521" y="161" width="248" height="50" rx="13" fill="url(#hl)"/>
-  <circle cx="541" cy="181" r="3.5" fill="#21a038"/>
-  <circle class="pulse" cx="541" cy="181" r="3.5" fill="#21a038" opacity=".5"/>
-  <text x="648" y="186" fill="#ececee" text-anchor="middle" font-size="12.5" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">GIGAFLOW AGENT</text>
-  <rect x="561.425" y="200" width="64.0175" height="20" rx="7" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
-    <text x="593.4337499999999" y="213.5" fill="#9d9da8" text-anchor="middle" font-size="9.5" font-family="ui-monospace,Menlo,monospace">allowlist</text><rect x="632.4425" y="200" width="47.345" height="20" rx="7" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
-    <text x="656.115" y="213.5" fill="#9d9da8" text-anchor="middle" font-size="9.5" font-family="ui-monospace,Menlo,monospace">limits</text><rect x="686.7875" y="200" width="41.787499999999994" height="20" rx="7" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
-    <text x="707.68125" y="213.5" fill="#9d9da8" text-anchor="middle" font-size="9.5" font-family="ui-monospace,Menlo,monospace">queue</text>
-  <text x="645" y="243" fill="#5a5a66" text-anchor="middle" font-size="10.5" font-family="ui-monospace,Menlo,monospace">tools · memory · cron</text>
+  <rect class="halo" x="440" y="150" width="264" height="142" rx="16" fill="none" stroke="url(#gg)" stroke-width="3" filter="url(#halo)" opacity=".5"/>
+  <rect x="436" y="146" width="272" height="150" rx="14" fill="url(#ng)" stroke="url(#gg)" stroke-width="1.6" filter="url(#sh)"/>
+  <rect x="437" y="147" width="270" height="75" rx="13" fill="url(#hl)"/>
+  <circle cx="458" cy="181" r="4" fill="#21a038"/>
+  <circle class="pulse" cx="458" cy="181" r="4" fill="#21a038" opacity=".5"/>
+  <text x="580" y="187" fill="#ececee" text-anchor="middle" font-size="16" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">GIGAFLOW AGENT</text>
+  <rect x="475.65" y="204" width="73.91499999999999" height="26" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+    <text x="512.6075" y="221" fill="#9d9da8" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace">allowlist</text><rect x="557.5649999999999" y="204" width="54.61" height="26" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+    <text x="584.8699999999999" y="221" fill="#9d9da8" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace">limits</text><rect x="620.175" y="204" width="48.175" height="26" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+    <text x="644.2624999999999" y="221" fill="#9d9da8" text-anchor="middle" font-size="11" font-family="ui-monospace,Menlo,monospace">queue</text>
+  <text x="572" y="268" fill="#5a5a66" text-anchor="middle" font-size="12" font-family="ui-monospace,Menlo,monospace">tools · memory · cron</text>
 
-  <!-- vault -->
-  <rect x="806" y="128" width="140" height="162" rx="13" fill="url(#ng)" stroke="rgba(33,160,56,.5)" stroke-width="1.2" filter="url(#sh)"/>
-    <rect x="807" y="129" width="138" height="80" rx="12" fill="url(#hl)"/>
-  <text x="876" y="152" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">VAULT</text>
-  <text x="822" y="175" fill="#21d4fd" font-size="10.5" font-family="ui-monospace,Menlo,monospace">users/&lt;id&gt;/</text>
-  <text x="822" y="196" font-size="10.5" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">├── </tspan><tspan fill="#b9b9c2">CORE.md</tspan></text><text x="822" y="214" font-size="10.5" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">├── </tspan><tspan fill="#b9b9c2">PERSONA.md</tspan></text><text x="822" y="232" font-size="10.5" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">├── </tspan><tspan fill="#b9b9c2">daily/</tspan></text><text x="822" y="250" font-size="10.5" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">└── </tspan><tspan fill="#b9b9c2">cards/</tspan></text>
+  <rect x="756" y="136" width="176" height="170" rx="13" fill="url(#ng)" stroke="rgba(33,160,56,.5)" stroke-width="1.2" filter="url(#sh)"/>
+    <rect x="757" y="137" width="174" height="84" rx="12" fill="url(#hl)"/>
+  <text x="844" y="164" fill="#ececee" text-anchor="middle" font-size="15" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace">VAULT</text>
+  <text x="772" y="188" fill="#21d4fd" font-size="12" font-family="ui-monospace,Menlo,monospace">users/&lt;id&gt;/</text>
+  <text x="772" y="212" font-size="12" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">├── </tspan><tspan fill="#b9b9c2">CORE.md</tspan></text><text x="772" y="234" font-size="12" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">├── </tspan><tspan fill="#b9b9c2">PERSONA.md</tspan></text><text x="772" y="256" font-size="12" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">├── </tspan><tspan fill="#b9b9c2">daily/</tspan></text><text x="772" y="278" font-size="12" font-family="ui-monospace,Menlo,monospace"><tspan fill="#5a5a66">└── </tspan><tspan fill="#b9b9c2">cards/</tspan></text>
 
-  <!-- ночной rollup -->
-  <rect x="780" y="322" width="164" height="40" rx="13" fill="url(#ng)" stroke="rgba(255,255,255,.14)" stroke-width="1.2" filter="url(#sh)"/>
-    <rect x="781" y="323" width="162" height="19" rx="12" fill="url(#hl)"/>
-  <text x="794" y="346.5" font-size="10.5" font-family="ui-monospace,Menlo,monospace"><tspan fill="#ececee">04:00</tspan><tspan fill="#5a5a66"> · nightly rollup</tspan></text>
-  <path class="dash-slow" d="M876 292 V 318" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
-  <path class="dash-slow" d="M802 342 C 700 342, 655 310, 648 266" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
+  <rect x="756" y="322" width="176" height="44" rx="13" fill="url(#ng)" stroke="rgba(255,255,255,.14)" stroke-width="1.2" filter="url(#sh)"/>
+    <rect x="757" y="323" width="174" height="21" rx="12" fill="url(#hl)"/>
+  <text x="772" y="349" font-size="12" font-family="ui-monospace,Menlo,monospace"><tspan fill="#ececee">04:00</tspan><tspan fill="#5a5a66"> · nightly rollup</tspan></text>
+  <path class="dash-slow" d="M844 306 V 318" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
+  <path class="dash-slow" d="M756 344 C 712 344, 688 326, 676 300" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
 
-  <!-- потоки -->
-  <path d="M178 206 C 214 198, 232 194, 262 192" stroke="#21a038" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="M178 206 C 214 198, 232 194, 262 192" stroke="#21a038" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-21a038)"/>
-    <circle class="pkt" r="3" fill="#21a038" filter="url(#pg)"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M178 206 C 214 198, 232 194, 262 192"/></circle>
-  <path d="M266 244 C 236 250, 212 252, 182 248" stroke="#6a5cff" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="M266 244 C 236 250, 212 252, 182 248" stroke="#6a5cff" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-6a5cff)"/>
-    <circle class="pkt" r="3" fill="#6a5cff" filter="url(#pg)"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M266 244 C 236 250, 212 252, 182 248"/></circle>
-  <path d="M436 196 C 468 190, 488 188, 516 188" stroke="#21a038" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="M436 196 C 468 190, 488 188, 516 188" stroke="#21a038" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-21a038)"/>
-    <circle class="pkt" r="3" fill="#21a038" filter="url(#pg)"><animateMotion dur="2s" begin="0s" repeatCount="indefinite" path="M436 196 C 468 190, 488 188, 516 188"/></circle>
-  <path d="M518 234 C 488 236, 468 234, 438 232" stroke="#6a5cff" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="M518 234 C 488 236, 468 234, 438 232" stroke="#6a5cff" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-6a5cff)"/>
-    <circle class="pkt" r="3" fill="#6a5cff" filter="url(#pg)"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M518 234 C 488 236, 468 234, 438 232"/></circle>
-  <path d="M612 92 C 606 116, 602 136, 600 156" stroke="#21d4fd" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="M612 92 C 606 116, 602 136, 600 156" stroke="#21d4fd" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-21d4fd)"/>
-    <circle class="pkt" r="3" fill="#21d4fd" filter="url(#pg)"><animateMotion dur="1.7s" begin="0s" repeatCount="indefinite" path="M612 92 C 606 116, 602 136, 600 156"/></circle>
-  <path d="M680 156 C 682 132, 684 112, 684 92" stroke="#21d4fd" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="M680 156 C 682 132, 684 112, 684 92" stroke="#21d4fd" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-21d4fd)"/>
-    <circle class="pkt" r="3" fill="#21d4fd" filter="url(#pg)"><animateMotion dur="1.7s" begin="0.85s" repeatCount="indefinite" path="M680 156 C 682 132, 684 112, 684 92"/></circle>
-  <path d="M772 210 H 800" stroke="#6a5cff" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="M772 210 H 800" stroke="#6a5cff" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-6a5cff)"/>
-    <circle class="pkt" r="3" fill="#6a5cff" filter="url(#pg)"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite" path="M772 210 H 800"/></circle>
+  <path d="M162 202 C 176 198, 184 196, 192 194" stroke="#21a038" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="M162 202 C 176 198, 184 196, 192 194" stroke="#21a038" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#ah-21a038)"/>
+    <circle class="pkt" r="3.2" fill="#21a038" filter="url(#pg)"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M162 202 C 176 198, 184 196, 192 194"/></circle>
+  <path d="M196 252 C 180 258, 168 260, 148 258" stroke="#6a5cff" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="M196 252 C 180 258, 168 260, 148 258" stroke="#6a5cff" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#ah-6a5cff)"/>
+    <circle class="pkt" r="3.2" fill="#6a5cff" filter="url(#pg)"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M196 252 C 180 258, 168 260, 148 258"/></circle>
+  <path d="M382 196 C 404 192, 416 190, 432 188" stroke="#21a038" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="M382 196 C 404 192, 416 190, 432 188" stroke="#21a038" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#ah-21a038)"/>
+    <circle class="pkt" r="3.2" fill="#21a038" filter="url(#pg)"><animateMotion dur="2s" begin="0s" repeatCount="indefinite" path="M382 196 C 404 192, 416 190, 432 188"/></circle>
+  <path d="M436 254 C 416 258, 404 260, 386 258" stroke="#6a5cff" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="M436 254 C 416 258, 404 260, 386 258" stroke="#6a5cff" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#ah-6a5cff)"/>
+    <circle class="pkt" r="3.2" fill="#6a5cff" filter="url(#pg)"><animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M436 254 C 416 258, 404 260, 386 258"/></circle>
+  <path d="M540 110 V 142" stroke="#21d4fd" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="M540 110 V 142" stroke="#21d4fd" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#ah-21d4fd)"/>
+    <circle class="pkt" r="3.2" fill="#21d4fd" filter="url(#pg)"><animateMotion dur="1.7s" begin="0s" repeatCount="indefinite" path="M540 110 V 142"/></circle>
+  <path d="M604 142 V 114" stroke="#21d4fd" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="M604 142 V 114" stroke="#21d4fd" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#ah-21d4fd)"/>
+    <circle class="pkt" r="3.2" fill="#21d4fd" filter="url(#pg)"><animateMotion dur="1.7s" begin="0.85s" repeatCount="indefinite" path="M604 142 V 114"/></circle>
+  <path d="M708 221 H 752" stroke="#6a5cff" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="M708 221 H 752" stroke="#6a5cff" stroke-width="1.6" fill="none" stroke-linecap="round" marker-end="url(#ah-6a5cff)"/>
+    <circle class="pkt" r="3.2" fill="#6a5cff" filter="url(#pg)"><animateMotion dur="1.5s" begin="0s" repeatCount="indefinite" path="M708 221 H 752"/></circle>
 
-  <!-- легенда -->
-  <text x="64" y="330" fill="#5a5a66" font-size="10.5" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace"><tspan fill="#21a038">// </tspan>flows</text>
-  <path d="M64 352 H 92" stroke="#21a038" stroke-width="4" opacity=".16" stroke-linecap="round"/>
-    <path d="M64 352 H 92" stroke="#21a038" stroke-width="1.6" stroke-linecap="round"/>
-    <text x="102" y="356" fill="#9d9da8" font-size="11" font-family="ui-monospace,Menlo,monospace">message</text><path d="M64 376 H 92" stroke="#21d4fd" stroke-width="4" opacity=".16" stroke-linecap="round"/>
-    <path d="M64 376 H 92" stroke="#21d4fd" stroke-width="1.6" stroke-linecap="round"/>
-    <text x="102" y="380" fill="#9d9da8" font-size="11" font-family="ui-monospace,Menlo,monospace">GigaChat request</text><path d="M64 400 H 92" stroke="#6a5cff" stroke-width="4" opacity=".16" stroke-linecap="round"/>
-    <path d="M64 400 H 92" stroke="#6a5cff" stroke-width="1.6" stroke-linecap="round"/>
-    <text x="102" y="404" fill="#9d9da8" font-size="11" font-family="ui-monospace,Menlo,monospace">reply · cards</text>
+  <text x="40" y="392" fill="#5a5a66" font-size="12" letter-spacing="2.5" font-family="ui-monospace,Menlo,monospace"><tspan fill="#21a038">// </tspan>flows</text>
+  
+    <path d="M150 388 H 180" stroke="#21a038" stroke-width="5" opacity=".16" stroke-linecap="round"/>
+    <path d="M150 388 H 180" stroke="#21a038" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="190" y="392" fill="#9d9da8" font-size="12" font-family="ui-monospace,Menlo,monospace">message</text>
+  
+    <path d="M400 388 H 430" stroke="#21d4fd" stroke-width="5" opacity=".16" stroke-linecap="round"/>
+    <path d="M400 388 H 430" stroke="#21d4fd" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="440" y="392" fill="#9d9da8" font-size="12" font-family="ui-monospace,Menlo,monospace">GigaChat request</text>
+  
+    <path d="M680 388 H 710" stroke="#6a5cff" stroke-width="5" opacity=".16" stroke-linecap="round"/>
+    <path d="M680 388 H 710" stroke="#6a5cff" stroke-width="1.8" stroke-linecap="round"/>
+    <text x="720" y="392" fill="#9d9da8" font-size="12" font-family="ui-monospace,Menlo,monospace">reply · cards</text>
 </svg></div>
 <div class="cap"><span>ONE VPS, NO DOMAIN, NO WEBHOOKS</span><span>UPDATE IS ONE COMMAND</span></div>
 </div></section>
