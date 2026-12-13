@@ -259,13 +259,13 @@ function diagram(lang) {
       <div class="ink-frame ink-wide" data-flow>
         ${brackets}
         <div class="ink-card">
-          <svg class="ink-diagram" viewBox="16 15 620 176" role="img" aria-label="${s.c1}">
+          <svg class="ink-diagram" viewBox="16 17 596 172" role="img" aria-label="${s.c1}">
             <defs>
               <radialGradient id="inkGlow" cx="320" cy="110" r="200" gradientUnits="userSpaceOnUse">
                 <stop offset="0" stop-color="#1e1e1e"/><stop offset="1" stop-color="#1e1e1e" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <rect x="16" y="15" width="620" height="176" fill="url(#inkGlow)"/>
+            <rect x="16" y="17" width="596" height="172" fill="url(#inkGlow)"/>
             <g class="ink-team">
               <rect x="14" y="4" width="180" height="142" fill="transparent"/>
               ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="108" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
@@ -291,8 +291,8 @@ function diagram(lang) {
               <text x="36" y="26" font-size="11" letter-spacing="1.2" font-weight="600" fill="var(--ink-soft)" ${mono}>GIGAFLOW</text>
             </g>
             <g class="ink-stack">
-              <g transform="translate(474,42)" opacity=".5"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
-              <g transform="translate(462,52)" opacity=".75"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
+              <g transform="translate(450,42)" opacity=".5"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
+              <g transform="translate(450,52)" opacity=".75"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
               <g transform="translate(450,62)">
                 <g class="ink-sheet">
                   <rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
