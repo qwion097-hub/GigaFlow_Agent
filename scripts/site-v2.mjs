@@ -167,14 +167,14 @@ function diagram(lang) {
         c2: "Ночной rollup", p2: "В 04:00 день сворачивается в карточки и CORE — память едет в каждом промпте.",
         c3: "Модели GigaChat", p3: "2-Pro, 2-Max, 3-Lightning, 3-Ultra — живой каталог, переключение командой /model.",
         c4: "Дневные лимиты", p4: "100 сообщений и 150k токенов на участника в сутки.",
-        sync: "синхронизация · ", idle: "4 модели", chart: "Сообщения за неделю", limit: "лимит 100", axis: "сообщ./день", unit: "сообщ.",
+        sync: "синхронизация · ", syncShort: "синк · ", idle: "4 модели", chart: "Сообщения за неделю", limit: "лимит 100", axis: "сообщ./день", unit: "сообщ.",
       }
     : {
         c1: "Club in Telegram", p1: "Message → bridge → agent. Every member gets a private vault and daily limits.",
         c2: "Nightly rollup", p2: "At 04:00 the day folds into cards and CORE — memory rides in every prompt.",
         c3: "GigaChat models", p3: "2-Pro, 2-Max, 3-Lightning, 3-Ultra — a live catalog, switched with /model.",
         c4: "Daily limits", p4: "100 messages and 150k tokens per member per day.",
-        sync: "syncing · ", idle: "4 models", chart: "Messages per week", limit: "limit 100", axis: "msgs/day", unit: "msgs",
+        sync: "syncing · ", syncShort: "sync · ", idle: "4 models", chart: "Messages per week", limit: "limit 100", axis: "msgs/day", unit: "msgs",
       };
   const mono = 'font-family="var(--ink-mono)"';
   const brackets = `<span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>`;
@@ -220,23 +220,23 @@ function diagram(lang) {
     return `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${g}</g>`;
   };
   const user = (x, y, idx, live) => {
-    const dx = x - 104, dy = y - 70, len = Math.hypot(dx, dy) || 1;
-    const px = (x + (dx / len) * 8).toFixed(1), py = (y + (dy / len) * 8).toFixed(1);
-    return `<g class="ink-av"><svg x="${x - 11}" y="${y - 11}" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+    const dx = x - 104, dy = y - 95, len = Math.hypot(dx, dy) || 1;
+    const px = (x + (dx / len) * 9).toFixed(1), py = (y + (dy / len) * 9).toFixed(1);
+    return `<g class="ink-av"><svg x="${x - 13}" y="${y - 13}" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc${idx}"><circle cx="11" cy="11" r="11"/></clipPath></defs>
       <g clip-path="url(#inkptc${idx})">${portrait(idx)}</g>
       <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
     </svg>
-    <circle cx="${px}" cy="${py}" r="2.4" fill="${live ? "#22c55e" : "var(--ink-faint)"}" stroke="var(--ink-paper)" stroke-width="1.1"${live ? ' class="ink-presence"' : ""}/></g>`;
+    <circle cx="${px}" cy="${py}" r="2.6" fill="${live ? "#22c55e" : "var(--ink-faint)"}" stroke="var(--ink-paper)" stroke-width="1.1"${live ? ' class="ink-presence"' : ""}/></g>`;
   };
   const tgLogo = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.4-.1-.6-.6-.2L6.1 12.3.9 10.6c-1.1-.4-1.1-1.1.2-1.6L20.6 2c.9-.3 1.7.2 1.3 2.3z"/></svg>`;
   const gcLogo = (size, id) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="gcg${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcg${id})"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg>`;
-  const team = [[104, 16], [155, 53], [136, 114], [72, 114], [53, 53]];
-  const L1 = "M117,67 C196,67 210,100 262,100";
-  const L2 = "M117,73 C186,73 206,120 262,120";
+  const team = [[104, 41], [155, 78], [136, 139], [72, 139], [53, 78]];
+  const L1 = "M117,92 C196,92 210,100 262,100";
+  const L2 = "M117,98 C186,98 206,120 262,120";
   const R1 = "M378,100 C412,100 418,86 450,86";
   const R2 = "M378,120 C412,120 418,134 450,134";
-  const tiles = [[66, 34, "P", "2-Pro"], [66, 116, "M", "2-Max"], [234, 34, "L", "3-Lightning"], [234, 116, "U", "3-Ultra"]];
+  const tiles = [[66, 40, "P", "2-Pro"], [66, 116, "M", "2-Max"], [234, 40, "L", "3-Lightning"], [234, 116, "U", "3-Ultra"]];
   const tpath = (x, y) => {
     const dir = x < 150 ? -1 : 1;
     return "M" + (150 + dir * 17) + ",75 H" + (150 + dir * 42) + " V" + y + " H" + (x - dir * 15);
@@ -268,9 +268,9 @@ function diagram(lang) {
             <rect width="640" height="190" fill="url(#inkGlow)"/>
             <g class="ink-team">
               <rect x="14" y="4" width="180" height="142" fill="transparent"/>
-              ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
-              <circle cx="104" cy="70" r="54" fill="none" stroke="rgba(255,255,255,.06)"/>
-              <g transform="translate(91,57)">
+              ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="95" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
+              <circle cx="104" cy="95" r="54" fill="none" stroke="rgba(255,255,255,.06)"/>
+              <g transform="translate(91,82)">
                 <rect width="26" height="26" rx="5" class="ink-node"/>
                 <g transform="translate(5,5)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
               </g>
@@ -325,8 +325,8 @@ function diagram(lang) {
             ${tiles.map(([x, y, letter, label], i) => `<g class="ink-tool" tabindex="0" data-label="${label}">
                 <rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(${x},${y}) scale(1.12)" style="color:var(--ink-ink)">${glyph(i)}</g>
+                <text class="ink-tool-label" x="${Math.min(Math.max(x, 70), 230)}" y="${y < 75 ? y - 26 : y + 31}" text-anchor="middle" font-size="15" fill="var(--ink-soft)" ${mono}>${s.syncShort}${label}</text>
               </g>`).join("")}
-            <text class="ink-status" x="150" y="150" text-anchor="middle" font-size="11" fill="var(--ink-faint)" ${mono}>${s.idle}</text>
           </svg>
           <div><h3><span class="ink-brand">${gcLogo(20, "c3")}</span><span>${s.c3}</span></h3><p>${s.p3}</p></div>
         </div>
