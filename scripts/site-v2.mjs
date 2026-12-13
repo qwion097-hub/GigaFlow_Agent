@@ -124,7 +124,6 @@ function diagram(lang) {
   const ru = lang === "ru";
   const s = ru
     ? {
-        vps: "ТВОЙ VPS · 127.0.0.1",
         users: "УЧАСТНИКИ КЛУБА", each: "свой лимит и память",
         tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
         api: "GIGACHAT API", apiSub: "OAuth · токен 30 мин",
@@ -134,7 +133,6 @@ function diagram(lang) {
         night: "ночной rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
       }
     : {
-        vps: "YOUR VPS · 127.0.0.1",
         users: "CLUB MEMBERS", each: "own limits · memory",
         tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
         api: "GIGACHAT API", apiSub: "OAuth · 30 min token",
@@ -174,9 +172,9 @@ function diagram(lang) {
     return labels.map((c) => { const el = [c, x]; x += tw(c, fs) + 16 + gap; return el; });
   };
   const tree = s.tree
-    .map((f, i) => `<text x="766" y="${222 + i * 23}" font-size="14.5" ${mono}><tspan fill="#6f6f7a">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#c9c9d1">${f}</tspan></text>`)
+    .map((f, i) => `<text x="766" y="${236 + i * 23}" font-size="14.5" ${mono}><tspan fill="#6f6f7a">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#c9c9d1">${f}</tspan></text>`)
     .join("");
-  return `<div class="diagram flow"><svg viewBox="0 0 960 430" role="img">
+  return `<div class="diagram flow"><svg viewBox="0 0 960 420" role="img">
   <defs>
     <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#17171e"/><stop offset="1" stop-color="#0d0d11"/>
@@ -205,11 +203,10 @@ function diagram(lang) {
     ${arrow("ah-21a038", G)}${arrow("ah-21d4fd", C)}${arrow("ah-6a5cff", V)}${arrow("ah-aeb0bd", K)}
   </defs>
 
-  <rect x="0" y="0" width="960" height="430" fill="url(#vg)"/>
-  <rect x="14" y="10" width="932" height="410" rx="14" fill="url(#dots)"/>
+  <rect x="0" y="0" width="960" height="420" fill="url(#vg)"/>
+  <rect x="14" y="10" width="932" height="400" rx="14" fill="url(#dots)"/>
 
-  <rect x="378" y="140" width="568" height="276" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
-  <text x="944" y="132" fill="${W}" text-anchor="end" font-size="12.5" letter-spacing="1.5" ${mono}>${s.vps}</text>
+  <rect x="378" y="140" width="568" height="264" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
 
   <g>
     ${user(44, 204, "A", C)}${user(70, 184, "M", G)}${user(96, 204, "K", V)}${user(70, 232, "D", "#ececee")}
@@ -237,14 +234,14 @@ function diagram(lang) {
   ${rowX(s.chips, 557, 8, 13.5).map(([c, x]) => chip(x, 206, c)).join("")}
   <text x="557" y="286" fill="${W}" text-anchor="middle" font-size="15" ${mono}>${s.agentSub}</text>
 
-  ${node(750, 138, 184, 178, "rgba(33,160,56,.5)")}
-  <text x="842" y="170" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.vault}</text>
-  <text x="766" y="196" fill="${C}" font-size="14.5" ${mono}>users/&lt;id&gt;/</text>
+  ${node(750, 152, 184, 172, "rgba(33,160,56,.5)")}
+  <text x="842" y="184" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.vault}</text>
+  <text x="766" y="210" fill="${C}" font-size="14.5" ${mono}>users/&lt;id&gt;/</text>
   ${tree}
 
   ${node(447, 336, 220, 52)}
   <text x="557" y="367" fill="${W}" text-anchor="middle" font-size="14.5" ${mono}><tspan fill="#ececee">04:00</tspan> · ${s.night}</text>
-  <path class="dash-slow" d="M842 316 C 810 344, 740 362, 669 362" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
+  <path class="dash-slow" d="M842 324 C 805 350, 740 362, 669 362" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
   <path class="dash-slow" d="M557 336 V 316" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
 
   ${wire("M120 208 C 130 207, 140 206, 150 206", G, 2.4, 0)}
