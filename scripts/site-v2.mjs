@@ -325,7 +325,7 @@ function diagram(lang) {
             ${tiles.map(([x, y, letter, label], i) => `<g class="ink-tool" tabindex="0" data-label="${label}">
                 <rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(${x},${y}) scale(1.12)" style="color:var(--ink-ink)">${glyph(i)}</g>
-                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 24 : y + 33}" text-anchor="middle" font-size="17" fill="var(--ink-soft)" ${mono}>${label}</text>
+                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 24 : y + 38}" text-anchor="middle" font-size="17" fill="var(--ink-soft)" ${mono}>${label}</text>
               </g>`).join("")}
           </svg>
           <div><h3><span class="ink-brand">${gcLogo(20, "c3")}</span><span>${s.c3}</span></h3><p>${s.p3}</p></div>
@@ -578,7 +578,7 @@ function page(lang) {
     function start(){ if(rm) return; clearInterval(timer); timer = setInterval(function(){ act((cur + 1) % tools.length); }, 1700); }
     tools.forEach(function(t, i){
       t.addEventListener("mouseenter", function(){ clearInterval(timer); act(i); });
-      t.addEventListener("mouseleave", function(){ start(); });
+      t.addEventListener("mouseleave", function(){ act(-1); start(); });
     });
     if(rm){ act(-1); } else { act(0); start(); }
   });
