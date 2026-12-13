@@ -81,13 +81,15 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.015em;margin-
 .row code{font-family:var(--mono);font-size:12px;color:var(--faint)}
 @media(max-width:720px){.row{grid-template-columns:1fr;gap:6px}}
 /* diagram */
-.diagram{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:34px 24px}
+.diagram{border:1px solid var(--border);border-radius:14px;background:radial-gradient(120% 140% at 62% 0%,#14141b,#0b0b0f 70%);padding:30px 18px 20px}
 .diagram svg{width:100%;height:auto;display:block}
 .flow .dash-slow{animation:dashmove 2.6s linear infinite}
-.flow .glow{animation:glow 2.8s ease-in-out infinite}
+.flow .pulse{animation:pulse 2.2s ease-out infinite}
+.flow .halo{animation:halo 3.6s ease-in-out infinite}
 @keyframes dashmove{to{stroke-dashoffset:-26}}
-@keyframes glow{0%,100%{opacity:.25}50%{opacity:.8}}
-@media(prefers-reduced-motion:reduce){.flow .dash-slow,.flow .glow{animation:none}.flow .pkt{display:none}}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:0} }
+@keyframes halo{0%,100%{opacity:.35}50%{opacity:.65}}
+@media(prefers-reduced-motion:reduce){.flow .dash-slow,.flow .pulse,.flow .halo{animation:none}.flow .pkt{display:none}}
 .cap{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint)}
 /* table */
 .tbl{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:14px}
@@ -124,146 +126,169 @@ const I = {
 
 function diagram(lang) {
   const ru = lang === "ru";
-  const t = ru
-    ? {
-        users: "УЧАСТНИКИ КЛУБА", each: "свой лимит и память",
-        tg: "TELEGRAM", tgSub: "голос · текст · фото",
-        agent: "GIGAFLOW AGENT", agentSub: "GigaChat · инструменты",
-        queue: "очередь: 1 поток",
-        vault: "VAULT", vaultSub: "markdown-карточки · git",
-        priv: "users/<id>/ — у каждого своё",
-        night: "ночной rollup · 04:00",
-        l1: "long-poll", l2: "127.0.0.1",
-        cap1: "ОДИН VPS, БЕЗ ДОМЕНА И ВЕБХУКОВ", cap2: "ОБНОВЛЕНИЕ — ОДНА КОМАНДА",
-      }
-    : {
-        users: "CLUB MEMBERS", each: "own limits and memory",
-        tg: "TELEGRAM", tgSub: "voice · text · photo",
-        agent: "GIGAFLOW AGENT", agentSub: "GigaChat · tools",
-        queue: "queue: single stream",
-        vault: "VAULT", vaultSub: "markdown cards · git",
-        priv: "users/<id>/ — private by design",
-        night: "nightly rollup · 04:00",
-        l1: "long-poll", l2: "127.0.0.1",
-        cap1: "ONE VPS, NO DOMAIN, NO WEBHOOKS", cap2: "UPDATE IS ONE COMMAND",
-      };
   const s = ru
     ? {
-        vps: "ТВОЙ VPS · 127.0.0.1", legend: "легенда",
-        api: "GIGACHAT API", apiSub: "api.giga.chat · OAuth 30 мин",
+        vps: "ТВОЙ VPS · 127.0.0.1",
+        users: "УЧАСТНИКИ КЛУБА", each: "свой лимит и память",
+        tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
+        cap1: "ОДИН VPS, БЕЗ ДОМЕНА И ВЕБХУКОВ", cap2: "ОБНОВЛЕНИЕ — ОДНА КОМАНДА",
+        api: "GIGACHAT API", apiSub: "OAuth · токен 30 мин",
         models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
-        chips: ["allowlist", "дневные лимиты", "очередь"], agentSub: "инструменты · память · cron",
-        l1: "сообщение: текст, голос, фото", l2: "одна очередь в GigaChat", l3: "ответ · карточки · напоминания",
-        night: " · ночной rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+        chips: ["allowlist", "лимиты", "очередь"], agentSub: "инструменты · память · cron",
+        tgSub: "голос · текст · фото", poll: "long-poll",
+        l1: "сообщение", l2: "запрос к GigaChat", l3: "ответ · карточки",
+        night: "ночной rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+        legend: "потоки",
       }
     : {
-        vps: "YOUR VPS · 127.0.0.1", legend: "legend",
-        api: "GIGACHAT API", apiSub: "api.giga.chat · OAuth, 30 min",
+        vps: "YOUR VPS · 127.0.0.1",
+        users: "CLUB MEMBERS", each: "own limits and memory",
+        tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
+        cap1: "ONE VPS, NO DOMAIN, NO WEBHOOKS", cap2: "UPDATE IS ONE COMMAND",
+        api: "GIGACHAT API", apiSub: "OAuth · 30 min token",
         models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
-        chips: ["allowlist", "daily limits", "queue"], agentSub: "tools · memory · cron",
-        l1: "message: text, voice, photo", l2: "one queued stream to GigaChat", l3: "reply · cards · reminders",
-        night: " · nightly rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+        chips: ["allowlist", "limits", "queue"], agentSub: "tools · memory · cron",
+        tgSub: "voice · text · photo", poll: "long-poll",
+        l1: "message", l2: "GigaChat request", l3: "reply · cards",
+        night: "nightly rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+        legend: "flows",
       };
   const mono = 'font-family="ui-monospace,Menlo,monospace"';
-  const G = "#21a038", C = "#21d4fd", V = "#6a5cff", W = "#4b4b55";
-  const node = (x, y, w, h, stroke = "rgba(255,255,255,.16)") =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#101013" stroke="${stroke}" stroke-width="1.2"/>`;
+  const G = "#21a038", C = "#21d4fd", V = "#6a5cff", W = "#5a5a66";
+  // узкая ширина текста моноширинным ~5.7px/символ при 9.5-10.5px
+  const tw = (t, fs = 10) => t.length * fs * 0.585;
+  const node = (x, y, w, h, stroke = "rgba(255,255,255,.14)", sw = 1.2) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="13" fill="url(#ng)" stroke="${stroke}" stroke-width="${sw}" filter="url(#sh)"/>
+    <rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${(h - 2) / 2}" rx="12" fill="url(#hl)"/>`;
   const arrow = (id, color) =>
-    `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`;
-  // линия + бегущий по ней пакет
-  const wire = ([x1, y1, x2, y2], color, dur, begin) =>
-    `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${color}" stroke-width="1.4" fill="none" marker-end="url(#ah-${color.slice(1)})"/>
-    <circle class="pkt" cx="${x1}" cy="${y1}" r="3.2" fill="${color}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="M0 0 L${x2 - x1} ${y2 - y1}"/></circle>`;
-  const user = (x, ini, color) => `
-    <circle cx="${x}" cy="190" r="17" fill="#141418" stroke="#101013" stroke-width="3"/>
-    <circle cx="${x}" cy="190" r="17" fill="none" stroke="rgba(255,255,255,.16)"/>
-    <text x="${x}" y="194" fill="${color}" text-anchor="middle" font-size="11.5" ${mono}>${ini}</text>`;
-  const chip = (x, label) => {
-    const w = label.length * 5.7 + 14;
-    return `<rect x="${x}" y="178" width="${w}" height="20" rx="6" fill="#141418" stroke="rgba(255,255,255,.1)"/>
-    <text x="${x + w / 2}" y="191.5" fill="#9d9da8" text-anchor="middle" font-size="9.5" ${mono}>${label}</text>`;
+    `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`;
+  // канал: свечение под линией, сама линия, бегущий пакет
+  const wire = (d, color, dur, begin) =>
+    `<path d="${d}" stroke="${color}" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
+    <path d="${d}" stroke="${color}" stroke-width="1.4" fill="none" stroke-linecap="round" marker-end="url(#ah-${color.slice(1)})"/>
+    <circle class="pkt" r="3" fill="${color}" filter="url(#pg)"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${d}"/></circle>`;
+  const user = (x, y, ini, color) => `
+    <circle cx="${x}" cy="${y}" r="19" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
+    <circle cx="${x}" cy="${y}" r="19" fill="none" stroke="${color}" stroke-width="1" opacity=".55"/>
+    <text x="${x}" y="${y + 4}" fill="${color}" text-anchor="middle" font-size="11.5" ${mono}>${ini}</text>`;
+  const chip = (x, y, label, fs = 9.5) => {
+    const w = tw(label, fs) + 14;
+    return `<rect x="${x}" y="${y}" width="${w}" height="20" rx="7" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+    <text x="${x + w / 2}" y="${y + 13.5}" fill="#9d9da8" text-anchor="middle" font-size="${fs}" ${mono}>${label}</text>`;
   };
-  const mchip = (x, label) =>
-    `<rect x="${x}" y="66" width="${label.length * 5.7 + 14}" height="18" rx="6" fill="rgba(33,212,253,.08)" stroke="rgba(33,212,253,.35)"/>
-    <text x="${x + (label.length * 5.7 + 14) / 2}" y="78.5" fill="${C}" text-anchor="middle" font-size="9.5" ${mono}>${label}</text>`;
-  const chipsW = s.chips.reduce((a, c) => a + c.length * 5.7 + 14, 0) + (s.chips.length - 1) * 6;
-  const modelsW = s.models.reduce((a, c) => a + c.length * 5.7 + 14, 0) + (s.models.length - 1) * 4;
-  let cx = 588 - chipsW / 2, mx = 588 - modelsW / 2;
+  const mchip = (x, label) => {
+    const w = tw(label, 9.5) + 14;
+    return `<rect x="${x}" y="60" width="${w}" height="18" rx="7" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
+    <text x="${x + w / 2}" y="72.5" fill="${C}" text-anchor="middle" font-size="9.5" ${mono}>${label}</text>`;
+  };
+  // центрируем ряд чипов
+  const rowX = (labels, total, gap, fs = 9.5) => {
+    let x = total.center - (labels.reduce((a, c) => a + tw(c, fs) + 14, 0) + (labels.length - 1) * gap) / 2;
+    return labels.map((c) => { const el = [c, x]; x += tw(c, fs) + 14 + gap; return el; });
+  };
   const legend = [[G, s.l1], [C, s.l2], [V, s.l3]]
-    .map(([c, l], i) => `<path d="M40 ${316 + i * 22} H 66" stroke="${c}" stroke-width="1.6"/>
-    <text x="76" y="${320 + i * 22}" fill="#9d9da8" font-size="11" ${mono}>${l}</text>`)
+    .map(([c, l], i) => `<path d="M64 ${352 + i * 24} H 92" stroke="${c}" stroke-width="4" opacity=".16" stroke-linecap="round"/>
+    <path d="M64 ${352 + i * 24} H 92" stroke="${c}" stroke-width="1.6" stroke-linecap="round"/>
+    <text x="102" y="${356 + i * 24}" fill="#9d9da8" font-size="11" ${mono}>${l}</text>`)
     .join("");
   const tree = s.tree
-    .map((f, i) => `<text x="790" y="${191 + i * 19}" font-size="10.5" ${mono}><tspan fill="#4b4b55">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#b9b9c2">${f}</tspan></text>`)
+    .map((f, i) => `<text x="822" y="${196 + i * 18}" font-size="10.5" ${mono}><tspan fill="${W}">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#b9b9c2">${f}</tspan></text>`)
     .join("");
-  return `<div class="diagram flow"><svg viewBox="0 0 960 380" role="img">
+  return `<div class="diagram flow"><svg viewBox="0 0 960 430" role="img">
   <defs>
-    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="rgba(33,160,56,.8)"/><stop offset="1" stop-color="rgba(106,92,255,.8)"/>
+    <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17171e"/><stop offset="1" stop-color="#0d0d11"/>
     </linearGradient>
-    ${arrow("ah-21a038", G)}${arrow("ah-21d4fd", C)}${arrow("ah-6a5cff", V)}${arrow("ah-4b4b55", W)}
+    <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="rgba(255,255,255,.06)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/>
+    </linearGradient>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="rgba(33,160,56,.9)"/><stop offset="1" stop-color="rgba(106,92,255,.9)"/>
+    </linearGradient>
+    <radialGradient id="vg" cx=".5" cy=".28" r=".9">
+      <stop offset="0" stop-color="rgba(106,92,255,.09)"/><stop offset=".55" stop-color="rgba(33,212,253,.035)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/>
+    </radialGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.2" cy="1.2" r="1.1" fill="rgba(255,255,255,.05)"/>
+    </pattern>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#000" flood-opacity=".55"/>
+    </filter>
+    <filter id="pg" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="halo" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    ${arrow("ah-21a038", G)}${arrow("ah-21d4fd", C)}${arrow("ah-6a5cff", V)}
   </defs>
 
-  <!-- граница сервера: всё внутри не покидает машину -->
-  <rect x="452" y="108" width="498" height="260" rx="16" fill="rgba(255,255,255,.015)" stroke="rgba(255,255,255,.14)" stroke-dasharray="5 6"/>
-  <rect x="786" y="101" width="152" height="14" fill="#101013"/>
-  <text x="934" y="112" fill="${W}" text-anchor="end" font-size="9.5" letter-spacing="1" ${mono}>${s.vps}</text>
+  <!-- глубина сцены: виньетка + точечная сетка -->
+  <rect x="0" y="0" width="960" height="430" fill="url(#vg)"/>
+  <rect x="14" y="10" width="932" height="410" rx="14" fill="url(#dots)"/>
 
-  <!-- участник клуба -->
+  <!-- граница сервера -->
+  <rect x="512" y="112" width="432" height="252" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
+  <rect x="766" y="104" width="164" height="15" fill="#101013"/>
+  <text x="928" y="115" fill="${W}" text-anchor="end" font-size="9.5" letter-spacing="1.5" ${mono}>${s.vps}</text>
+
+  <!-- участники клуба: дуга с перекрытием -->
   <g>
-    ${user(64, "A", C)}${user(88, "M", G)}${user(112, "K", V)}${user(136, "D", "#ececee")}${user(160, "+", W)}
-    <text x="112" y="228" fill="#ececee" text-anchor="middle" font-size="11.5" letter-spacing="2" ${mono}>${t.users}</text>
-    <text x="112" y="245" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${t.each}</text>
+    ${user(96, 224, "A", C)}${user(126, 202, "M", G)}${user(158, 224, "K", V)}${user(126, 246, "D", "#ececee")}
+    <circle cx="126" cy="224" r="55" fill="none" stroke="rgba(255,255,255,.06)"/>
+    <text x="126" y="292" fill="#ececee" text-anchor="middle" font-size="11.5" letter-spacing="2.5" ${mono}>${s.users}</text>
+    <text x="126" y="310" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${s.each}</text>
   </g>
 
   <!-- telegram -->
-  ${node(242, 150, 150, 80)}
-  <text x="317" y="176" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.tg}</text>
-  <text x="317" y="194" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>long-poll</text>
-  <text x="317" y="212" fill="#8a8a95" text-anchor="middle" font-size="10.5" ${mono}>${t.tgSub}</text>
+  ${node(266, 168, 168, 84)}
+  <text x="350" y="196" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2.5" ${mono}>${s.tg}</text>
+  <text x="350" y="214" fill="#8a8a95" text-anchor="middle" font-size="10.5" ${mono}>${s.poll}</text>
+  <text x="350" y="233" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${s.tgSub}</text>
 
   <!-- gigachat api -->
-  ${node(468, 20, 240, 72, "rgba(33,212,253,.4)")}
-  <text x="588" y="41" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${s.api}</text>
-  <text x="588" y="58" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${s.apiSub}</text>
-  ${s.models.map((m) => { const el = mchip(mx, m); mx += m.length * 5.7 + 18; return el; }).join("")}
+  ${node(545, 14, 200, 74, "rgba(33,212,253,.45)")}
+  <text x="645" y="38" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2.5" ${mono}>${s.api}</text>
+  <text x="645" y="54" fill="${W}" text-anchor="middle" font-size="10" ${mono}>${s.apiSub}</text>
+  ${rowX(s.models, { center: 645 }, 6).map(([c, x]) => mchip(x, c)).join("")}
 
-  <!-- агент -->
-  <rect class="glow" x="464" y="128" width="248" height="124" rx="15" fill="none" stroke="url(#gg)" stroke-width="2.5"/>
-  ${node(468, 132, 240, 116, "url(#gg)")}
-  <circle cx="486" cy="153" r="4" fill="${G}"/>
-  <text x="588" y="157" fill="#ececee" text-anchor="middle" font-size="12.5" letter-spacing="2" ${mono}>${t.agent}</text>
-  ${s.chips.map((c) => { const el = chip(cx, c); cx += c.length * 5.7 + 20; return el; }).join("")}
-  <text x="588" y="224" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${s.agentSub}</text>
+  <!-- агент: ореол + корпус -->
+  <rect class="halo" x="524" y="164" width="242" height="100" rx="16" fill="none" stroke="url(#gg)" stroke-width="3" filter="url(#halo)" opacity=".5"/>
+  <rect x="520" y="160" width="250" height="100" rx="14" fill="url(#ng)" stroke="url(#gg)" stroke-width="1.6" filter="url(#sh)"/>
+  <rect x="521" y="161" width="248" height="50" rx="13" fill="url(#hl)"/>
+  <circle cx="541" cy="181" r="3.5" fill="${G}"/>
+  <circle class="pulse" cx="541" cy="181" r="3.5" fill="${G}" opacity=".5"/>
+  <text x="648" y="186" fill="#ececee" text-anchor="middle" font-size="12.5" letter-spacing="2.5" ${mono}>${s.agent}</text>
+  ${rowX(s.chips, { center: 645 }, 7).map(([c, x]) => chip(x, 200, c)).join("")}
+  <text x="645" y="243" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${s.agentSub}</text>
 
-  <!-- vault: дерево файлов одного юзера -->
-  ${node(772, 128, 164, 144, "rgba(33,160,56,.45)")}
-  <text x="854" y="151" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.vault}</text>
-  <text x="790" y="171" fill="${C}" font-size="10.5" ${mono}>users/&lt;id&gt;/</text>
+  <!-- vault -->
+  ${node(806, 128, 140, 162, "rgba(33,160,56,.5)")}
+  <text x="876" y="152" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2.5" ${mono}>${s.vault}</text>
+  <text x="822" y="175" fill="${C}" font-size="10.5" ${mono}>users/&lt;id&gt;/</text>
   ${tree}
 
-  <!-- поток -->
-  ${wire([184, 172, 240, 172], G, 2.6, 0)}
-  ${wire([242, 212, 186, 212], V, 2.6, 1.3)}
-  ${wire([394, 168, 464, 168], G, 2, 0)}
-  ${wire([466, 212, 396, 212], V, 2, 1)}
-  ${wire([576, 130, 576, 96], C, 1.8, 0)}
-  ${wire([600, 94, 600, 128], C, 1.8, 0.9)}
-  ${wire([710, 190, 768, 190], V, 1.6, 0)}
-
   <!-- ночной rollup -->
-  <path class="dash-slow" d="M854 274 V 302" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
-  ${node(772, 306, 164, 42)}
-  <text x="788" y="331.5" font-size="10.5" ${mono}><tspan fill="#ececee">04:00</tspan><tspan fill="${W}">${s.night}</tspan></text>
-  <path class="dash-slow" d="M770 327 H 640 V 252" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
+  ${node(780, 322, 164, 40)}
+  <text x="794" y="346.5" font-size="10.5" ${mono}><tspan fill="#ececee">04:00</tspan><tspan fill="${W}"> · ${s.night}</tspan></text>
+  <path class="dash-slow" d="M876 292 V 318" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
+  <path class="dash-slow" d="M802 342 C 700 342, 655 310, 648 266" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
+
+  <!-- потоки -->
+  ${wire("M178 206 C 214 198, 232 194, 262 192", G, 2.4, 0)}
+  ${wire("M266 244 C 236 250, 212 252, 182 248", V, 2.4, 1.2)}
+  ${wire("M436 196 C 468 190, 488 188, 516 188", G, 2, 0)}
+  ${wire("M518 234 C 488 236, 468 234, 438 232", V, 2, 1)}
+  ${wire("M612 92 C 606 116, 602 136, 600 156", C, 1.7, 0)}
+  ${wire("M680 156 C 682 132, 684 112, 684 92", C, 1.7, 0.85)}
+  ${wire("M772 210 H 800", V, 1.5, 0)}
 
   <!-- легенда -->
-  <text x="40" y="294" fill="${W}" font-size="10.5" letter-spacing="2" ${mono}><tspan fill="${G}">// </tspan>${s.legend}</text>
+  <text x="64" y="330" fill="${W}" font-size="10.5" letter-spacing="2.5" ${mono}><tspan fill="${G}">// </tspan>${s.legend}</text>
   ${legend}
 </svg></div>
-<div class="cap"><span>${t.cap1}</span><span>${t.cap2}</span></div>`;
+<div class="cap"><span>${s.cap1}</span><span>${s.cap2}</span></div>`;
 }
-
 function page(lang) {
   const ru = lang === "ru";
   // EN живёт в /en/, RU в /ru/; корень — языковой гейт. Ассеты у обеих на уровень выше.
