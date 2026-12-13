@@ -10,7 +10,26 @@
 //
 // Владелец — первый ID из TELEGRAM_ALLOWED_USER_IDS (тем же правилом, каким ходят
 // Notice: scripts/proactive/tick.ts ownerChat) или явный TELEGRAM_OWNER_ID.
+import { cpSync, existsSync } from "node:fs";
 import { join } from "node:path";
+
+/**
+ * Первый заход пользователя: vault/users/<id> пуст — сеем шаблон из vault-template/
+ * (CORE, MOC, schema, пустые каталоги карточек), чтобы CORE/персона и write_card
+ * работали с первого сообщения. Идемпотентно: существующий каталог не трогаем.
+ */
+export function ensureUserVaultSeeded(root: string, userId: string): void {
+  if (!clubEnabled()) return;
+  const dir = userVaultDir(root, userId);
+  if (!/^[0-9]{2,20}$/.test(userId) || existsSync(dir)) return;
+  const template = join(process.cwd(), "vault-template");
+  if (!existsSync(template)) return;
+  try {
+    cpSync(template, dir, { recursive: true });
+  } catch (error) {
+    console.error(`[club] шаблон памяти для ${userId} не посеялся:`, error);
+  }
+}
 
 export function clubEnabled(): boolean {
   return (process.env.TELEGRAM_SHARED_VAULT ?? "").trim() !== "1";

@@ -33,6 +33,8 @@ import {
 import { traceInboundReceived } from "./trace.ts";
 import { appendDaily } from "./vault-daily.ts";
 import { checkUserLimits, countUserMessage } from "./usage-limits.ts";
+import { ensureUserVaultSeeded } from "./vault-user.ts";
+import { resolveVaultDir } from "@iva/vault-dir";
 import { buildTelegramReplyContext } from "./telegram-reply-context.ts";
 import {
   asText,
@@ -642,6 +644,9 @@ export async function runTelegramInbound(
   }
 
   const partsRaw = messageParts(raw);
+  // Клуб: первый заход пользователя — сеем ему персональный vault из шаблона,
+  // чтобы CORE/PERSONA/write_card жили с первого сообщения.
+  if (userId) ensureUserVaultSeeded(resolveVaultDir(process.cwd()), userId);
   const media = mediaFromRaw(raw);
   const readings = partsRaw.map((partRaw) =>
     partsRaw.length === 1

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { traceContextParts, traceTurnBound } from "./trace.ts";
 import { localStamp } from "./vault-daily.ts";
+import { telegramTurnVaultDir } from "./vault-user.ts";
 import { resolveVaultDir } from "@iva/vault-dir";
 import {
   chatBusy,
@@ -13,6 +14,13 @@ import {
 } from "./run-status.ts";
 
 type ChatStatus = ChatRecord | null;
+
+/** Telegram-пользователь из chatKey (`<chatId>:<thread>`): клубный scope для трейса. */
+function chatKeyUserId(chatKey: string): string | null {
+  const id = chatKey.split(":")[0] ?? "";
+  return /^[0-9]{2,20}$/.test(id) ? id : null;
+}
+
 type GetStatus = (chatKey: string) => ChatStatus;
 type SetStatusIf = (
   chatKey: string,
@@ -339,12 +347,16 @@ export async function publishTelegramTurnStarted({
 }: PublishTelegramTurnStartedOptions): Promise<boolean> {
   // Trace: ключ апдейта ↔ ход. Единственное место, где события «до хода» (Bridge,
   // Inbound pipeline, Gate) сшиваются с событиями eve — раньше turnId не существует.
-  // Рядом — состав памяти, которая уедет в системный промпт этого хода.
+  // Рядом — состав памяти, которая уедет в системный промпт этого хода. В клубе размер
+  // снимается с vault пользователя хода (users/<id>), как его прочитают инструкции.
   traceTurnBound(chatKey, sessionId, turnId);
   traceContextParts(
     turnId,
     sessionId,
-    resolveVaultDir(process.cwd()),
+    telegramTurnVaultDir(
+      resolveVaultDir(process.cwd()),
+      chatKeyUserId(chatKey),
+    ),
     localStamp().date,
   );
   const current = getStatusImpl(chatKey);
