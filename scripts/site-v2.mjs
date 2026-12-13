@@ -316,7 +316,7 @@ function diagram(lang) {
       <div class="ink-frame" data-tools data-status="${s.sync}" data-idle="${s.idle}">
         ${brackets}
         <div class="ink-card">
-          <svg class="ink-diagram" viewBox="0 0 300 160" role="img" aria-label="${s.c3}">
+          <svg class="ink-diagram" viewBox="0 0 300 176" role="img" aria-label="${s.c3}">
             ${tiles.map(([x, y]) => `<path d="${tpath(x, y)}" class="ink-flow" data-side="tool"/>`).join("")}
             <g transform="translate(133,58)">
               <rect width="34" height="34" rx="7" class="ink-node" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>
@@ -325,7 +325,7 @@ function diagram(lang) {
             ${tiles.map(([x, y, letter, label], i) => `<g class="ink-tool" tabindex="0" data-label="${label}">
                 <rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(${x},${y}) scale(1.12)" style="color:var(--ink-ink)">${glyph(i)}</g>
-                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 24 : y + 29}" text-anchor="middle" font-size="17" fill="var(--ink-soft)" ${mono}>${label}</text>
+                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 24 : y + 33}" text-anchor="middle" font-size="17" fill="var(--ink-soft)" ${mono}>${label}</text>
               </g>`).join("")}
           </svg>
           <div><h3><span class="ink-brand">${gcLogo(20, "c3")}</span><span>${s.c3}</span></h3><p>${s.p3}</p></div>
@@ -335,7 +335,7 @@ function diagram(lang) {
       <div class="ink-frame" data-chart>
         ${brackets}
         <div class="ink-card">
-          <svg class="ink-diagram ink-chart" viewBox="0 0 300 160" role="img" aria-label="${s.chart}" data-unit="${s.unit}"
+          <svg class="ink-diagram ink-chart" viewBox="0 0 300 176" role="img" aria-label="${s.chart}" data-unit="${s.unit}"
             data-x="${cpts.map((p) => p[0].toFixed(1)).join(",")}" data-y="${cpts.map((p) => p[1].toFixed(1)).join(",")}" data-vals="${vals.join(",")}">
             <defs>
               <linearGradient id="inkArea" x1="0" y1="0" x2="0" y2="1">
