@@ -12,8 +12,8 @@ export type Audit = z.infer<typeof schema>;
 export type AuditFormat = "pdf" | "docx" | "photo";
 export class AuditInputError extends Error {}
 
-export function auditStore(path: string) {
-  const db = new DatabaseSync(path);
+export function auditStore() {
+  const db = new DatabaseSync("data/gigaflow.db");
   db.exec(`CREATE TABLE IF NOT EXISTS document_audits (
     owner INTEGER NOT NULL, id INTEGER NOT NULL, result TEXT NOT NULL, PRIMARY KEY(owner,id)
   );

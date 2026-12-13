@@ -43,12 +43,28 @@ export function store(path: string) {
     CREATE TABLE IF NOT EXISTS habit_deliveries(owner INTEGER, day TEXT, slot TEXT, PRIMARY KEY(owner,day,slot));
     CREATE TABLE IF NOT EXISTS habit_energy(owner INTEGER, day TEXT, rating INTEGER, note TEXT DEFAULT '', PRIMARY KEY(owner,day));
   `);
-  const personalTables = [
-    "notes", "usage", "founders", "profiles", "completed_tasks", "agent_settings", "model_usage",
-    "document_audits", "document_reminders", "habits", "habit_deliveries", "habit_energy", "module_settings", "prompt_packs", "active_days",
-    "feature_usage", "model_attempts", "response_feedback",
-  ];
-  const existingTables = () => personalTables.filter(name =>
+  // SQL-тексты литеральные: имена таблиц не подставляются в шаблоны динамически.
+  const personalSql: Record<string, [select: string, remove: string]> = {
+    notes: ["SELECT * FROM notes WHERE owner=?", "DELETE FROM notes WHERE owner=?"],
+    usage: ["SELECT * FROM usage WHERE owner=?", "DELETE FROM usage WHERE owner=?"],
+    founders: ["SELECT * FROM founders WHERE owner=?", "DELETE FROM founders WHERE owner=?"],
+    profiles: ["SELECT * FROM profiles WHERE owner=?", "DELETE FROM profiles WHERE owner=?"],
+    completed_tasks: ["SELECT * FROM completed_tasks WHERE owner=?", "DELETE FROM completed_tasks WHERE owner=?"],
+    agent_settings: ["SELECT * FROM agent_settings WHERE owner=?", "DELETE FROM agent_settings WHERE owner=?"],
+    model_usage: ["SELECT * FROM model_usage WHERE owner=?", "DELETE FROM model_usage WHERE owner=?"],
+    document_audits: ["SELECT * FROM document_audits WHERE owner=?", "DELETE FROM document_audits WHERE owner=?"],
+    document_reminders: ["SELECT * FROM document_reminders WHERE owner=?", "DELETE FROM document_reminders WHERE owner=?"],
+    habits: ["SELECT * FROM habits WHERE owner=?", "DELETE FROM habits WHERE owner=?"],
+    habit_deliveries: ["SELECT * FROM habit_deliveries WHERE owner=?", "DELETE FROM habit_deliveries WHERE owner=?"],
+    habit_energy: ["SELECT * FROM habit_energy WHERE owner=?", "DELETE FROM habit_energy WHERE owner=?"],
+    module_settings: ["SELECT * FROM module_settings WHERE owner=?", "DELETE FROM module_settings WHERE owner=?"],
+    prompt_packs: ["SELECT * FROM prompt_packs WHERE owner=?", "DELETE FROM prompt_packs WHERE owner=?"],
+    active_days: ["SELECT * FROM active_days WHERE owner=?", "DELETE FROM active_days WHERE owner=?"],
+    feature_usage: ["SELECT * FROM feature_usage WHERE owner=?", "DELETE FROM feature_usage WHERE owner=?"],
+    model_attempts: ["SELECT * FROM model_attempts WHERE owner=?", "DELETE FROM model_attempts WHERE owner=?"],
+    response_feedback: ["SELECT * FROM response_feedback WHERE owner=?", "DELETE FROM response_feedback WHERE owner=?"],
+  };
+  const existingTables = () => Object.keys(personalSql).filter(name =>
     db.prepare("SELECT 1 FROM sqlite_schema WHERE type='table' AND name=?").get(name));
   const modelUsage = (owner?: number) => {
     const filter = owner === undefined ? "" : " AND owner=?";
@@ -128,12 +144,16 @@ export function store(path: string) {
     },
     personalData(owner: number) {
       return Object.fromEntries(existingTables().map(table =>
-        [table, db.prepare(`SELECT * FROM ${table} WHERE owner=?`).all(owner)]));
+        [table, db.prepare(personalSql[table][0]).all(owner)]));
     },
     deletePersonalData(owner: number) {
+      if (!Number.isSafeInteger(owner) || owner < 1) return;
       db.exec("BEGIN IMMEDIATE");
       try {
-        for (const table of existingTables()) db.prepare(`DELETE FROM ${table} WHERE owner=?`).run(owner);
+        for (const [table, [, remove]] of Object.entries(personalSql)) {
+          if (!existingTables().includes(table)) continue;
+          db.prepare(remove).run(owner);
+        }
         db.exec("COMMIT");
       } catch (error) {
         db.exec("ROLLBACK");

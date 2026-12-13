@@ -18,7 +18,7 @@ import { telemetry } from "./telemetry.ts";
 mkdirSync("data", { recursive: true });
 const db = store("data/gigaflow.db");
 const metrics = telemetry("data/gigaflow.db");
-const documents = auditStore("data/gigaflow.db");
+const documents = auditStore();
 const token = process.env.TELEGRAM_BOT_TOKEN;
 if (!token) throw Error("Заполните TELEGRAM_BOT_TOKEN в .env");
 export const bot = new Bot(token);
@@ -44,8 +44,13 @@ class BotStepError extends Error {
 async function downloadFile(ctx: Context, id: string, limit = 10 * 1024 * 1024) {
   try {
     const file = await ctx.api.getFile(id);
-    if (!file.file_path) throw Error("Missing file path");
-    const response = await fetch("https://api.telegram.org/file/bot" + token + "/" + file.file_path, {
+    const path = file.file_path;
+    // The path comes from the Bot API response: pin the format so the URL stays inside api.telegram.org.
+    if (!path || path.includes("..") || !/^[A-Za-z0-9][\w./-]{0,120}$/.test(path))
+      throw Error("Invalid file path");
+    const url = new URL("https://api.telegram.org");
+    url.pathname = "/file/bot" + token + "/" + path;
+    const response = await fetch(url, {
       signal: AbortSignal.timeout(20000),
     });
     if (!response.ok) throw Object.assign(Error("File download"), { status: response.status });
@@ -116,12 +121,14 @@ bot.on("callback_query:data", async (ctx) => {
     });
   }
   if (action === "audit_edits" || action === "audit_dates") {
-    const result = documents.get(ctx.from.id, Number(id));
+    const auditId = Number(id);
+    if (!Number.isSafeInteger(auditId) || auditId < 1) return ctx.reply("Разбор документа не найден.");
+    const result = documents.get(ctx.from.id, auditId);
     if (!result) return ctx.reply("Разбор документа не найден.");
     if (action === "audit_edits") {
       return ctx.replyWithDocument(new InputFile(await auditEdits(result), "document-edits.docx"));
     }
-    const count = documents.schedule(ctx.from.id, Number(id), result);
+    const count = documents.schedule(ctx.from.id, auditId, result);
     return ctx.reply(count ? "Добавлено напоминаний: " + count + ". Отправка с 09:00 по Екатеринбургу."
       : "Новых будущих дат для напоминаний нет.");
   }
