@@ -87,7 +87,6 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 @keyframes pulse{0%,100%{opacity:.5}50%{opacity:0} }
 @keyframes halo{0%,100%{opacity:.35}50%{opacity:.65}}
 @media(prefers-reduced-motion:reduce){.flow .dash-slow,.flow .pulse,.flow .halo{animation:none}.flow .pkt{display:none}}
-.cap{display:flex;justify-content:space-between;margin-top:16px;font-family:var(--mono);font-size:15px;letter-spacing:.12em;color:var(--faint)}
 /* table */
 .tbl{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:15px;overflow:hidden;font-size:19.5px}
 .tbl th{font-family:var(--mono);font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:left;padding:17px 26px;background:var(--card2);border-bottom:1px solid var(--border);font-weight:400}
@@ -128,7 +127,6 @@ function diagram(lang) {
         vps: "ТВОЙ VPS · 127.0.0.1",
         users: "УЧАСТНИКИ КЛУБА", each: "свой лимит и память",
         tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
-        cap1: "ОДИН VPS, БЕЗ ДОМЕНА И ВЕБХУКОВ", cap2: "ОБНОВЛЕНИЕ — ОДНА КОМАНДА",
         api: "GIGACHAT API", apiSub: "OAuth · токен 30 мин",
         models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
         chips: ["allowlist", "лимиты", "очередь"], agentSub: "инструменты · память · cron",
@@ -141,7 +139,6 @@ function diagram(lang) {
         vps: "YOUR VPS · 127.0.0.1",
         users: "CLUB MEMBERS", each: "own limits and memory",
         tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
-        cap1: "ONE VPS, NO DOMAIN, NO WEBHOOKS", cap2: "UPDATE IS ONE COMMAND",
         api: "GIGACHAT API", apiSub: "OAuth · 30 min token",
         models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
         chips: ["allowlist", "limits", "queue"], agentSub: "tools · memory · cron",
@@ -272,7 +269,7 @@ function diagram(lang) {
   ${legItem(400, C, s.l2)}
   ${legItem(680, V, s.l3)}
 </svg></div>
-<div class="cap"><span>${s.cap1}</span><span>${s.cap2}</span></div>`;
+`;
 }function page(lang) {
   const ru = lang === "ru";
   // EN живёт в /en/, RU в /ru/; корень — языковой гейт. Ассеты у обеих на уровень выше.
