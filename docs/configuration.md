@@ -177,3 +177,18 @@ version 1; older Iva versions ignore it on rollback. Notices sent by older versi
 recorded IDs and keep their previous behavior. A `closing` entry freezes the exact edit text. The next tick repeats that idempotent edit against the same IDs; Telegram’s “message is not modified” response confirms completion with one external effect.
 
 A received ID is atomically written and fsynced to `proactive.json.receipts` before Outbox acknowledges delivery. The next tick replays the receipt if the main state write failed; `receiptCursor` prevents old receipts from reopening a closed notice. A successful state projection removes the journal. Closing reads enough conversation messages to cover the interval since the notice; 100 is the initial fetch size, followed by larger reads when required.
+
+### Club mode (this fork)
+
+One bot, many users: every Telegram user in `TELEGRAM_ALLOWED_USER_IDS` gets their own memory (`vault/users/<id>/`), their own dialogs and their own daily limits. The **first ID of the allowlist is the owner** — no limits, nightly rollup and reports go there (`TELEGRAM_OWNER_ID` overrides explicitly).
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `USER_DAILY_MESSAGE_LIMIT` | `100` | messages per user per day (`0` disables) |
+| `USER_DAILY_TOKEN_LIMIT` | `150000` | tokens per user per day, counted from `usage.jsonl` (`0` disables) |
+| `SHELL_TOOL` | `owner` | who may run the bash tool in Telegram turns: `owner` / `all` / `off` (background work is never restricted) |
+| `MEMORY_ROLLUP_USERS` | `owner` | nightly rollup target: `owner` / `off` / `all` |
+| `TELEGRAM_SHARED_VAULT` | — | `1` restores upstream behavior: one shared vault, no limits |
+| `TRANSCRIBE_PROVIDER` | `auto` | voice transcription: `deepgram` / `gigachat` / `off` (auto = Deepgram key if set, else GigaChat) |
+
+GigaChat variables: `GIGACHAT_API_KEY` (required), `GIGACHAT_MODEL` (default `GigaChat-2-Pro`), `GIGACHAT_VISION_MODEL`, `GIGACHAT_CONTEXT_WINDOW` (default 131072), `GIGACHAT_BASE_URL`, `GIGACHAT_OAUTH_URL`, `GIGACHAT_SCOPE` (default `GIGACHAT_API_PERS`), `GIGACHAT_MAX_STREAMS` (default 1 — individuals get one generation stream).

@@ -1,0 +1,94 @@
+// Клубный режим: ОДИН бот на многих пользователей, у каждого — своя память.
+//
+// Upstream Ива однопользовательская (docs/ru/faq.md: «vault принадлежит одному человеку»).
+// В клубе память изоляция даётся каталогами: telegram-ход пользователя X живёт в
+// vault/users/<id>/ (daily/, cards/, CORE.md, PERSONA.md), фоновые процессы (ночь,
+// Brain, Brief) работают с vault пользователя-владельца. Корневой vault остаётся
+// тем, что создаёт init-vault, — туда никто из клуба не пишет.
+//
+// Выключатель: TELEGRAM_SHARED_VAULT=1 возвращает прежнее поведение (один vault на всех).
+//
+// Владелец — первый ID из TELEGRAM_ALLOWED_USER_IDS (тем же правилом, каким ходят
+// Notice: scripts/proactive/tick.ts ownerChat) или явный TELEGRAM_OWNER_ID.
+import { join } from "node:path";
+
+export function clubEnabled(): boolean {
+  return (process.env.TELEGRAM_SHARED_VAULT ?? "").trim() !== "1";
+}
+
+/** Идентификатор telegram-пользователя из auth-атрибутов хода; не-telegram ход — null. */
+export function telegramUserIdOfAuth(auth: {
+  readonly initiator?: {
+    readonly authenticator?: string;
+    readonly attributes?: Readonly<Record<string, unknown>> | null;
+  } | null;
+  readonly current?: {
+    readonly authenticator?: string;
+    readonly attributes?: Readonly<Record<string, unknown>> | null;
+  } | null;
+} | undefined): string | null {
+  const pick = (attributes: Readonly<Record<string, unknown>> | null | undefined) => {
+    const id = attributes?.user_id;
+    return typeof id === "string" && id.length > 0 ? id : null;
+  };
+  const initiator = auth?.initiator;
+  if (initiator?.authenticator === "telegram-webhook") return pick(initiator.attributes);
+  return pick(auth?.current?.attributes);
+}
+
+/** ctx хода eve → telegram-пользователь или null (фоновый ход, CLI, расписание). */
+export function turnTelegramUserId(ctx: unknown): string | null {
+  const auth = (
+    ctx as
+      | {
+          session?: {
+            auth?: {
+              initiator?: { authenticator?: string; attributes?: unknown };
+              current?: { authenticator?: string; attributes?: unknown };
+            };
+          };
+        }
+      | undefined
+  )?.session?.auth;
+  if (!auth) return null;
+  return telegramUserIdOfAuth(auth as Parameters<typeof telegramUserIdOfAuth>[0]);
+}
+
+const USER_ID_SAFE = /^[0-9]{2,20}$/;
+
+/** Каталог памяти пользователя внутри корневого vault. Id проверяется: путь строится
+ * только из числового telegram-id, не из чужой строки. */
+export function userVaultDir(root: string, userId: string): string {
+  if (!USER_ID_SAFE.test(userId)) return root;
+  return join(root, "users", userId);
+}
+
+/**
+ * Владелец установки: явный TELEGRAM_OWNER_ID или первый ID allowlist (как у Notice).
+ * Пусто, когда не настроено вовсе.
+ */
+export function telegramOwnerId(): string | null {
+  const explicit = (process.env.TELEGRAM_OWNER_ID ?? "").trim();
+  if (explicit) return explicit;
+  const first = (process.env.TELEGRAM_ALLOWED_USER_IDS ?? "")
+    .split(/[,\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean)[0];
+  return first ?? null;
+}
+
+export function isOwnerTelegramUser(userId: string | null | undefined): boolean {
+  if (!userId) return false;
+  return userId === telegramOwnerId();
+}
+
+/**
+ * Vault telegram-хода: клуб включён и ход от пользователя → users/<id>; иначе корневой.
+ * Для фоновых ходов (ночь, Brief, helper) это всегда корневой vault — но ночь и Brief в
+ * клубе сами целятся в users/<владелец> (scripts/memory/night.ts), потому что память
+ * владельца теперь там.
+ */
+export function telegramTurnVaultDir(root: string, userId: string | null): string {
+  if (!clubEnabled() || userId === null) return root;
+  return userVaultDir(root, userId);
+}

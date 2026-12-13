@@ -8,6 +8,7 @@ import { createRequire } from "node:module";
 import { embedTexts, cosine, hasEmbeddingKey } from "../lib/embeddings.js";
 import { cardIndex, cardTitle } from "../lib/card-index.js";
 import { resolveVaultDir } from "@iva/vault-dir";
+import { telegramTurnVaultDir, turnTelegramUserId } from "../lib/vault-user.ts";
 import { vaultDirErrorText } from "../lib/vault-error.ts";
 import { isRecord } from "../../packages/guards/index.ts";
 import { vaultMarkdownFiles } from "../../packages/vault-walk/index.ts";
@@ -62,8 +63,11 @@ export interface LoadedDocs {
   signature: string;
 }
 
-export async function loadDocs(scopeDirs: string[]): Promise<LoadedDocs> {
-  const vault = resolveVaultDir(process.cwd());
+export async function loadDocs(
+  scopeDirs: string[],
+  vaultRoot: string = resolveVaultDir(process.cwd()),
+): Promise<LoadedDocs> {
+  const vault = vaultRoot;
   // scope приходит в тул свободными строками — их пишет МОДЕЛЬ, а её может завести
   // содержимое чужого сообщения. join(vault, "../..") уводил обход за пределы vault:
   // поиск читал бы .env, ключи и чужие репозитории, а куски их строк уезжали бы модели
@@ -293,10 +297,10 @@ function isVectorIndex(value: unknown): value is Record<string, number[]> {
 }
 
 // Читаем ночной adjacency-граф (scripts/memory/graph.ts). ASSISTANT_GRAPH_PATH — override для тестов.
-function loadGraph(): GraphNodes {
+function loadGraph(vaultRoot: string): GraphNodes {
   const path =
     process.env.ASSISTANT_GRAPH_PATH ||
-    join(resolveVaultDir(process.cwd()), ".graph", "vault-graph.json");
+    join(vaultRoot, ".graph", "vault-graph.json");
   try {
     const parsed: unknown = JSON.parse(readFileSync(path, "utf8"));
     if (!isRecord(parsed)) return {};
@@ -344,10 +348,10 @@ function bfsDistances(
 // --- Плагин: dense-слой + RRF (только MEMORY_SEARCH_MODE=hybrid) --------------------------
 
 // Персистентный индекс эмбеддингов (сайдкар vault/.index/embeddings.json), строит embed-index.ts.
-function loadEmbedIndex(): Record<string, number[]> | null {
+function loadEmbedIndex(vaultRoot: string): Record<string, number[]> | null {
   try {
     const raw = readFileSync(
-      join(resolveVaultDir(process.cwd()), ".index", "embeddings.json"),
+      join(vaultRoot, ".index", "embeddings.json"),
       "utf8",
     );
     const parsed: unknown = JSON.parse(raw);
@@ -367,8 +371,9 @@ async function denseRanked(
   docs: Doc[],
   limit: number,
   signal?: AbortSignal,
+  vaultRoot: string = resolveVaultDir(process.cwd()),
 ): Promise<string[] | null> {
-  const index = loadEmbedIndex();
+  const index = loadEmbedIndex(vaultRoot);
   if (!index) return null;
   const [qvec] = await embedTexts([query], { signal });
   if (!qvec) return null;
@@ -592,6 +597,7 @@ async function mergeDense(
   ranked: string[],
   engine: string,
   input: { query: string; docs: Doc[]; topN: number; signal?: AbortSignal },
+  vaultRoot: string = resolveVaultDir(process.cwd()),
 ): Promise<{ ranked: string[]; engine: string }> {
   if (process.env.MEMORY_SEARCH_MODE !== "hybrid" || !hasEmbeddingKey())
     return { ranked, engine };
@@ -601,6 +607,7 @@ async function mergeDense(
       input.docs,
       input.topN * 4,
       input.signal,
+      vaultRoot,
     );
     if (!dense || dense.length === 0) return { ranked, engine };
     return {
@@ -684,9 +691,10 @@ function scoreHits(input: {
   tokens: string[];
   topN: number;
   history: boolean;
+  vaultRoot: string;
 }): MemoryAnswer {
   const K = 60;
-  const graph = loadGraph();
+  const graph = loadGraph(input.vaultRoot);
   const anchors = input.ranked.slice(0, 3).map((p) => p.replace(/\.md$/, ""));
   const dist = bfsDistances(graph, anchors, 2);
   const baseScore = baseScores(input.ranked, dist, K);
@@ -738,6 +746,7 @@ async function searchMemoryInner(
     history?: boolean;
   },
   signal?: AbortSignal,
+  vaultRoot: string = resolveVaultDir(process.cwd()),
 ): Promise<MemoryAnswer> {
   const parsed = tokenizeQuery(query);
   if ("rejected" in parsed) return parsed.rejected;
@@ -746,16 +755,17 @@ async function searchMemoryInner(
   const topN = limit ?? 12;
   const { docs, signature } = await loadDocs(
     scope && scope.length ? scope : DEFAULT_DIRS,
+    vaultRoot,
   );
   if (docs.length === 0)
     return { count: 0, hits: [] as Hit[], note: "vault пуст или недоступен" };
   const bm25 = rankByBm25(docs, signature, parsed.tokens, topN, past);
-  const merged = await mergeDense(bm25.ranked, bm25.engine, {
-    query,
-    docs,
-    topN,
-    signal,
-  });
+  const merged = await mergeDense(
+    bm25.ranked,
+    bm25.engine,
+    { query, docs, topN, signal },
+    vaultRoot,
+  );
   return scoreHits({
     ranked: merged.ranked,
     engine: merged.engine,
@@ -763,6 +773,7 @@ async function searchMemoryInner(
     tokens: parsed.tokens,
     topN,
     history: past,
+    vaultRoot,
   });
 }
 
@@ -812,10 +823,15 @@ export async function searchMemory(
     scope?: string[];
     history?: boolean;
   },
-  ctx?: { abortSignal?: AbortSignal },
+  ctx?: { abortSignal?: AbortSignal; session?: unknown },
 ): Promise<MemoryAnswer> {
   try {
-    return await searchMemoryInner(input, ctx?.abortSignal);
+    // Клуб: ищем по памяти пользователя хода (users/<id>); фоновый ход — по корневой.
+    const vaultRoot = telegramTurnVaultDir(
+      resolveVaultDir(process.cwd()),
+      turnTelegramUserId(ctx),
+    );
+    return await searchMemoryInner(input, ctx?.abortSignal, vaultRoot);
   } catch (error) {
     const text = vaultDirErrorText(error);
     if (text !== null)

@@ -100,7 +100,7 @@ function betaCommands(
 /** `iva help`: every command in one screen. */
 function printHelp(C: ReturnType<typeof createCliRuntime>["C"]): void {
   console.log(`
-${C.b}Iva CLI${C.x} — manage your personal agent
+${C.b}Giga CLI${C.x} — manage your personal agent
 
 ${C.b}Commands:${C.x}
   ${C.c}iva update${C.x}         update: build the new release beside this one, check it starts, restart
@@ -125,7 +125,7 @@ ${C.b}Commands:${C.x}
   ${C.c}iva proactive${C.x} show|on|off|set <key> <value>  Watch, Brief and Insight settings
   ${C.c}iva colleague${C.x} show|on|off|set|model|remove  Colleague bots: option, roles and models
   ${C.c}iva night${C.x} show|set <key> <value>  Night memory limits and ceilings
-  ${C.c}iva signal${C.x} <source> <text> [--key <k>]  pass a plugin's Signal to Iva; the same key is skipped while pending
+  ${C.c}iva signal${C.x} <source> <text> [--key <k>]  pass a plugin's Signal to Giga; the same key is skipped while pending
   ${C.c}iva post${C.x} --md-file <p>  rich Telegram post to the digest chat or an allowlisted --chat
   ${C.c}iva userbot${C.x} [creds|setup|status|diagnose --json|off]  personal-account userbot proxy
   ${C.c}iva logs${C.x} [poll]     agent logs (or the Telegram bridge) -f
@@ -206,12 +206,12 @@ export function createCliMain(root: string) {
     "-h": cmdHelp,
     "_install-units": () =>
       ok(
-        `${serviceManager() === "launchd" ? "задания Ивы" : "systemd units"} written: ${systemdLifecycle.writeUnits().length}`,
+        `${serviceManager() === "launchd" ? "задания Гиги" : "systemd units"} written: ${systemdLifecycle.writeUnits().length}`,
       ),
     "_activate-units": () => {
       systemdLifecycle.activateUnits();
       ok(
-        `${serviceManager() === "launchd" ? "задания Ивы" : "systemd units"} enabled and active: ${SERVICES.length + TIMERS.length}`,
+        `${serviceManager() === "launchd" ? "задания Гиги" : "systemd units"} enabled and active: ${SERVICES.length + TIMERS.length}`,
       );
     },
     "_await-healthy": services.cmdAwaitHealthy,

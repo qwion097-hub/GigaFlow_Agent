@@ -55,6 +55,11 @@ import { compactionUsageMiddleware, type UsageLabel } from "./lib/usage-tap.ts";
 import { isRecord } from "../packages/guards/index.ts";
 import { getActiveBrokerEnv } from "eve/core/tool-loop";
 import { compactionThreshold } from "./lib/compaction.ts";
+import {
+  GIGACHAT_DEFAULT_BASE_URL,
+  gigachatConfig,
+  gigachatFetch,
+} from "./lib/gigachat.ts";
 
 type WrappableModel = Parameters<typeof wrapLanguageModel>[0]["model"];
 type ModelStreamPart =
@@ -123,6 +128,13 @@ const PROVIDERS = {
     // Ключ необязателен: локальный или self-hosted эндпоинт живёт без авторизации, и тогда
     // openai-compatible не ставит заголовок Authorization вовсе.
     apiKey: process.env.CUSTOM_API_KEY,
+  },
+  gigachat: {
+    // GigaChat Сбера: адрес фиксированный (api.giga.chat), ключ — Basic-ключ авторизации,
+    // который agent/lib/gigachat.ts обменивает на access-токен. Сырой ключ как Bearer
+    // не ставим никогда — поэтому apiKey здесь undefined, авторизация живёт в gigachatFetch.
+    baseURL: process.env.GIGACHAT_BASE_URL ?? GIGACHAT_DEFAULT_BASE_URL,
+    apiKey: undefined,
   },
 } as const satisfies Record<
   ModelProviderName,
@@ -258,6 +270,11 @@ function providerEndpoint(
       return {
         baseURL: (env.CUSTOM_BASE_URL ?? "").trim().replace(/\/+$/, ""),
         apiKey: env.CUSTOM_API_KEY,
+      };
+    case "gigachat":
+      return {
+        baseURL: env.GIGACHAT_BASE_URL ?? GIGACHAT_DEFAULT_BASE_URL,
+        apiKey: env.GIGACHAT_API_KEY,
       };
   }
 }
@@ -1148,6 +1165,17 @@ function makeBareTextModel(
     throw new Error(
       "MODEL_PROVIDER=custom requires CUSTOM_BASE_URL (OpenAI-compatible base, e.g. https://api.example.com/v1) — run: iva config",
     );
+  // GigaChat говорит на своём диалекте (functions вместо tools, OAuth вместо ключа):
+  // перевод целиком живёт в его fetch-шиме, клиенту остаётся обычный chat/completions.
+  if (targetProvider === "gigachat")
+    return createOpenAICompatible({
+      name: "iva-gigachat",
+      baseURL: endpoint.baseURL,
+      // Сырой ключ Bearer'ом не ставим: авторизация — access-токен внутри gigachatFetch.
+      apiKey: undefined,
+      fetch: gigachatFetch(gigachatConfig(env)),
+      includeUsage: true,
+    })(model);
   return createOpenAICompatible({
     name: `iva-${targetProvider}`,
     baseURL: endpoint.baseURL,

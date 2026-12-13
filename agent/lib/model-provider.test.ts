@@ -52,12 +52,13 @@ function runInRepo(script: string, env: Record<string, string>) {
   );
 }
 
-test("model provider selection defaults to Ollama", () => {
+test("model provider selection defaults to GigaChat", () => {
   assert.deepEqual(resolveModelProvider({}), {
-    name: "ollama",
-    model: "deepseek-v4-pro",
-    visionModel: "gemma4:31b",
-    compatibleReasoning: true,
+    name: "gigachat",
+    model: "GigaChat-2-Pro",
+    // Vision-переменной нет дефолта: картинку смотрит сама модель чата (attachments).
+    visionModel: "GigaChat-2-Pro",
+    compatibleReasoning: false,
   });
 });
 
@@ -169,6 +170,7 @@ test("every supported provider keeps its own default model", () => {
       "claude-fable-5-2",
       "gemini-4-neon",
       "openai/gpt-5.1",
+      "GigaChat-2-Pro",
     ],
   );
 });
@@ -246,6 +248,7 @@ test("every supported provider keeps its own default vision model", () => {
       (name) => resolveModelProvider({ MODEL_PROVIDER: name }).visionModel,
     ),
     // codex, claude и antigravity — без своей переменной: у подписок это их же текстовая модель.
+    // gigachat — тоже без дефолта: картинку смотрит сама модель чата (attachments).
     [
       "gemma4:31b",
       "qwen3.7-plus",
@@ -253,6 +256,7 @@ test("every supported provider keeps its own default vision model", () => {
       "claude-fable-5-2",
       "gemini-4-neon",
       "google/gemini-2.5-flash",
+      "GigaChat-2-Pro",
     ],
   );
 });
@@ -380,6 +384,7 @@ test("model provider selection rejects values that would split runtime identity"
       "antigravity",
       "openrouter",
       "custom",
+      "gigachat",
     ],
   );
   const garbage = [
@@ -417,7 +422,7 @@ test("the refusal names the bad value, every accepted name and the fix", () => {
   const message = invalidModelProviderMessage("ollmaa");
   assert.equal(
     message,
-    'Invalid MODEL_PROVIDER "ollmaa"; expected one of: ollama, opencode, codex, claude, antigravity, openrouter, custom — run: iva config',
+    'Invalid MODEL_PROVIDER "ollmaa"; expected one of: ollama, opencode, codex, claude, antigravity, openrouter, custom, gigachat — run: iva config',
   );
   for (const name of MODEL_PROVIDER_NAMES)
     assert.match(message, new RegExp(name));
@@ -526,7 +531,7 @@ test("runtime startup rejects an invalid provider before choosing a config", () 
     assert.notEqual(result.status, 0, module);
     assert.match(
       result.stderr,
-      /Invalid MODEL_PROVIDER "ollmaa"; expected one of: ollama, opencode, codex, claude, antigravity, openrouter, custom — run: iva config/,
+      /Invalid MODEL_PROVIDER "ollmaa"; expected one of: ollama, opencode, codex, claude, antigravity, openrouter, custom, gigachat — run: iva config/,
       module,
     );
   }
@@ -756,7 +761,7 @@ test("property: every value outside the list is refused, with the list in the re
       // Перечень в отказе — канонический порядок целиком, а не «одно из».
       assert.ok(
         invalidModelProviderMessage(value).includes(
-          "ollama, opencode, codex, claude, antigravity, openrouter, custom",
+          "ollama, opencode, codex, claude, antigravity, openrouter, custom, gigachat",
         ),
       );
     }),

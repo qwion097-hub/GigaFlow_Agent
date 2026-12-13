@@ -9,6 +9,7 @@ import {
   makeTextModel,
 } from "./provider.ts";
 import { makeClaudeCliModel } from "./lib/claude-cli.ts";
+import { gigachatFetch } from "./lib/gigachat.ts";
 import {
   chatCompletionsUsageTokens,
   recordVisionStreamUsage,
@@ -45,6 +46,17 @@ export async function describeImage(
 
   const { baseURL, apiKey, visionModel } = providerConfig;
   if (!apiKey || !visionModel) return "";
+  if (providerName === "gigachat") {
+    // Картинки GigaChat едут через его шим: image_url (data-URL) конвертируется в
+    // POST /files → attachments внутри gigachatFetch, ключ в Authorization не едет.
+    return await describeWithCompatible(
+      bytes,
+      mimeType,
+      prompt,
+      { baseURL, apiKey: "", visionModel },
+      gigachatFetch(),
+    );
+  }
   if (
     providerName === "opencode" &&
     providerConfig.opencodeVisionProtocol === "responses"
@@ -83,17 +95,22 @@ async function describeWithCompatible(
   mimeType: string | undefined,
   prompt: string,
   target: { baseURL: string; apiKey: string; visionModel: string },
+  fetchFn: typeof fetch = fetch,
 ): Promise<string> {
   const signal = AbortSignal.timeout(VISION_TIMEOUT_MS);
   try {
-    const res = await fetch(`${target.baseURL}/chat/completions`, {
+    const res = await fetchFn(`${target.baseURL}/chat/completions`, {
       signal,
       method: "POST",
       headers: {
-        Authorization: `Bearer ${target.apiKey}`,
+        // Ключа может не быть (gigachat: авторизация внутри его fetch-шима) — тогда
+        // заголовок не ставится вовсе.
+        ...(target.apiKey
+          ? { Authorization: `Bearer ${target.apiKey}` }
+          : {}),
         "Content-Type": "application/json",
         // Go без ID диалога и User-Agent отвечает 4xx; у остальных провайдеров тут пусто.
-        ...(providerRequestHeaders() ?? {}),
+        ...(providerName === "gigachat" ? {} : providerRequestHeaders() ?? {}),
       },
       body: JSON.stringify({
         model: target.visionModel,

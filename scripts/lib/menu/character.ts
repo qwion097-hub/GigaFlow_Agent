@@ -67,7 +67,7 @@ function renderQuestion(st: MenuState, ctx: MenuContext) {
 function renderPortrait(st: MenuState, ctx: MenuContext) {
   const code = st.data.quiz?.code;
   const text = [
-    `# ${ctx.tr("🎭 Iva's character", "🎭 Характер Ивы")}`,
+    `# ${ctx.tr("🎭 Giga's character", "🎭 Характер Гиги")}`,
     quizSummary(code ?? "", ctx.getLang() === "en" ? "en" : "ru"),
     button(
       ctx.tr("✅ Accept", "✅ Принять"),
@@ -86,10 +86,10 @@ export default {
   // Заход на экран (verb o) — интро-предупреждение. Квиз стартует по кнопке go.
   render(st: MenuState, ctx: MenuContext) {
     const text = [
-      `# ${ctx.tr("🎭 Iva's character", "🎭 Характер Ивы")}`,
+      `# ${ctx.tr("🎭 Giga's character", "🎭 Характер Гиги")}`,
       ctx.tr(
-        "10 statements about what you want Iva to be like.",
-        "10 утверждений о том, какой ты хочешь видеть Иву.",
+        "10 statements about what you want Giga to be like.",
+        "10 утверждений о том, какой ты хочешь видеть Гигу.",
       ),
       button(ctx.tr("Start", "Начать"), `iva_menu:${SID}:go`),
       menuBackLine(ctx, PARENT),

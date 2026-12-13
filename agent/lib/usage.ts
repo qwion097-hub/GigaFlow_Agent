@@ -34,6 +34,9 @@ export interface UsageRecord {
   step: number;
   request?: UsageRequest;
   subagent?: string;
+  // Клуб: telegram-пользователь хода (agent/lib/vault-user.ts); у фоновых ходов поля нет
+  // — JSON.stringify его опускает, строки остаются прежними байт в байт.
+  user?: string;
   // Строка ребёнка, запущенного встроенным `agent`: чей ход его породил. eve отдаёт это в
   // ctx.session.parent; у строк основной сессии полей нет, JSON.stringify их опускает.
   parentSessionId?: string;

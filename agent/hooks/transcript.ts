@@ -5,8 +5,10 @@ import {
 } from "../lib/eve-auth.ts";
 import { defineHook } from "eve/hooks";
 // Двусторонний транскрипт: финальный ответ Iva дозаписывается в ТОТ ЖЕ дневной файл
-// vault, что и реплики юзера (agent/lib/telegram-inbound.ts).
+// vault, что и реплики юзера (agent/lib/telegram-inbound.ts). В клубе — в дневник
+// того же пользователя, чей ход отвечает (agent/lib/vault-user.ts).
 import { appendDaily } from "../lib/vault-daily.js";
+import { telegramUserIdOfAuth } from "../lib/vault-user.ts";
 import { withoutWidgetCode } from "../lib/telegram-widget.ts";
 
 export default defineHook({
@@ -40,7 +42,11 @@ export default defineHook({
       // и в дневной файл не пишется (ADR-0020).
       if (!text || text === "QUIET") return;
       // Код виджета памяти не нужен: в дневной файл идёт его подпись.
-      appendDaily("[iva]", withoutWidgetCode(text));
+      appendDaily(
+        "[iva]",
+        withoutWidgetCode(text),
+        telegramUserIdOfAuth(ctx.session.auth),
+      );
     },
   },
 });

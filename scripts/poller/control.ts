@@ -354,7 +354,7 @@ function dailyTapContext(context: string): string {
 
 function tapText(data: string, context: string): string {
   if (context === "") return data;
-  const label = tr("button under Iva's message", "кнопка под сообщением Ивы");
+  const label = tr("button under Giga's message", "кнопка под сообщением Гиги");
   return `${data}\n\n(${label}: «${context}»)`;
 }
 
@@ -1368,19 +1368,47 @@ async function stopCommand({ update, io, chatId }: ControlCommand) {
 
 // /usage — token spend from data/usage.jsonl. Out-of-band and FREE (we don't call the model).
 async function reportUsage({ text, chatId }: ControlCommand) {
-  return replySucceeded(await replyTo(chatId, usageReportText(text)));
+  return replySucceeded(
+    await replyTo(chatId, await usageReportText(text, String(chatId))),
+  );
 }
 
-function usageReportText(text: string): string {
+async function usageReportText(
+  text: string,
+  chatId?: string,
+): Promise<string> {
   try {
     const agg = summarize(readEntries(), {
       window: parseWindow(text.split(/\s+/).slice(1).join(" ")),
       now: Date.now(),
       tz: process.env.ASSISTANT_TIMEZONE,
     });
-    return formatUsageReport(agg);
+    const base = formatUsageReport(agg);
+    // Клуб: в личке (chat id = user id) /usage снизу показывает персональный остаток дня.
+    const personal = chatId === undefined ? null : await clubLimitsLine(chatId);
+    return personal ? `${base}\n\n${personal}` : base;
   } catch (e: unknown) {
     return "Couldn't read the usage log: " + errorMessage(e);
+  }
+}
+
+/** Персональная строка лимитов клуба; сбой чтения — просто без строки. */
+async function clubLimitsLine(chatId: string): Promise<string | null> {
+  try {
+    const { usageFor, limitsEnabled } = await import(
+      "../../agent/lib/usage-limits.ts"
+    );
+    const { isOwnerTelegramUser } = await import(
+      "../../agent/lib/vault-user.ts"
+    );
+    if (!limitsEnabled()) return null;
+    const usage = usageFor(chatId);
+    const tokens = usage.tokens.toLocaleString("ru-RU");
+    if (isOwnerTelegramUser(chatId))
+      return `👑 Владелец — без лимитов. Сегодня: ${usage.messages} сообщ. / ${tokens} токенов.`;
+    return `Сегодня: ${usage.messages}/${usage.messageLimit} сообщ. · ${tokens}/${usage.tokenLimit.toLocaleString("ru-RU")} токенов.`;
+  } catch {
+    return null;
   }
 }
 
@@ -1527,8 +1555,8 @@ async function reportUnidentified(run: ResetRun, status: SentMessage | null) {
     run.chatId,
     status,
     tr(
-      "⚠️ I couldn't identify this conversation. In a group, reply /new to Iva's latest message.",
-      "⚠️ Не удалось определить этот диалог. В группе ответьте /new на последнее сообщение Iva.",
+      "⚠️ I couldn't identify this conversation. In a group, reply /new to Giga's latest message.",
+      "⚠️ Не удалось определить этот диалог. В группе ответьте /new на последнее сообщение Гиги.",
     ),
   );
   return replySucceeded(status);
@@ -1606,8 +1634,8 @@ const RESET_FAILURE_TEXTS = new Map<string, () => string>([
 
 const resetIncompleteText = () =>
   tr(
-    "⚠️ Conversation reset recovery is incomplete. Iva will retry it before accepting queued work.",
-    "⚠️ Восстановление после сброса не завершено. Iva повторит его до приёма задач из очереди.",
+    "⚠️ Conversation reset recovery is incomplete. Giga will retry it before accepting queued work.",
+    "⚠️ Восстановление после сброса не завершено. Гига повторит его до приёма задач из очереди.",
   );
 
 function resetFailureText(failure: ResetFailure): string {
@@ -1637,8 +1665,8 @@ function backoffIntentSaved(reset: ActiveReset, failure: ResetFailure) {
 async function finishReset(reset: ActiveReset) {
   const text = (await restartFailed(reset.cmd))
     ? tr(
-        "⚠️ Conversation reset, but Iva couldn't restart.",
-        "⚠️ Диалог сброшен, но перезапустить Iva не удалось.",
+        "⚠️ Conversation reset, but Giga couldn't restart.",
+        "⚠️ Диалог сброшен, но перезапустить Гигу не удалось.",
       )
     : reset.copy.complete;
   await editStatus(reset.chatId, reset.status, text);

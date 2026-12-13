@@ -9,6 +9,7 @@ Iva runs on your server with your keys. Here is every external service it talks 
 | **OpenCode Go** (ex-Zen)          | ~$10/mo ($5 first month)     | ~23 models fetched live at setup — `deepseek-v4-pro` (default), `kimi-k3`, `kimi-k2.7-code`, `glm-5.2`, `minimax-m3`, `qwen3.7-max`, `grok-4.5`…            | `qwen3.7-plus`, override with `OPENCODE_VISION_MODEL`              |
 | **Ollama Cloud**                  | ~$20/mo                      | ~19 models fetched live — `deepseek-v4-pro` (default), `kimi-k3`, `glm-5.2`, `minimax-m3`, `gpt-oss:120b`…                                                  | `gemma4:31b`, override with `OLLAMA_VISION_MODEL`                  |
 | **OpenRouter**                    | pay-as-you-go                | 300+ models across vendors — pick any slug (`vendor/model`)                                                                                                 | `google/gemini-2.5-flash`, override with `OPENROUTER_VISION_MODEL` |
+| **GigaChat (Sber)**                | freemium: 365M tokens / 12 mo, then pay-as-you-go | `GigaChat-2` (Lite), `GigaChat-2-Pro` (default), `GigaChat-2-Max`, `GigaChat-3-Ultra` — 128k context each | the chat model itself (`GigaChat-2-Pro`/`Max` see images), no extra key |
 | **OpenAI (ChatGPT subscription)** | your existing Plus/Pro/Team  | the models your plan exposes (`gpt-6.1-sol`, `gpt-6-sol`, `gpt-6-luna`, `gpt-5.x`), fetched live                                                            | same subscription (multimodal), no variable                        |
 | **Claude (Pro/Max subscription)** | your existing Pro/Max plan   | Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5 (`claude-fable-5-2`, `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`), the ones the plan's picker has | same subscription (multimodal), no variable                        |
 | **Custom (OpenAI-compatible)**    | whatever your endpoint costs | whatever your endpoint serves — the wizard reads `GET {base}/models` when there is one, otherwise you type the id                                           | the chat model itself, or a slug in `CUSTOM_VISION_MODEL`          |
@@ -26,6 +27,30 @@ MODEL_PROVIDER=opencode   # or ollama / openrouter / codex / claude / custom, th
 Those six names, spelled exactly. Anything else — `ollmaa`, `OLLAMA` — stops the agent at startup with the list of accepted names, instead of running Ollama under a name nobody configured ([troubleshooting.md](troubleshooting.md)).
 
 OpenCode Go only serves clients that identify themselves: every request carries Iva's own `User-Agent` (`iva/<version>`) and a stable conversation id in `x-opencode-session` — the eve session id, or one id per process where there is no session (declared nodes, vision). Without them Go answers `MissingSessionID` on every turn ([Go docs](https://opencode.ai/docs/go/#where-can-i-use-it)). Other providers get neither header.
+
+
+### GigaChat (Sber) — the club default
+
+This fork's default provider: one shared key from Sber's Studio ([console](https://developers.sber.ru/studio/workspaces/my-space/get/gigachat-api)) serves a whole club of users — every member gets their own memory, dialogs and daily limits (see [configuration.md](configuration.md)).
+
+Setup:
+
+```bash
+# .env
+MODEL_PROVIDER=gigachat
+GIGACHAT_API_KEY=...      # Authorization key from Studio (Client ID:Secret in Base64)
+GIGACHAT_MODEL=GigaChat-2-Pro
+```
+
+Facts worth knowing (checked against the official docs, 12.2026):
+
+- **Endpoint**: `https://api.giga.chat/v1` (the legacy `gigachat.devices.sberbank.ru` shuts down 24.12.2026). OAuth token endpoint: `https://ngw.devices.sberbank.ru:9443/api/v2/oauth`; the access token lives 30 minutes and is refreshed automatically.
+- **TLS**: GigaChat sits behind the Russian trusted root CA (НУЦ Минцифры). Node needs `NODE_EXTRA_CA_CERTS=/path/to/russian_trusted_root_ca_pem.crt` (the installer downloads it from `gu-st.ru` and wires it into `.env` for you).
+- **Models** (128k context each): `GigaChat-2` (Lite — cheap everyday), `GigaChat-2-Pro` (default — instructions, code), `GigaChat-2-Max` (hard creative tasks), `GigaChat-3-Ultra` (freemium for individuals). Prices per 1M tokens: Lite 65 ₽, Pro 500 ₽, Max 650 ₽.
+- **Freemium**: individuals get 365M free tokens for 12 months (Lite 250M / Pro 40M / Max 25M / Ultra 50M) — a club of friends lives on this for months.
+- **One stream**: individuals get a single generation stream — Giga queues `chat/completions` calls (default `GIGACHAT_MAX_STREAMS=1`) so parallel turns never fight.
+- **Wire format**: GigaChat speaks `functions`/`function_call`, not OpenAI's `tools`/`tool_calls`; images go through `POST /files` + `attachments`, not `image_url`. The translation lives in `agent/lib/gigachat.ts` — the rest of the agent doesn't know the difference.
+- **Extras on the same key**: voice transcription (audio attachments), image generation (the `giga_image` tool, built-in `text2image`), and optional hybrid-search embeddings (`EmbeddingsGigaR`) — see `MEMORY_EMBED_PROVIDER=gigachat`.
 
 Start with Go: half the price, ~23 models to switch between (the wizard pulls the live list, so new ones like `kimi-k3` appear on their own). Keys, model pick and context-window settings live in [configuration.md](configuration.md).
 

@@ -6,6 +6,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import type { Readable } from "node:stream";
 import { Worker } from "node:worker_threads";
+import { isOwnerTelegramUser, turnTelegramUserId } from "../lib/vault-user.ts";
 
 // Host-native bash. Переопределяет встроенный sandbox-bash eve: команда выполняется
 // напрямую на реальной файловой системе VPS через node:child_process (без sandbox).
@@ -652,6 +653,22 @@ export default defineTool({
       ),
   }),
   async execute({ command, cwd, timeoutMs }, ctx) {
+    // Клуб: shell ходит по реальной ФС без песочницы, и .env с ключами читается
+    // командой за один вызов. SHELL_TOOL (owner | all | off) решает, кому он
+    // доступен в telegram-ходах; фоновым ходам и CLI (не telegram) — как был.
+    const shellMode = (process.env.SHELL_TOOL ?? "owner").trim().toLowerCase();
+    if (shellMode !== "all") {
+      const telegramUser = turnTelegramUserId(ctx);
+      const ownerAllowed =
+        shellMode === "owner" && telegramUser !== null && isOwnerTelegramUser(telegramUser);
+      if (telegramUser !== null && (shellMode === "off" || !ownerAllowed))
+        return {
+          stdout: "",
+          stderr:
+            "Shell в этом чате недоступен: выполни задачу встроенными инструментами (read_file, write_file, memory_search и др.).",
+          exitCode: 1,
+        };
+    }
     const timeout = timeoutMs ?? 120_000;
     if (
       !Number.isSafeInteger(timeout) ||

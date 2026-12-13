@@ -240,6 +240,32 @@ export const CATALOG: Record<string, ProviderCatalogEntry> = {
     // мастер спрашивает id текстом.
     models: [],
   },
+  gigachat: {
+    label: "GigaChat (Сбер)",
+    // Ключ из личного кабинета Сбера (Studio) обязателен: им получают access-токен.
+    auth: "key",
+    // Адрес целевой — api.giga.chat (legacy gigachat.devices.sberbank.ru отключается
+    // 24.12.2026), поэтому в переменной не нуждается.
+    base: "https://api.giga.chat/v1",
+    baseVar: null,
+    keyVar: "GIGACHAT_API_KEY",
+    modelVar: "GIGACHAT_MODEL",
+    // Дефолт клуба: баланс качества и freemium-бюджета (Pro — 40 млн токенов на 12 мес).
+    def: "GigaChat-2-Pro",
+    // Vision-переменная согласована с MODEL_PROVIDERS (дефолта нет: картинку смотрит сама
+    // модель чата через attachments — agent/lib/gigachat.ts переводит image_url).
+    visionVar: "GIGACHAT_VISION_MODEL",
+    visionDef: null,
+    // Вшитый список = запасной путь живого GET /models. Все id из docs «Выбор модели»:
+    // legacy-алиас GigaChat и линейка GigaChat-2 / GigaChat-3-Ultra (freemium физлиц).
+    models: [
+      "GigaChat",
+      "GigaChat-2",
+      "GigaChat-2-Pro",
+      "GigaChat-2-Max",
+      "GigaChat-3-Ultra",
+    ],
+  },
 };
 
 // The one place the CLI half turns a configured MODEL_PROVIDER into a provider. Exact match,
@@ -468,9 +494,122 @@ async function liveSource(
     return await claudeCatalog(listClaudeCatalog, claudeEnv);
   if (provider === "antigravity")
     return await antigravityCatalog(listAntigravityCatalog, antigravityEnv);
+  // GigaChat ключом Bearer'ом не становится: сначала OAuth-обмен, потом GET /models.
+  if (provider === "gigachat")
+    return await gigachatCatalog(key, endpoint, fetchFn);
   if (endpoint && provider !== "openrouter")
     return await httpCatalog(provider, key, endpoint, fetchFn);
   return null;
+}
+
+// OAuth-эндпоинт Сбера и scope физлиц. Дубликат констант из agent/lib/gigachat.ts —
+// импортировать authored tree нельзя (ADR-0003), эта половина грузится на инсталле.
+const GIGACHAT_OAUTH_URL =
+  process.env.GIGACHAT_OAUTH_URL || "https://ngw.devices.sberbank.ru:9443/api/v2/oauth";
+const GIGACHAT_SCOPE = process.env.GIGACHAT_SCOPE || "GIGACHAT_API_PERS";
+
+/**
+ * Ключ .env → Basic-ключ авторизации. В кабинете ключ уже Client ID:Client Secret в Base64;
+ * руками вставленная пара «id:secret» кодируется здесь же. Повтор правила из
+ * agent/lib/gigachat.ts (gigachatBasicKey) — копии не должны разъехаться.
+ */
+function gigachatBasicKey(rawKey: string): string {
+  const key = rawKey.trim();
+  if (key.length === 0) return key;
+  if (/^[A-Za-z0-9+/=_-]+$/.test(key)) {
+    try {
+      const decoded = Buffer.from(key, "base64").toString("utf8");
+      if (decoded.includes(":")) return key;
+    } catch {
+      /* не декодируется — закодируем ниже */
+    }
+  }
+  return Buffer.from(key, "utf8").toString("base64");
+}
+
+/** Access-токен по ключу. Бросает ModelCatalogError с кодом 401/403 → auth_rejected. */
+async function gigachatAccessToken(
+  key: string,
+  fetchFn: typeof fetch,
+): Promise<string> {
+  const res = await fetchFn(GIGACHAT_OAUTH_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      Accept: "application/json",
+      Authorization: `Basic ${gigachatBasicKey(key)}`,
+    },
+    body: new URLSearchParams({ scope: GIGACHAT_SCOPE }).toString(),
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (res.status === 401 || res.status === 403)
+    throw new ModelCatalogError(
+      "auth_rejected",
+      `provider rejected credentials (${res.status})`,
+      { status: res.status },
+    );
+  if (!res.ok)
+    throw new ModelCatalogError(
+      "catalog_unavailable",
+      `GigaChat OAuth returned HTTP ${res.status}`,
+      { status: res.status },
+    );
+  const json = (await res.json().catch(() => null)) as
+    | { access_token?: unknown }
+    | null;
+  const token =
+    json && typeof json.access_token === "string" ? json.access_token : "";
+  if (token.length === 0)
+    throw new ModelCatalogError(
+      "catalog_invalid",
+      "GigaChat OAuth response has no access_token",
+    );
+  return token;
+}
+
+/** Живой каталог GigaChat: OAuth-обмен, GET /models; отказ поднимается в fetchModelOptions. */
+async function gigachatCatalog(
+  key: string | undefined,
+  endpoint: string | undefined,
+  fetchFn: typeof fetch,
+): Promise<ModelOption[]> {
+  if (!key || !endpoint)
+    throw new ModelCatalogError(
+      "auth_rejected",
+      "GIGACHAT_API_KEY is not set",
+    );
+  const token = await gigachatAccessToken(key, fetchFn);
+  const res = await fetchFn(`${endpoint}/models`, {
+    headers: { Authorization: `Bearer ${token}` },
+    signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+  });
+  if (res.status === 401 || res.status === 403)
+    throw new ModelCatalogError(
+      "auth_rejected",
+      `provider rejected credentials (${res.status})`,
+      { status: res.status },
+    );
+  if (!res.ok)
+    throw new ModelCatalogError(
+      "catalog_unavailable",
+      `model catalog returned HTTP ${res.status}`,
+      { status: res.status },
+    );
+  return validOptions("gigachat", await catalogData(res)).sort((a, b) =>
+    a.id.localeCompare(b.id),
+  );
+}
+
+/** Проверка ключа для визарда/доктора: 401/403 — отказ, остальное — мягкий «похоже, живой». */
+async function gigachatKeyState(key: string): Promise<string | null> {
+  try {
+    await gigachatAccessToken(key, fetch);
+    return null;
+  } catch (e) {
+    if (e instanceof ModelCatalogError && e.code === "auth_rejected")
+      return "провайдер отверг ключ (проверь GIGACHAT_API_KEY)";
+    return null; // сетевой сбой — мягкая политика probeKey
+  }
 }
 
 /** Список моделей подписки antigravity (Gemini через agy acp); сбой — запасной список. */
@@ -584,6 +723,8 @@ export async function checkKey(
     return provider === "antigravity"
       ? await antigravityKeyState()
       : await claudeKeyState();
+  // GigaChat: ключ проверяется OAuth-обменом, прямым Bearer к /models он не едет.
+  if (provider === "gigachat") return await gigachatKeyState(key);
   if (!cat || !endpoint) return null;
   // OpenRouter has a dedicated auth-only endpoint; the others validate via /models.
   const url =

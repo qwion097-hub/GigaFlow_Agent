@@ -1,4 +1,4 @@
-# IVA brand
+# GIGA brand
 
 The logo is two leaves and the word **IVA**. All files live in [`docs/brand/`](brand/) and are served at `https://iva-agent.com/brand/…`. Every SVG is paths only: no fonts, no `<text>`, no effects.
 

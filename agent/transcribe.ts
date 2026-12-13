@@ -45,8 +45,9 @@ export function keytermsForRequest(terms: string[]): string[] {
   return kept;
 }
 
-// Хвост запроса с keyterm; без настройки — пустая строка, и запрос совпадает с прежним байт в байт.
-function keytermQuery(raw: string | undefined): string {
+// Хвост запроса с keyterm собирается через URLSearchParams (не конкатенацией строк),
+// так что значения владельца безопасно кодируются на границе.
+function keytermsForRequest_(raw: string | undefined): string[] {
   const terms = parseKeyterms(raw);
   const kept = keytermsForRequest(terms);
   if (kept.length < terms.length)
@@ -55,17 +56,80 @@ function keytermQuery(raw: string | undefined): string {
       `[transcribe] DEEPGRAM_KEYTERMS: в запрос идут ${kept.length} из ${terms.length} ` +
         `(не больше ${KEYTERMS_LIMIT} слов и ${KEYTERMS_BYTES} байт)`,
     );
-  return kept.map((term) => `&keyterm=${encodeURIComponent(term)}`).join("");
+  return kept;
 }
 
 const TRANSCRIBE_TIMEOUT_MS = 120_000;
 
+// Язык едет в URL запроса: значение DEEPGRAM_LANGUAGE проверяем форматом (multi или
+// ISO-код вида ru, en-US), всё остальное — фолбэк multi, а не сырая строка в адресе.
+function safeDeepgramLanguage(raw: string | undefined): string {
+  const value = (raw ?? "multi").trim();
+  return /^(multi|[a-z]{2,3}(-[A-Za-z0-9]{2,8})?)$/i.test(value)
+    ? value
+    : "multi";
+}
+
+/**
+ * Кто расшифровывает голос: TRANSCRIBE_PROVIDER (auto | deepgram | gigachat | off).
+ * auto — Deepgram по ключу, без ключа — GigaChat (если модель вообще GigaChat и ключ есть),
+ * иначе прежнее поведение Deepgram (упадёт с внятной ошибкой без ключа).
+ */
 export async function transcribe(audio: ArrayBuffer): Promise<string> {
-  const language = process.env.DEEPGRAM_LANGUAGE || "multi";
-  const url =
-    `https://api.deepgram.com/v1/listen?model=nova-3&language=${language}` +
-    `&punctuate=true&smart_format=true` +
-    keytermQuery(process.env.DEEPGRAM_KEYTERMS);
+  const mode = (process.env.TRANSCRIBE_PROVIDER ?? "auto")
+    .trim()
+    .toLowerCase();
+  if (mode === "off")
+    throw new Error("Транскрипция выключена (TRANSCRIBE_PROVIDER=off)");
+  if (mode === "gigachat") return transcribeViaGigachat(audio);
+  if (mode === "deepgram") return transcribeDeepgram(audio);
+  // auto: Deepgram по ключу; без ключа — GigaChat того же провайдера модели.
+  if ((process.env.DEEPGRAM_API_KEY ?? "").trim())
+    return transcribeDeepgram(audio);
+  if (
+    (process.env.MODEL_PROVIDER ?? "gigachat") === "gigachat" &&
+    (process.env.GIGACHAT_API_KEY ?? "").trim()
+  )
+    return transcribeViaGigachat(audio);
+  return transcribeDeepgram(audio);
+}
+
+/** Расшифровка моделью GigaChat: аудио → /files → chat с attachments. */
+async function transcribeViaGigachat(audio: ArrayBuffer): Promise<string> {
+  const { transcribeGigachat } = await import("./lib/gigachat.ts");
+  const { resolveModelProvider } = await import("./lib/model-provider.ts");
+  const textModel = resolveModelProvider().model;
+  const result = await transcribeGigachat(audio);
+  // Транскрипция тратит токены того же клубного ключа мимо шага хода — пишем строку
+  // в usage.jsonl швом vision-строк: сбой учёта транскрипцию не отнимает.
+  const { recordVisionUsage } = await import("./lib/usage-tap.ts");
+  recordVisionUsage(
+    `${textModel}#transcribe`,
+    result.tokens === null
+      ? null
+      : {
+          in: result.tokens.in,
+          out: result.tokens.out,
+          cacheRead: 0,
+          cacheWrite: 0,
+        },
+  );
+  return result.text;
+}
+
+async function transcribeDeepgram(audio: ArrayBuffer): Promise<string> {
+  // Адрес собирается через URL + URLSearchParams: значения владельца кодируются на
+  // границе, сырые строки в URL не конкатенируются.
+  const url = new URL("https://api.deepgram.com/v1/listen");
+  url.searchParams.set("model", "nova-3");
+  url.searchParams.set(
+    "language",
+    safeDeepgramLanguage(process.env.DEEPGRAM_LANGUAGE),
+  );
+  url.searchParams.set("punctuate", "true");
+  url.searchParams.set("smart_format", "true");
+  for (const term of keytermsForRequest_(process.env.DEEPGRAM_KEYTERMS))
+    url.searchParams.append("keyterm", term);
   const signal = AbortSignal.timeout(TRANSCRIBE_TIMEOUT_MS);
   try {
     const res = await fetch(url, {

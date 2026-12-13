@@ -101,6 +101,13 @@ export async function processMediaPart(
   const failures: string[] = [];
   const caption = readTelegramMessageText(raw, "").text.trim();
   const capSuffix = caption ? `\n\n${caption}` : "";
+  // Клуб: вложение и строка о нём — в память отправителя (users/<id>), см. vault-user.ts.
+  const rawFrom =
+    typeof raw.from === "object" && raw.from !== null
+      ? (raw.from as Record<string, unknown>)
+      : undefined;
+  const senderId =
+    typeof rawFrom?.id === "string" && rawFrom.id.length > 0 ? rawFrom.id : null;
   try {
     let cached = null;
     if (media.fileUniqueId) {
@@ -162,6 +169,7 @@ export async function processMediaPart(
             appendDaily(
               tag,
               `${tr("(file >20MB — Telegram won't hand it to bots)", "(файл >20MB — Telegram не отдаёт его ботам)")}${capSuffix}`,
+              senderId,
             );
           }
           try {
@@ -201,6 +209,7 @@ export async function processMediaPart(
           media.tag,
           media.mimeType,
           localStamp(),
+          senderId,
         );
       }
       if (!bytes)
@@ -271,6 +280,7 @@ export async function processMediaPart(
             body
               ? `![[${rel}]]\n\n${body}${capSuffix}`
               : `![[${rel}]]${capSuffix}`,
+            senderId,
           )
         : undefined;
     if (

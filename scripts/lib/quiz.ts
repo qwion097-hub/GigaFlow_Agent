@@ -30,8 +30,8 @@ export const QUIZ = [
     axis: "tone",
     pole: 1,
     text: {
-      en: "I'd like Iva to support me, not just solve the task.",
-      ru: "Хочу, чтобы Ива поддерживала, а не только решала задачу.",
+      en: "I'd like Giga to support me, not just solve the task.",
+      ru: "Хочу, чтобы Гига поддерживала, а не только решала задачу.",
     },
   },
   {
@@ -48,8 +48,8 @@ export const QUIZ = [
     axis: "tone",
     pole: -1,
     text: {
-      en: "Iva should speak plainly and businesslike, even if it sounds blunt.",
-      ru: "Пусть Ива говорит прямо и по-деловому, даже если это звучит резко.",
+      en: "Giga should speak plainly and businesslike, even if it sounds blunt.",
+      ru: "Пусть Гига говорит прямо и по-деловому, даже если это звучит резко.",
     },
   },
   {
@@ -75,8 +75,8 @@ export const QUIZ = [
     axis: "init",
     pole: 1,
     text: {
-      en: "Iva may write first and remind me about things.",
-      ru: "Ива может писать первой и напоминать о делах.",
+      en: "Giga may write first and remind me about things.",
+      ru: "Гига может писать первой и напоминать о делах.",
     },
   },
   {
@@ -93,8 +93,8 @@ export const QUIZ = [
     axis: "init",
     pole: -1,
     text: {
-      en: "Iva should act only on a direct request and stay quiet otherwise.",
-      ru: "Пусть Ива действует только по прямой просьбе и молчит в остальное время.",
+      en: "Giga should act only on a direct request and stay quiet otherwise.",
+      ru: "Пусть Гига действует только по прямой просьбе и молчит в остальное время.",
     },
   },
   {
@@ -419,12 +419,12 @@ const SUMMARY_NOTE = {
   ru:
     "Это детерминированный портрет: четыре оси — тон (тёплая/деловая), экспрессия " +
     "(живая/сдержанная), инициатива (проактивная/по запросу) и мышление (структурная/" +
-    "образная) — сложились в один из 16 характеров. Приняв его, ты задаёшь Иве постоянный " +
+    "образная) — сложились в один из 16 характеров. Приняв его, ты задаёшь Гиге постоянный " +
     "стиль: как она говорит, сколько эмоций показывает и когда берёт инициативу сама.",
   en:
     "This is a deterministic portrait: four axes — tone (warm/businesslike), expression " +
     "(lively/reserved), initiative (proactive/on-request) and thinking (structured/" +
-    "figurative) — combined into one of 16 characters. Accepting it gives Iva a lasting " +
+    "figurative) — combined into one of 16 characters. Accepting it gives Giga a lasting " +
     "style: how she speaks, how much emotion she shows and when she takes initiative herself.",
 };
 
@@ -442,7 +442,7 @@ export function quizSummary(code: string, lang: string) {
     .join("\n");
   if (isRu) {
     return [
-      `🎭 Твой архетип Ивы: ${card.name.ru} (${code})`,
+      `🎭 Твой архетип Гиги: ${card.name.ru} (${code})`,
       "",
       `Психотип: ${card.psychotype.ru}.`,
       `Модус: ${card.modus.ru}.`,
@@ -458,7 +458,7 @@ export function quizSummary(code: string, lang: string) {
     ].join("\n");
   }
   return [
-    `🎭 Your Iva archetype: ${card.name.en} (${code})`,
+    `🎭 Your Giga archetype: ${card.name.en} (${code})`,
     "",
     `Psychotype: ${card.psychotype.en}.`,
     `Modus: ${card.modus.en}.`,
@@ -470,12 +470,12 @@ export function quizSummary(code: string, lang: string) {
     "",
     SUMMARY_NOTE.en,
     "",
-    "If that's the Iva you want — tap «Accept». If not — «Retake» and answer differently.",
+    "If that's the Giga you want — tap «Accept». If not — «Retake» and answer differently.",
   ].join("\n");
 }
 
 // Markdown для vault/PERSONA.md. СТРОГО <= 800 символов, самодостаточно: инструкция
-// поведения Иве от второго лица (тон, экспрессия, инициатива, стиль ответов). Читает
+// поведения Гиге от второго лица (тон, экспрессия, инициатива, стиль ответов). Читает
 // её dynamic-инструкция 25-persona.ts каждый ход. Собирается из PERSONA-фраз, длина
 // заведомо в лимите; финальный slice(0,800) — страховка на случай правок фраз.
 export function personaMarkdown(code: string, lang: string) {
@@ -489,7 +489,7 @@ export function personaMarkdown(code: string, lang: string) {
     .join("\n");
   const md = isRu
     ? [
-        `# PERSONA Ивы — ${card.name.ru} (${code})`,
+        `# PERSONA Гиги — ${card.name.ru} (${code})`,
         "",
         `Веди себя как «${card.name.ru}»: ${card.modus.ru}.`,
         "",
@@ -498,7 +498,7 @@ export function personaMarkdown(code: string, lang: string) {
         "Это профиль стиля общения, а не тем разговора: соблюдай его в каждом ответе.",
       ].join("\n")
     : [
-        `# Iva's PERSONA — ${card.name.en} (${code})`,
+        `# Giga's PERSONA — ${card.name.en} (${code})`,
         "",
         `Act as the «${card.name.en}»: ${card.modus.en}.`,
         "",

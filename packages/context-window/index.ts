@@ -174,6 +174,8 @@ const PROVIDER_CONTEXT_WINDOWS: Readonly<Record<string, number>> = {
   codex: 272_000,
   antigravity: 1_000_000,
   custom: 131_072,
+  // Вся линейка GigaChat-2 / GigaChat-3 — 128 тыс. токенов (docs «Модели GigaChat»).
+  gigachat: 131_072,
 };
 
 export function providerContextWindow(

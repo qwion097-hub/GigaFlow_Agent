@@ -130,11 +130,11 @@ test("COMMANDS is the single source: menu first, advertised commands present", (
 
 test("helpText renders /menu and respects the language", () => {
   const en = probe({ agentLanguage: "en" }).help;
-  assert.match(en, /^Iva commands:/);
+  assert.match(en, /^Giga commands:/);
   assert.match(en, /\/menu — settings menu/);
   assert.match(en, /\/help — this list/);
   const ru = probe({ language: "ru" }).help;
-  assert.match(ru, /^Команды Iva:/);
+  assert.match(ru, /^Команды Гиги:/);
   assert.match(ru, /\/menu — меню настроек/);
   assert.match(ru, /\/help — этот список/);
   assert.match(ru, /\/compact — сжать историю разговора/);
@@ -169,11 +169,11 @@ test("startText greets in both languages and points at /help", () => {
   // Кнопку Start новый пользователь жмёт до любой настройки: ответ обязан быть
   // готовым в обеих локалях и вести дальше, а не уходить ходом в модель.
   const en = probe({ agentLanguage: "en" }).start;
-  assert.match(en, /^Hi, I'm Iva/u);
+  assert.match(en, /^Hi, I'm Giga/u);
   assert.match(en, /\/help/u);
   assert.match(en, /\/menu/u);
   const ru = probe({ language: "ru" }).start;
-  assert.match(ru, /^Привет, я Iva/u);
+  assert.match(ru, /^Привет, я Гига/u);
   assert.match(ru, /\/help/u);
   assert.match(ru, /\/menu/u);
 });

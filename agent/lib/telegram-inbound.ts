@@ -32,6 +32,7 @@ import {
 } from "./telegram-parts.ts";
 import { traceInboundReceived } from "./trace.ts";
 import { appendDaily } from "./vault-daily.ts";
+import { checkUserLimits, countUserMessage } from "./usage-limits.ts";
 import { buildTelegramReplyContext } from "./telegram-reply-context.ts";
 import {
   asText,
@@ -381,7 +382,10 @@ function buildAuth(
 }
 
 // Локация/контакт/опрос: файла нет, но событие должно остаться в дневнике.
-function appendNonFileParts(parts: readonly TelegramRawMessage[]): void {
+function appendNonFileParts(
+  parts: readonly TelegramRawMessage[],
+  user: string | null,
+): void {
   for (const partRaw of parts) {
     const location = telegramLocation(partRaw);
     const contact = asRecord(partRaw.contact);
@@ -401,7 +405,7 @@ function appendNonFileParts(parts: readonly TelegramRawMessage[]): void {
           : null;
     if (nonFile) {
       const [head, body] = nonFile.split("\t");
-      appendDaily(head, body);
+      appendDaily(head, body, user);
     }
   }
 }
@@ -550,6 +554,7 @@ function carrierTextEntries(
   label: string | null,
   raw: TelegramRawMessage,
   recordDaily = true,
+  user: string | null = null,
 ): CarrierTextEntries {
   const userText = text.trim();
   if (!userText) return { entries: [], flagged: false };
@@ -559,6 +564,7 @@ function carrierTextEntries(
     ? appendDaily(
         "[text]",
         label === null ? dailyText : `${label}\n${dailyText}`,
+        user,
       )
     : undefined;
   const sanitized = sanitizeInbound(labelled);
@@ -649,7 +655,7 @@ export async function runTelegramInbound(
   const recordDaily = effects.botId === undefined && peerOrigin === null;
   const singleLocationContext =
     partsRaw.length === 1 ? telegramLocationContext(raw) : null;
-  if (recordDaily) appendNonFileParts(partsRaw);
+  if (recordDaily) appendNonFileParts(partsRaw, userId ?? null);
 
   // The allowlist and dispatch decision are complete. Publish the one working
   // status before reply sanitization, media I/O, security scans or providers.
@@ -701,6 +707,33 @@ export async function runTelegramInbound(
     await unreadableNotes(message, effects, partsRaw, readings);
     return null;
   }
+
+  // 1b-лимиты (клуб): дневные лимиты пользователя перед любой дорогой работой — медиа,
+  // провайдеры, ход модели. Сообщение сверх лимита считается (иначе флудом выбивают
+  // слот завтра), ход не начинается; владелец проходит всегда.
+  if (userId) {
+    countUserMessage(userId);
+    const verdict = checkUserLimits(userId);
+    if (!verdict.ok) {
+      const reason =
+        verdict.reason === "messages"
+          ? tr(
+              `Daily limit reached (${verdict.usage.messages}/${verdict.usage.messageLimit} messages). Come back tomorrow — the limit resets at midnight.`,
+              `Дневной лимит исчерпан (${verdict.usage.messages}/${verdict.usage.messageLimit} сообщений). Приходи завтра — лимит обнуляется в полночь.`,
+            )
+          : tr(
+              `Daily token limit reached (${verdict.usage.tokens}/${verdict.usage.tokenLimit}). Come back tomorrow — the limit resets at midnight.`,
+              `Дневной лимит токенов исчерпан (${verdict.usage.tokens}/${verdict.usage.tokenLimit}). Приходи завтра — лимит обнуляется в полночь.`,
+            );
+      try {
+        await effects.sendMessage(reason);
+      } catch (error) {
+        console.error(`[limits] не смог отправить отказ по лимиту: ${String(error)}`);
+      }
+      return null;
+    }
+  }
+
   await effects.onAccepted();
 
   const isGroupChat =
@@ -762,7 +795,7 @@ export async function runTelegramInbound(
       (s: unknown): s is string => typeof s === "string" && s.trim().length > 0,
     );
     const dailyPath = recordDaily
-      ? rawItems.map((text) => appendDaily("[queued]", text)).at(-1)
+      ? rawItems.map((text) => appendDaily("[queued]", text, userId ?? null)).at(-1)
       : undefined;
     const items = rawItems.map((text) => {
       const sanitized = sanitizeInbound(text);
@@ -831,7 +864,8 @@ export async function runTelegramInbound(
     const cmd = cmdText.split(/\s+/)[0].replace(/@\w+$/, "").toLowerCase();
     const rest = cmdText.slice(cmdText.split(/\s+/)[0].length).trim();
     if (cmd === "/task") {
-      if (recordDaily) appendDaily("[text]", dailyMessageText(cmdText, raw));
+      if (recordDaily)
+        appendDaily("[text]", dailyMessageText(cmdText, raw), userId ?? null);
       await startTypingIfAddressed();
       return withPre({
         auth: auth(),
@@ -846,7 +880,8 @@ export async function runTelegramInbound(
       });
     }
     if (cmd === "/tasks") {
-      if (recordDaily) appendDaily("[text]", dailyMessageText(cmdText, raw));
+      if (recordDaily)
+        appendDaily("[text]", dailyMessageText(cmdText, raw), userId ?? null);
       await startTypingIfAddressed();
       return withPre({
         auth: auth(),
@@ -859,7 +894,8 @@ export async function runTelegramInbound(
       });
     }
     if (cmd === "/digest") {
-      if (recordDaily) appendDaily("[text]", dailyMessageText(cmdText, raw));
+      if (recordDaily)
+        appendDaily("[text]", dailyMessageText(cmdText, raw), userId ?? null);
       await startTypingIfAddressed();
       return withPre({
         auth: auth(),
@@ -878,6 +914,7 @@ export async function runTelegramInbound(
       forwardLabel(raw),
       raw,
       recordDaily,
+      userId ?? null,
     );
     return withPre({
       auth: auth(),
@@ -916,6 +953,7 @@ export async function runTelegramInbound(
       label,
       raw,
       recordDaily,
+      userId ?? null,
     );
 
     await startTypingIfAddressed();
@@ -936,7 +974,7 @@ export async function runTelegramInbound(
     const label = forwardLabel(partRaw);
     if (reading.rich) {
       context.push(
-        ...carrierTextEntries(reading.text, label, partRaw, recordDaily)
+        ...carrierTextEntries(reading.text, label, partRaw, recordDaily, userId ?? null)
           .entries,
       );
       context.push(...(await richMediaEntries(effects, reading.rich)));
@@ -960,7 +998,13 @@ export async function runTelegramInbound(
       await unreadableNote(message, effects, [partRaw], [reading]); // как у одиночного
       continue;
     }
-    const carrier = carrierTextEntries(userText, label, partRaw, recordDaily);
+    const carrier = carrierTextEntries(
+      userText,
+      label,
+      partRaw,
+      recordDaily,
+      userId ?? null,
+    );
     const carrierText = carrierReading.text.trim();
     // Пересланная часть не «чистый носитель»: eve донесёт её текст без метки,
     // поэтому помеченную запись отдаём контекстом даже на нулевой части.

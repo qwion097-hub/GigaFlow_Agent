@@ -1,12 +1,16 @@
-// Плагин hybrid-retrieval: dense-эмбеддинги через ОДИН внешний ключ (Jina ИЛИ DeepInfra).
-// Оба OpenAI-совместимы → тот же паттерн, что agent/provider.ts (env→frozen config). Локальной
-// RAM ноль (внешний API), стоит центы/мес. Активно только при MEMORY_SEARCH_MODE=hybrid.
+// Плагин hybrid-retrieval: dense-эмбеддинги через ОДИН внешний ключ (Jina, DeepInfra
+// или GigaChat того же клубного ключа). Все OpenAI-совместимы по телу → тот же паттерн,
+// что agent/provider.ts (env→frozen config). Локальной RAM ноль (внешний API).
+// Активно только при MEMORY_SEARCH_MODE=hybrid.
 // cross-encoder rerank НЕ включён по умолчанию (RRF над BM25+dense уже +15-30% recall).
 
 interface EmbedProvider {
   url: string;
   key: string | undefined;
   model: string;
+  // У GigaChat ключ — Basic-ключ авторизации: перед запросом он обменивается на
+  // access-токен (agent/lib/gigachat.ts). У остальных ключ и есть Bearer.
+  readonly oauth?: boolean;
 }
 
 // Выбор провайдера: явный MEMORY_EMBED_PROVIDER, иначе — по наличию ключа (Jina в приоритете:
@@ -15,7 +19,10 @@ interface EmbedProvider {
 // false, вызывающий уходит в BM25.
 function pickProvider(): { name: string; cfg: EmbedProvider } {
   const explicit = process.env.MEMORY_EMBED_PROVIDER;
-  const name = explicit || (process.env.JINA_API_KEY ? "jina" : "deepinfra");
+  const gigachatAvailable =
+    (process.env.MODEL_PROVIDER ?? "gigachat") === "gigachat" &&
+    Boolean(process.env.GIGACHAT_API_KEY?.trim());
+  const name = explicit || (process.env.JINA_API_KEY ? "jina" : gigachatAvailable ? "gigachat" : "deepinfra");
   const providers: Record<string, EmbedProvider> = {
     jina: {
       url: "https://api.jina.ai/v1/embeddings",
@@ -26,6 +33,12 @@ function pickProvider(): { name: string; cfg: EmbedProvider } {
       url: "https://api.deepinfra.com/v1/openai/embeddings",
       key: process.env.DEEPINFRA_API_KEY,
       model: process.env.MEMORY_EMBED_MODEL || "BAAI/bge-m3",
+    },
+    gigachat: {
+      url: "https://api.giga.chat/v1/embeddings",
+      key: process.env.GIGACHAT_API_KEY,
+      model: process.env.MEMORY_EMBED_MODEL || "EmbeddingsGigaR",
+      oauth: true,
     },
   };
   const cfg = providers[name] ?? providers.deepinfra;
@@ -66,12 +79,18 @@ export async function embedTexts(
   texts: string[],
   { batchSize = 64, signal }: { batchSize?: number; signal?: AbortSignal } = {},
 ): Promise<number[][]> {
-  const { cfg } = pickProvider();
+  const { name, cfg } = pickProvider();
   assertEmbeddingEndpoint(cfg);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
   };
-  if (cfg.key) headers.Authorization = `Bearer ${cfg.key}`; // custom endpoint может быть без auth
+  if (cfg.oauth && cfg.key) {
+    // GigaChat: сырой ключ Bearer'ом не становится — OAuth-обмен на access-токен.
+    const { gigachatAccessToken, gigachatConfig } = await import("./gigachat.ts");
+    headers.Authorization = `Bearer ${await gigachatAccessToken(gigachatConfig())}`;
+  } else if (cfg.key) {
+    headers.Authorization = `Bearer ${cfg.key}`; // custom endpoint может быть без auth
+  }
   const out: number[][] = [];
   for (let i = 0; i < texts.length; i += batchSize) {
     signal?.throwIfAborted(); // отмена между батчами: следующий вызов не уходит

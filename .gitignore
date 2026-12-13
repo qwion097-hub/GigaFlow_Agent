@@ -72,3 +72,6 @@ docs/agents/
 docs/quality/
 docs/audits/
 docs/*-prd.md
+
+# Mimosa scanner artifacts
+.mimosa/

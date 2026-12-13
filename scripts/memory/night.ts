@@ -1,4 +1,5 @@
 import { modelAuthSuccessLine, modelAuthProvider } from "#lib/model-auth.ts";
+import { clubEnabled, telegramOwnerId, userVaultDir } from "#lib/vault-user.ts";
 import { appendFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { readFileSync, rmSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
@@ -41,6 +42,30 @@ const nightSettings = limits.readNightSettings(join(dataDir, "settings.json"));
 if ((settings.memory as { night?: unknown } | undefined)?.night === "off") {
   console.error("memory-night: выключено");
   process.exit(0);
+}
+// Клуб: ночь собирает память ВЛАДЕЛЬЦА (users/<id>); MEMORY_ROLLUP_USERS=off — совсем
+// без ночи. У остальных пользователей клуба ночного rollup нет: их память — это дословные
+// дневники и сессии (беречь общий клубный ключ).
+if (
+  (process.env.MEMORY_ROLLUP_USERS ?? "owner").trim().toLowerCase() === "off"
+) {
+  console.error("memory-night: MEMORY_ROLLUP_USERS=off");
+  process.exit(0);
+}
+if (clubEnabled()) {
+  const ownerId = telegramOwnerId();
+  if (ownerId === null) {
+    console.error(
+      "memory-night: клуб включён, но владелец не определён (TELEGRAM_ALLOWED_USER_IDS пуст) — ночь идёт по корневому vault",
+    );
+  } else {
+    const userVault = userVaultDir(
+      process.env.ASSISTANT_VAULT_DIR?.trim() || "vault",
+      ownerId,
+    );
+    mkdirSync(join(root, userVault), { recursive: true });
+    process.env.ASSISTANT_VAULT_DIR = userVault;
+  }
 }
 const vault = resolveVaultDir(root);
 const locked = underMemoryLock(join(root, ".memory.lock"));

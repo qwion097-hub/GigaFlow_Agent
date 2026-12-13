@@ -16,6 +16,7 @@ import {
   type UsageRequest,
   type ParentLike,
 } from "../lib/usage.js";
+import { telegramUserIdOfAuth } from "../lib/vault-user.js";
 
 // Учёт фактического расхода токенов. ОДИН хук ловит весь расход одного eve-агента без
 // двойного счёта: основной Telegram Channel и фоновые джобы через eve/client —
@@ -53,6 +54,7 @@ interface StepOwner {
   readonly sessionId: string;
   readonly source: string;
   readonly subagent?: string;
+  readonly user?: string;
   readonly parent?: ParentLike;
 }
 
@@ -115,6 +117,7 @@ function record(data: StepData, owner: StepOwner): void {
       turnId: data.turnId ?? "",
       step: data.stepIndex ?? 0,
       subagent, // undefined для top-level — JSON.stringify его опускает
+      ...(owner.user ? { user: owner.user } : {}),
       request: data.request,
       ...parentFields(parent),
     },
@@ -133,6 +136,8 @@ export default defineHook({
         model: event.data.providerModelId ?? TEXT_MODEL,
         sessionId: ctx.session.id,
         source: sourceOf(ctx),
+        // Клуб: чей ход — тот и пользователь расхода (лимиты читают это поле).
+        user: telegramUserIdOfAuth(ctx.session.auth) ?? undefined,
         parent: ctx.session.parent,
       });
     },
@@ -166,6 +171,7 @@ export default defineHook({
             model: inner.data.providerModelId ?? TEXT_MODEL,
             sessionId: ctx.session.id,
             source: sourceOf(ctx),
+            user: telegramUserIdOfAuth(ctx.session.auth) ?? undefined,
             subagent: event.data.subagentName,
           },
         );

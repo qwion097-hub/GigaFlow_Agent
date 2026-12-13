@@ -2,19 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://iva-agent.com/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://iva-agent.com/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://iva-agent.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://iva-agent.com/"/>
+    <loc>https://timurthenix-glitch.github.io/GigaFlow_Agent/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurthenix-glitch.github.io/GigaFlow_Agent/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://timurthenix-glitch.github.io/GigaFlow_Agent/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurthenix-glitch.github.io/GigaFlow_Agent/"/>
     <lastmod>2026-09-21</lastmod>
   </url>
   <url>
-    <loc>https://iva-agent.com/ru/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://iva-agent.com/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://iva-agent.com/ru/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://iva-agent.com/"/>
+    <loc>https://timurthenix-glitch.github.io/GigaFlow_Agent/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://timurthenix-glitch.github.io/GigaFlow_Agent/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://timurthenix-glitch.github.io/GigaFlow_Agent/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://timurthenix-glitch.github.io/GigaFlow_Agent/"/>
     <lastmod>2026-09-21</lastmod>
   </url>
-  <url><loc>https://iva-agent.com/about/</loc><lastmod>2026-09-21</lastmod></url>
-  <url><loc>https://iva-agent.com/ru/about/</loc><lastmod>2026-09-21</lastmod></url>
+  <url><loc>https://timurthenix-glitch.github.io/GigaFlow_Agent/about/</loc><lastmod>2026-09-21</lastmod></url>
+  <url><loc>https://timurthenix-glitch.github.io/GigaFlow_Agent/ru/about/</loc><lastmod>2026-09-21</lastmod></url>
 </urlset>

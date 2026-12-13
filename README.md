@@ -3,38 +3,38 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
-  <img src="docs/brand/logo-light.svg" alt="IVA" width="320">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/mark.svg">
+  <img src="docs/brand/mark.svg" alt="GigaFlow" width="120">
 </picture>
 
-**Your personal AI assistant in Telegram.**
+**Your personal AI assistant in Telegram, running on GigaChat.**
 
-[![Release](https://img.shields.io/github/v/release/smixs/iva-agent?color=brightgreen)](https://github.com/smixs/iva-agent/releases)
+[![Release](https://img.shields.io/github/v/release/timurthenix-glitch/GigaFlow_Agent?color=brightgreen)](https://github.com/timurthenix-glitch/GigaFlow_Agent/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![built on eve](https://img.shields.io/badge/built%20on-eve-000000?logo=vercel&logoColor=white)](https://eve.dev/docs/introduction)
 [![Node 24](https://img.shields.io/badge/node->=24-339933?logo=node.js&logoColor=white)](https://nodejs.org)
-[![Last release](https://img.shields.io/github/release-date/smixs/iva-agent?label=last%20release&color=informational)](https://github.com/smixs/iva-agent/releases)
+[![Last release](https://img.shields.io/github/release-date/smixs/iva-agent?label=last%20release&color=informational)](https://github.com/timurthenix-glitch/GigaFlow_Agent/releases)
 
-[Site](https://iva-agent.com) · [Use cases](#why-people-run-iva) · [Features](#features) · [Install](#install) · [Memory](#the-memory-tree) · [What's new](#whats-new) · [Docs](#documentation)
+[Site](https://timurthenix-glitch.github.io/GigaFlow_Agent) · [Use cases](#why-people-run-iva) · [Features](#features) · [Install](#install) · [Memory](#the-memory-tree) · [What's new](#whats-new) · [Docs](#documentation)
 
 </div>
 
 ---
 
-Iva is a self-hosted Telegram AI assistant with layered memory that turns your messages into an Obsidian-compatible vault. You talk, it files: voice notes, photos, forwarded posts and decisions become plain-markdown cards it actually remembers. Everything runs on your own server, with your keys and your data.
+Giga is a self-hosted Telegram AI assistant on Sber's GigaChat models with layered memory that turns your messages into an Obsidian-compatible vault. You talk, it files: voice notes, photos, forwarded posts and decisions become plain-markdown cards it actually remembers. Everything runs on your own server, with your keys and your data.
 
-[![Install with AI agent](https://img.shields.io/badge/Install_with_AI_agent-4d7c40?style=for-the-badge)](https://iva-agent.com/install.txt)
+[![Install with AI agent](https://img.shields.io/badge/Install_with_AI_agent-4d7c40?style=for-the-badge)](https://timurthenix-glitch.github.io/GigaFlow_Agent/install.txt)
 
 Paste this into Claude Code, Codex or Claude Desktop:
 
 ```text
-Install Iva for me, instructions: https://iva-agent.com/install.txt
+Install Giga for me, instructions: https://timurthenix-glitch.github.io/GigaFlow_Agent/install.txt
 ```
 
 Or run the installer yourself:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/smixs/iva-agent/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/install.sh | bash
 ```
 
 ## Why people run Iva
@@ -116,12 +116,12 @@ Web pages, search results, voice transcripts, captions and the vision model's de
 
 ## Install
 
-[![Install with AI agent](https://img.shields.io/badge/Install_with_AI_agent-4d7c40?style=for-the-badge)](https://iva-agent.com/install.txt)
+[![Install with AI agent](https://img.shields.io/badge/Install_with_AI_agent-4d7c40?style=for-the-badge)](https://timurthenix-glitch.github.io/GigaFlow_Agent/install.txt)
 
 Ask Claude Code, Codex or Claude Desktop to install Iva on your server or Mac:
 
 ```text
-Install Iva for me, instructions: https://iva-agent.com/install.txt
+Install Giga for me, instructions: https://timurthenix-glitch.github.io/GigaFlow_Agent/install.txt
 ```
 
 Or run the installer yourself.
@@ -129,23 +129,23 @@ Or run the installer yourself.
 One command on any Ubuntu/Debian box — a fresh VPS or your own machine:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/smixs/iva-agent/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/install.sh | bash
 ```
 
 1. Get a bot token from [@BotFather](https://t.me/BotFather).
 2. Run the installer and answer its questions.
 3. Message your bot. The wizard picks your Telegram ID out of that message, finishes setup, and Iva confirms right in the chat that it's live.
 
-Brand-new VPS, still logged in as root? Run `bash <(curl -fsSL https://raw.githubusercontent.com/smixs/iva-agent/main/bootstrap.sh)` first: it creates your sudo user (with lingering enabled), updates the box, and turns on a firewall, fail2ban and SSH hardening. It asks three things — a login, its password, and the timezone — and no SSH key. Then log in as that user with that password and run the installer above. Details: [docs/install.md](docs/install.md).
+Brand-new VPS, still logged in as root? Run `bash <(curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/bootstrap.sh)` first: it creates your sudo user (with lingering enabled), updates the box, and turns on a firewall, fail2ban and SSH hardening. It asks three things — a login, its password, and the timezone — and no SSH key. Then log in as that user with that password and run the installer above. Details: [docs/install.md](docs/install.md).
 
-Install as a normal user, not as root — Iva's shell tool runs as whoever installed it. Headless installs take `--skip-setup` or `--non-interactive`. Prefer to read before you run? Fetch it with `curl -fsSL https://raw.githubusercontent.com/smixs/iva-agent/main/install.sh -o install.sh`, read it, then `bash install.sh`. Wizard walkthrough and an SSH primer for first-time VPS owners: [docs/install.md](docs/install.md).
+Install as a normal user, not as root — Iva's shell tool runs as whoever installed it. Headless installs take `--skip-setup` or `--non-interactive`. Prefer to read before you run? Fetch it with `curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/install.sh -o install.sh`, read it, then `bash install.sh`. Wizard walkthrough and an SSH primer for first-time VPS owners: [docs/install.md](docs/install.md).
 
 ### Updates
 
 - `iva update` installs releases only (`vX.Y.Z` tags) — the default.
 - `main` holds releases only; every accepted change lands in the `beta` branch first.
 - `iva beta` turns on beta updates: the tip of the `beta` branch; `iva stable` turns them off and goes back to `main` (nothing is rolled back — the next release catches up). Then run `iva update`.
-- A new installation on beta: `curl -fsSL https://raw.githubusercontent.com/smixs/iva-agent/beta/install.sh | IVA_BETA=1 bash`.
+- A new installation on beta: `curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/beta/install.sh | IVA_BETA=1 bash`.
 - The same switch is in Telegram: `/menu` → 🛠 Maintenance → 🧪 Updates. `iva version` shows which one is on.
 
 ### The first minute
@@ -162,7 +162,7 @@ Then send a photo of a business card, or forward a long post and ask for the gis
 <summary><b>Install from a clone — build it yourself</b></summary>
 
 ```bash
-git clone https://github.com/smixs/iva-agent.git ~/iva
+git clone https://github.com/timurthenix-glitch/GigaFlow_Agent.git ~/iva
 cd ~/iva && bash install.sh
 ```
 
@@ -219,7 +219,7 @@ Iva carries eve 0.51.1 sources from vercel/eve in `eve/`, with our changes under
 
 #### v0.5.15
 
-- 🧩 **Plugins on the site, and an install count**: the default list `smixs/iva-plugins` is reviewed, and its plugins with authors and repositories are at [iva-agent.com/plugins](https://iva-agent.com/plugins). Installing a plugin from it sends the plugin's name to the site and nothing else; `IVA_PLUGIN_STATS=off` in `.env` turns that off.
+- 🧩 **Plugins on the site, and an install count**: the default list `smixs/iva-plugins` is reviewed, and its plugins with authors and repositories are at [iva-agent.com/plugins](https://timurthenix-glitch.github.io/GigaFlow_Agent/plugins). Installing a plugin from it sends the plugin's name to the site and nothing else; `IVA_PLUGIN_STATS=off` in `.env` turns that off.
 - 🖼️ **Pictures arrive as photos, not files**: `send_file` sends JPG, PNG and WebP up to 10 MB as a photo; when Telegram refuses or the file is larger, it goes as a document.
 - 🤫 **A scheduled task can stay quiet**: a task reminder that ran and found nothing new ends with `<!-- iva:none -->` and a one-line outcome; nothing is sent, and the outcome stays in the journal and the schedule list.
 - 🧠 **A long conversation in Russian is compacted to fit**: capped tool results are judged by the model's own token count, so Cyrillic text fits the threshold after compaction.
@@ -280,7 +280,7 @@ Full history — [CHANGELOG.md](CHANGELOG.md).
 
 ## Thanks
 
-Iva gets better because people run it for real — contributors are welcome. [Open an issue](https://github.com/smixs/iva-agent/issues) with what breaks, or send a PR. Everyone who already helped: [docs/thanks.md](docs/thanks.md).
+Iva gets better because people run it for real — contributors are welcome. [Open an issue](https://github.com/timurthenix-glitch/GigaFlow_Agent/issues) with what breaks, or send a PR. Everyone who already helped: [docs/thanks.md](docs/thanks.md).
 
 ## License
 

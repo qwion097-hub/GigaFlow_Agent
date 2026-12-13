@@ -34,6 +34,7 @@ export const MODEL_PROVIDER_NAMES = [
   "antigravity",
   "openrouter",
   "custom",
+  "gigachat",
 ] as const;
 
 export type ModelProviderName = (typeof MODEL_PROVIDER_NAMES)[number];
@@ -177,6 +178,24 @@ export const MODEL_PROVIDERS = {
     visionModelVar: "CUSTOM_VISION_MODEL",
     defaultVisionModel: null,
   },
+  gigachat: {
+    // GigaChat Сбера (api.giga.chat): ключ из личного кабинета обменивается на access-токен,
+    // провод переводит tools ↔ functions (agent/lib/gigachat.ts).
+    modelVar: "GIGACHAT_MODEL",
+    // Помощникам (Helper/Watch/Brief) — самая дешёвая модель линейки: клубный ключ общий,
+    // и фоновые ходы не должны жечь его как чат.
+    defaultHelperModel: "GigaChat-2",
+    defaultModel: "GigaChat-2-Pro",
+    // reasoning_effort в API GigaChat нет — 422 на каждом ходу.
+    compatibleReasoning: false,
+    // Модель рассуждение не возвращает и назад не принимает.
+    replaysReasoning: false,
+    toolNameMax: TOOL_NAME_MAX,
+    // Vision — сама модель чата (GigaChat-2-Pro/Max принимают картинку через attachments);
+    // отдельная переменная оставлена на случай, если владельцу нужен другой vision-провод.
+    visionModelVar: "GIGACHAT_VISION_MODEL",
+    defaultVisionModel: null,
+  },
 } as const satisfies Record<
   ModelProviderName,
   {
@@ -270,7 +289,9 @@ function visionModelFor(
 export function resolveModelProvider(
   env: Env = process.env,
 ): ModelProviderSelection {
-  const raw = env.MODEL_PROVIDER ?? "ollama";
+  // Дефолт форка — GigaChat: клуб работает на общем ключе Сбера; прежний дефолт
+  // (ollama) остаётся доступным значением, но «ничего не задано» теперь значит GigaChat.
+  const raw = env.MODEL_PROVIDER ?? "gigachat";
   if (!(MODEL_PROVIDER_NAMES as readonly string[]).includes(raw))
     throw new Error(invalidModelProviderMessage(raw));
 

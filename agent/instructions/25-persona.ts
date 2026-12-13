@@ -6,6 +6,7 @@ import {
   vaultDirErrorText,
   vaultMisconfiguredMarkdown,
 } from "../lib/vault-error.ts";
+import { telegramTurnVaultDir, turnTelegramUserId } from "../lib/vault-user.ts";
 import { resolveVaultDir } from "@iva/vault-dir";
 
 // Динамическая инструкция: каждый турн инжектит PERSONA Ивы (vault/PERSONA.md) в
@@ -14,15 +15,17 @@ import { resolveVaultDir } from "@iva/vault-dir";
 // (инструкции — не часть сжимаемой истории диалога), применяется со следующего
 // сообщения без рестарта (квиз пишет файл — инструкция его подхватывает на очередном
 // турне). Самодостаточна — только eve + node fs/path (гоча eve 0.11.4).
+// В клубе PERSONA — из users/<id>/: у каждого пользователя свой стиль общения.
 const MAX_CHARS = 800; // жёсткий лимит персоны — держим always-on пол плоским.
 
-function personaMarkdown(): string {
+function personaMarkdown(ctx?: unknown): string {
+  const vault = telegramTurnVaultDir(
+    resolveVaultDir(process.cwd()),
+    turnTelegramUserId(ctx),
+  );
   let persona: string;
   try {
-    persona = readFileSync(
-      join(resolveVaultDir(process.cwd()), "PERSONA.md"),
-      "utf8",
-    ).trim();
+    persona = readFileSync(join(vault, "PERSONA.md"), "utf8").trim();
   } catch (error) {
     // Неверная настройка — блок с причиной владельцу; отсутствие файла — тишина.
     if (vaultDirErrorText(error) !== null)
@@ -43,6 +46,6 @@ export default defineDynamic({
     "turn.started": (_event, ctx) =>
       isHelperTurn(ctx) || colleagueBotIdOfTurn(ctx) !== null
         ? null
-        : defineInstructions({ markdown: personaMarkdown() }),
+        : defineInstructions({ markdown: personaMarkdown(ctx) }),
   },
 });

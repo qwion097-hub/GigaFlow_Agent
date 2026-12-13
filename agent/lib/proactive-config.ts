@@ -37,7 +37,9 @@ export type ProactiveConfig = {
 export const LIVE_DIALOG_MINUTES = 15;
 
 export const PROACTIVE_DEFAULTS: ProactiveConfig = {
-  enabled: true,
+  // Клуб: фоновые ходы Watch/Brief жгут ОБЩИЙ клубный ключ без запроса пользователя,
+  // поэтому по умолчанию выключены (включаются в /menu → 🔔 Уведомления владельцем).
+  enabled: false,
   quietFromHour: 23,
   quietToHour: 8,
   staleMinutes: 60,

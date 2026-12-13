@@ -137,7 +137,7 @@ export function helpText(): string {
     const hint = c.args ? ` ${pick(c.args.en, c.args.ru)}` : "";
     return `/${c.command}${hint} — ${pick(c.en, c.ru)}`;
   });
-  return [pick("Iva commands:", "Команды Iva:"), ...lines].join("\n");
+  return [pick("Giga commands:", "Команды Гиги:"), ...lines].join("\n");
 }
 
 // Ответ на /start: кнопку Start жмут ровно один раз, и до модели она доходить не должна.
@@ -146,12 +146,12 @@ export function startText(): string {
   const isRu = getLang() === "ru";
   return isRu
     ? [
-        "Привет, я Iva — твой личный ассистент.",
+        "Привет, я Гига — твой личный ассистент.",
         "Просто напиши, что нужно: текстом, голосом или файлом.",
         "Список команд — /help, настройки — /menu.",
       ].join("\n")
     : [
-        "Hi, I'm Iva — your personal assistant.",
+        "Hi, I'm Giga — your personal assistant.",
         "Just tell me what you need: text, voice, or a file.",
         "Commands are in /help, settings in /menu.",
       ].join("\n");

@@ -25,7 +25,8 @@ printf '\n  \033[36m⏳ Preparing environment / Идёт подготовка о
 set -Eeuo pipefail
 
 IVA_OS="$(uname -s)"
-REPO_URL="${REPO_URL:-https://github.com/smixs/iva-agent.git}"
+# GigaFlow: инсталлер по умолчанию ставит ЭТОТ форк и тянет обновления из него же.
+REPO_URL="${REPO_URL:-https://github.com/timurthenix-glitch/GigaFlow_Agent.git}"
 # IVA_BETA=1 - бета-обновления: всегда ветка beta, в main только выпуски (ADR-0018).
 if [ "${IVA_BETA:-}" = 1 ]; then
   [ "${BRANCH:-beta}" = beta ] || printf 'IVA_BETA=1: BRANCH=%s ignored, installing the beta branch\n' "$BRANCH" >&2
@@ -1170,6 +1171,27 @@ elif have_tty; then
   SETUP_DONE=true
 else
   warn "$(t "No terminal (/dev/tty) — skipping the wizard. Run it later: cd $PROJECT_DIR && npm run setup" "Нет терминала (/dev/tty) — пропускаю мастер. Запустите потом: cd $PROJECT_DIR && npm run setup")"
+fi
+
+# ─────────────────────────────────────────────────────────────────────────
+# 6b. GigaChat: сертификат НУЦ Минцифры + NODE_EXTRA_CA_CERTS.
+#     api.giga.chat и ngw.devices.sberbank.ru стоят за российским корневым сертификатом,
+#     которого нет в бандле Node. Кладём pem в certs/ и прописываем переменную в .env:
+#     юниты systemd читают .env через EnvironmentFile, Node получает CA на старте.
+# ─────────────────────────────────────────────────────────────────────────
+if grep -qE '^MODEL_PROVIDER=gigachat' "$PROJECT_DIR/.env" 2>/dev/null; then
+  CERT_DIR="$PROJECT_DIR/certs"
+  CERT_FILE="$CERT_DIR/russian_trusted_root_ca_pem.crt"
+  mkdir -p "$CERT_DIR"
+  if [ ! -s "$CERT_FILE" ]; then
+    step "$(t "Downloading the Russian trusted root CA…" "Скачиваю корневой сертификат НУЦ Минцифры…")"
+    curl -fsSL "https://gu-st.ru/content/lending/russian_trusted_root_ca_pem.crt" -o "$CERT_FILE" \
+      || warn "$(t "CA download failed — GigaChat TLS will not work until NODE_EXTRA_CA_CERTS is set." "Сертификат не скачался — TLS GigaChat не заработает, пока не задан NODE_EXTRA_CA_CERTS.")"
+  fi
+  if [ -s "$CERT_FILE" ] && ! grep -q '^NODE_EXTRA_CA_CERTS=' "$PROJECT_DIR/.env"; then
+    printf '\nNODE_EXTRA_CA_CERTS=%s\n' "$CERT_FILE" >>"$PROJECT_DIR/.env"
+    step "$(t "NODE_EXTRA_CA_CERTS added to .env" "NODE_EXTRA_CA_CERTS добавлен в .env")"
+  fi
 fi
 
 # ─────────────────────────────────────────────────────────────────────────

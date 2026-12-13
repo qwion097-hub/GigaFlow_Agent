@@ -6,6 +6,7 @@ import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveTimeZone } from "../../packages/timezone/index.ts";
 import { resolveVaultDir } from "@iva/vault-dir";
+import { telegramTurnVaultDir } from "./vault-user.ts";
 
 export type VaultStamp = { date: string; hhmm: string; hhmmss: string };
 
@@ -44,10 +45,14 @@ const COMMENT_LINE = /^<!--/gmu;
 const ENTRY_HEADER_LINE = /^## ((?:[01]\d|2[0-3]):[0-5]\d)\s+(.+)$/gmu;
 
 // Возвращает путь дневного файла: он же ссылка на полную запись, когда гейт
-// усёк вход для модели.
-export function appendDaily(type: string, content: string): string {
+// усёк вход для модели. user — telegram-ид отправителя: в клубе дневник пишется в
+// users/<id>/daily (см. agent/lib/vault-user.ts); null — корневой vault.
+export function appendDaily(type: string, content: string, user?: string | null): string {
   const { date, hhmm } = localStamp();
-  const dir = join(resolveVaultDir(process.cwd()), "daily");
+  const dir = join(
+    telegramTurnVaultDir(resolveVaultDir(process.cwd()), user ?? null),
+    "daily",
+  );
   mkdirSync(dir, { recursive: true });
   // Append-only: существующие записи никогда не переписываются.
   const path = join(dir, `${date}.md`);
@@ -74,12 +79,14 @@ function attExt(
 
 // Сохраняет блоб в vault/attachments/<date>/<name>, возвращает rel-путь для Obsidian-embed.
 // Имя берём из присланного (санитизируем), иначе <kind>-<hhmmss>.<ext>; коллизии нумеруем.
+// user — telegram-ид отправителя: в клубе вложения живут в users/<id>/attachments.
 export function saveBlob(
   bytes: ArrayBuffer,
   name: string | undefined,
   kind: string,
   mediaType: string | undefined,
   stamp: Pick<VaultStamp, "date" | "hhmmss">,
+  user?: string | null,
 ): string {
   const ext = attExt(name, mediaType, kind);
   const safe = (name ?? "")
@@ -89,7 +96,11 @@ export function saveBlob(
     .replace(/-+$/, "");
   let fname =
     safe && /\.[a-z0-9]+$/.test(safe) ? safe : `${kind}-${stamp.hhmmss}.${ext}`;
-  const dir = join(resolveVaultDir(process.cwd()), "attachments", stamp.date);
+  const dir = join(
+    telegramTurnVaultDir(resolveVaultDir(process.cwd()), user ?? null),
+    "attachments",
+    stamp.date,
+  );
   mkdirSync(dir, { recursive: true });
   const dot = fname.lastIndexOf(".");
   const base = dot > 0 ? fname.slice(0, dot) : fname;

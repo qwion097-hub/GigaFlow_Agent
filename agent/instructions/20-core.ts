@@ -7,6 +7,7 @@ import {
   vaultDirErrorText,
   vaultMisconfiguredMarkdown,
 } from "../lib/vault-error.ts";
+import { telegramTurnVaultDir, turnTelegramUserId } from "../lib/vault-user.ts";
 import { resolveVaultDir } from "@iva/vault-dir";
 
 // Динамическая инструкция: каждый турн инжектит CORE (vault/CORE.md) в системный
@@ -14,13 +15,15 @@ import { resolveVaultDir } from "@iva/vault-dir";
 // RAM памяти (аналог core memory у MemGPT): маленькое, переживает компактацию (инструкции —
 // не часть сжимаемой истории диалога). Пишет CORE ночной rollup; живой чат правит его только
 // на явное «запомни …». Clamp чистый и общий с ночным brain.
-function coreMarkdown(): string {
+// В клубе CORE читается из users/<id>/ — у каждого пользователя свой «кто ты».
+function coreMarkdown(ctx?: unknown): string {
+  const vault = telegramTurnVaultDir(
+    resolveVaultDir(process.cwd()),
+    turnTelegramUserId(ctx),
+  );
   let core: string;
   try {
-    core = readFileSync(
-      join(resolveVaultDir(process.cwd()), "CORE.md"),
-      "utf8",
-    ).trim();
+    core = readFileSync(join(vault, "CORE.md"), "utf8").trim();
   } catch (error) {
     // Неверная настройка — блок с причиной владельцу; отсутствие файла — тишина.
     if (vaultDirErrorText(error) !== null)
@@ -36,6 +39,7 @@ function coreMarkdown(): string {
 export default defineDynamic({
   events: {
     // turn.started — перечитывается каждый турн, чтобы CORE не «застывал» после правок.
-    "turn.started": () => defineInstructions({ markdown: coreMarkdown() }),
+    "turn.started": (_event, ctx) =>
+      defineInstructions({ markdown: coreMarkdown(ctx) }),
   },
 });

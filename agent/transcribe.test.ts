@@ -100,9 +100,10 @@ await test("три слова — три keyterm в порядке владел�
 
 await test("кириллица и пробел внутри фразы кодируются, края обрезаются", async (t) => {
   const { url } = await urlFor(t, " Оджей ,  Claude Code ");
+  // URLSearchParams кодирует пробел как «+»: для query-строки это то же значение.
   assert.equal(
     url,
-    `${BASE}&keyterm=%D0%9E%D0%B4%D0%B6%D0%B5%D0%B9&keyterm=Claude%20Code`,
+    `${BASE}&keyterm=%D0%9E%D0%B4%D0%B6%D0%B5%D0%B9&keyterm=Claude+Code`,
   );
   assert.deepEqual(new URL(url).searchParams.getAll("keyterm"), [
     "Оджей",

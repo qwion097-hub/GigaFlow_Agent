@@ -78,6 +78,7 @@ export const COLLEAGUE_ROLE_SPECS: Readonly<
       ollama: "deepseek-v4-pro",
       opencode: "deepseek-v4-pro",
       custom: null,
+      gigachat: "GigaChat-2-Pro",
     },
   },
   programmer: {
@@ -105,6 +106,7 @@ export const COLLEAGUE_ROLE_SPECS: Readonly<
       ollama: "deepseek-v4-pro",
       openrouter: "openai/gpt-5.1",
       custom: null,
+      gigachat: "GigaChat-2-Pro",
     },
   },
   researcher: {
@@ -134,6 +136,7 @@ export const COLLEAGUE_ROLE_SPECS: Readonly<
       opencode: "deepseek-v4-pro",
       codex: "gpt-5.5",
       custom: null,
+      gigachat: "GigaChat-2-Pro",
     },
   },
   secretary: {
@@ -162,6 +165,7 @@ export const COLLEAGUE_ROLE_SPECS: Readonly<
       codex: "gpt-5.5",
       openrouter: "openai/gpt-5.1",
       custom: null,
+      gigachat: "GigaChat-2-Pro",
     },
   },
 });
@@ -481,6 +485,8 @@ function providerConfiguredInEnv(
       return Boolean(env.CLAUDE_MODEL?.trim());
     case "antigravity":
       return Boolean(env.ANTIGRAVITY_MODEL?.trim());
+    case "gigachat":
+      return Boolean(env.GIGACHAT_API_KEY?.trim());
   }
 }
 

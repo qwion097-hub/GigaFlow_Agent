@@ -3,6 +3,7 @@ import { z } from "zod";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { resolveVaultDir } from "@iva/vault-dir";
+import { telegramTurnVaultDir, turnTelegramUserId } from "../lib/vault-user.ts";
 import {
   ALIASES_MAX,
   aliasList,
@@ -400,8 +401,7 @@ function factReply(path: string, dropped: string[]) {
   return reply;
 }
 
-async function writeFact(input: FactInput) {
-  const vault = resolveVaultDir(process.cwd());
+async function writeFact(input: FactInput, vault: string) {
   const date = localStamp().date;
   const selected = selectFactCard(vault, input, date);
   if (!selected.ok) return selected;
@@ -471,8 +471,7 @@ function truthDescription(input: z.infer<typeof truthInput>): string {
   return input.description ?? sanitizeField(phrase);
 }
 
-async function writeTruth(input: z.infer<typeof truthInput>) {
-  const vault = resolveVaultDir(process.cwd());
+async function writeTruth(input: z.infer<typeof truthInput>, vault: string) {
   const found = candidates(readCards(vault), input.title);
   if (found.length !== 1)
     return {
@@ -590,8 +589,7 @@ function mergedFields(target: CardRecord, duplicate: CardRecord): FmFields {
   };
 }
 
-async function mergeCards(input: z.infer<typeof mergeInput>) {
-  const vault = resolveVaultDir(process.cwd());
+async function mergeCards(input: z.infer<typeof mergeInput>, vault: string) {
   const selected = selectMergeCards(readCards(vault), input);
   if ("error" in selected) return { ok: false, error: selected.error };
   const { target, duplicate } = selected;
@@ -641,7 +639,7 @@ export default defineTool({
       inputGuidance,
     ].join("\n"),
   inputSchema: actionableInput,
-  async execute(raw) {
+  async execute(raw, ctx) {
     if (raw.operation === "merge" && raw.status !== undefined)
       return {
         ok: false,
@@ -651,11 +649,17 @@ export default defineTool({
     const input = operationInput(raw);
     if ("error" in input) return { ok: false, error: input.error };
     try {
+      // Клуб: карточки пишутся в vault пользователя хода (vault-user.ts); не-telegram
+      // ход (ночь, CLI) — в корневой vault.
+      const vault = telegramTurnVaultDir(
+        resolveVaultDir(process.cwd()),
+        turnTelegramUserId(ctx),
+      );
       // Одна правка Card за раз (и с ночью): параллельные ходы не сливаются в коммит.
-      return await withCardLock(resolveVaultDir(process.cwd()), async () => {
-        if (input.operation === "fact") return await writeFact(input);
-        if (input.operation === "truth") return await writeTruth(input);
-        return await mergeCards(input);
+      return await withCardLock(vault, async () => {
+        if (input.operation === "fact") return await writeFact(input, vault);
+        if (input.operation === "truth") return await writeTruth(input, vault);
+        return await mergeCards(input, vault);
       });
     } catch (error) {
       const text = vaultDirErrorText(error);

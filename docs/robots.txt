@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://iva-agent.com/sitemap.xml
+Sitemap: https://timurthenix-glitch.github.io/GigaFlow_Agent/sitemap.xml

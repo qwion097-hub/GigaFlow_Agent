@@ -11,6 +11,7 @@ import {
 } from "../lib/notice-policy.ts";
 import { notificationChat } from "../../packages/notification-chat/index.ts";
 import { vaultDirOrExit } from "../lib/vault-boundary.ts";
+import { clubEnabled, telegramOwnerId, userVaultDir } from "../../agent/lib/vault-user.ts";
 
 let vault = "";
 let dataDir = "";
@@ -363,6 +364,16 @@ async function pushBackup(): Promise<boolean> {
 }
 
 async function main(): Promise<number> {
+  // Клуб: уход за памятью — над vault ВЛАДЕЛЬЦА (users/<id>), как у ночи; бэкап git
+  // при этом коммитит весь корневой vault вместе с users/ (репо одно).
+  if (clubEnabled()) {
+    const ownerId = telegramOwnerId();
+    if (ownerId !== null)
+      process.env.ASSISTANT_VAULT_DIR = userVaultDir(
+        process.env.ASSISTANT_VAULT_DIR?.trim() || "vault",
+        ownerId,
+      );
+  }
   vault = vaultDirOrExit();
   dataDir = resolveDataDir(process.cwd());
   if (!existsSync(vault)) {
