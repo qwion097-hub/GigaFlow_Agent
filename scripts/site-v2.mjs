@@ -148,6 +148,9 @@ function diagram(lang) {
 
 function page(lang) {
   const ru = lang === "ru";
+  // Проектные GitHub Pages живут в подпапке /GigaFlow_Agent/: все локальные ссылки
+  // должны быть относительными, иначе иконки и фавиконки 404.
+  const A = ru ? "../" : "";
   const t = ru ? {
     nav: ["Возможности", "Память", "Клуб", "Установка"],
     badge: "портфолио-проект · работает на GigaChat",
@@ -268,9 +271,9 @@ function page(lang) {
 <meta property="og:title" content="GigaFlow">
 <meta property="og:description" content="${t.sub}">
 <meta property="og:image" content="${PAGES}/brand/og-dark.png">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="${A}favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="${A}favicon-32.png">
+<link rel="apple-touch-icon" href="${A}apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>${css}</style>
