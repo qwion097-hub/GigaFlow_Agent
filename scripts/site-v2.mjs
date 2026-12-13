@@ -1,7 +1,7 @@
 // GigaFlow site v2: authored landing in 21st.dev spirit (clean dark cards, thin borders,
 // inline SVG diagrams — zero upstream raster assets). Generates docs/index.html EN + RU
 // from one template. Run: node scripts/site-v2.mjs
-import { writeFileSync, unlinkSync, existsSync } from "node:fs";
+import { writeFileSync, unlinkSync, existsSync, mkdirSync } from "node:fs";
 
 const PAGES = "https://timurthenix-glitch.github.io/GigaFlow_Agent";
 const REPO = "https://github.com/timurthenix-glitch/GigaFlow_Agent";
@@ -146,9 +146,9 @@ function diagram(lang) {
 
 function page(lang) {
   const ru = lang === "ru";
-  // Проектные GitHub Pages живут в подпапке /GigaFlow_Agent/: все локальные ссылки
-  // должны быть относительными, иначе иконки и фавиконки 404.
-  const A = ru ? "../" : "";
+  // EN живёт в /en/, RU в /ru/; корень — языковой гейт. Ассеты у обеих на уровень выше.
+  const A = "../";
+  const other = ru ? "../en/" : "../ru/";
   const t = ru ? {
     nav: ["Возможности", "Память", "Клуб", "Установка"],
     badge: "портфолио-проект · работает на GigaChat",
@@ -279,7 +279,7 @@ function page(lang) {
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="#">${MARK}<span>GIGAFLOW</span></a>
-  <nav class="nav-links">${navLinks}<a class="lang keep" href="${ru ? "../" : "ru/"}">${ru ? "EN" : "RU"}</a><a class="nav-gh keep" href="${REPO}" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="nav-links">${navLinks}<a class="lang keep" href="${other}" onclick="try{localStorage.setItem('gf-lang','${ru ? "en" : "ru"}')}catch(e){}">${ru ? "EN" : "RU"}</a><a class="nav-gh keep" href="${REPO}" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
 <main>
@@ -328,7 +328,7 @@ function page(lang) {
 </main>
 
 <footer><div class="wrap">
-  <div class="f-in"><a class="brand" href="#">${MARK}<span>GIGAFLOW</span></a><a href="${REPO}" target="_blank" rel="noopener">GitHub</a><a href="#install">${t.k_install}</a><a class="lang" href="${ru ? "../" : "ru/"}">${ru ? "EN" : "RU"}</a></div>
+  <div class="f-in"><a class="brand" href="#">${MARK}<span>GIGAFLOW</span></a><a href="${REPO}" target="_blank" rel="noopener">GitHub</a><a href="#install">${t.k_install}</a><a class="lang" href="${other}" onclick="try{localStorage.setItem('gf-lang','${ru ? "en" : "ru"}')}catch(e){}">${ru ? "EN" : "RU"}</a></div>
   <p class="f-note">${t.f_note}</p>
 </div></footer>
 <script>document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})}));</script>
@@ -336,8 +336,41 @@ function page(lang) {
 </html>`;
 }
 
-writeFileSync("docs/index.html", page("en"));
+mkdirSync("docs/en", { recursive: true });
+writeFileSync("docs/en/index.html", page("en"));
 writeFileSync("docs/ru/index.html", page("ru"));
+
+// Корень — языковой гейт: сохранённый выбор сильнее, иначе по языку браузера
+// (ru* → русская версия). Без JS — EN по умолчанию. Никакой геометрии на сервере:
+// Pages статический.
+writeFileSync(
+  "docs/index.html",
+  `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GigaFlow</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function () {
+  var saved = null;
+  try { saved = localStorage.getItem("gf-lang"); } catch (e) {}
+  var nav = (navigator.language || "").toLowerCase();
+  var ru = saved ? saved === "ru" : nav.indexOf("ru") === 0 || nav.indexOf("be") === 0 || nav.indexOf("uk") === 0;
+  location.replace(ru ? "ru/" : "en/");
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=en/"></noscript>
+</head>
+<body style="background:#09090b;color:#9d9da8;font:14px/1.6 ui-monospace,Menlo,monospace;display:grid;place-items:center;min-height:100vh">
+<p>EN: <a style="color:#ececee" href="en/">english</a> · RU: <a style="color:#ececee" href="ru/">русский</a></p>
+</body>
+</html>
+`,
+);
+// Прежняя EN-страница в корне больше не нужна — переехала в /en/.
+if (existsSync("docs/en")) try { unlinkSync("docs/en/.gitkeep"); } catch {}
+console.log("site v2 written: docs/index.html (gate), docs/en/index.html, docs/ru/index.html");
 // Оставшиеся апстримовые webp больше нигде не используются сайтом — сносим.
 for (const f of [
   "docs/iva-hero.webp", "docs/iva-memory-tree.webp", "docs/iva-flow.webp",

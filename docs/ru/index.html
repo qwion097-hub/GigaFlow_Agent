@@ -114,7 +114,7 @@ footer{padding:56px 0 64px;color:var(--faint);font-size:13px}
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="#"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a>
-  <nav class="nav-links"><a href="#features">Возможности</a><a href="#memory">Память</a><a href="#club">Клуб</a><a href="#install">Установка</a><a class="lang keep" href="../">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener">GitHub</a></nav>
+  <nav class="nav-links"><a href="#features">Возможности</a><a href="#memory">Память</a><a href="#club">Клуб</a><a href="#install">Установка</a><a class="lang keep" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener">GitHub</a></nav>
 </div></header>
 
 <main>
@@ -182,7 +182,7 @@ footer{padding:56px 0 64px;color:var(--faint);font-size:13px}
 </main>
 
 <footer><div class="wrap">
-  <div class="f-in"><a class="brand" href="#"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a><a href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener">GitHub</a><a href="#install">установка</a><a class="lang" href="../">EN</a></div>
+  <div class="f-in"><a class="brand" href="#"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a><a href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener">GitHub</a><a href="#install">установка</a><a class="lang" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a></div>
   <p class="f-note">Учебный проект для портфолио. Не аффилирован со Сбером; GigaChat — товарный знак ПАО Сбербанк. Апстрим: <a href='https://github.com/smixs/iva-agent'>iva-agent</a> (MIT), фреймворк eve.</p>
 </div></footer>
 <script>document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})}));</script>
