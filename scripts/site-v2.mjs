@@ -236,7 +236,7 @@ function diagram(lang) {
   const L2 = "M117,113 C186,113 206,120 262,120";
   const R1 = "M378,100 C412,100 418,86 450,86";
   const R2 = "M378,120 C412,120 418,134 450,134";
-  const tiles = [[66, 40, "P", "2-Pro"], [66, 116, "M", "2-Max"], [234, 40, "L", "3-Lightning"], [234, 116, "U", "3-Ultra"]];
+  const tiles = [[66, 46, "P", "2-Pro"], [66, 116, "M", "2-Max"], [234, 46, "L", "3-Lightning"], [234, 116, "U", "3-Ultra"]];
   const tpath = (x, y) => {
     const dir = x < 150 ? -1 : 1;
     return "M" + (150 + dir * 17) + ",75 H" + (150 + dir * 42) + " V" + y + " H" + (x - dir * 15);
@@ -291,9 +291,9 @@ function diagram(lang) {
               <text x="36" y="26" font-size="11" letter-spacing="1.2" font-weight="600" fill="var(--ink-soft)" ${mono}>GIGAFLOW</text>
             </g>
             <g class="ink-stack">
-              <g transform="translate(474,20)" opacity=".5"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
-              <g transform="translate(462,30)" opacity=".75"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
-              <g transform="translate(450,40)">
+              <g transform="translate(474,39)" opacity=".5"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
+              <g transform="translate(462,49)" opacity=".75"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
+              <g transform="translate(450,59)">
                 <g class="ink-sheet">
                   <rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
                   <text x="10" y="16" font-size="9" fill="var(--ink-muted)" ${mono}>CORE.md</text>
@@ -325,7 +325,7 @@ function diagram(lang) {
             ${tiles.map(([x, y, letter, label], i) => `<g class="ink-tool" tabindex="0" data-label="${label}">
                 <rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(${x},${y}) scale(1.12)" style="color:var(--ink-ink)">${glyph(i)}</g>
-                <text class="ink-tool-label" x="${Math.min(Math.max(x, 70), 230)}" y="${y < 75 ? y - 26 : y + 31}" text-anchor="middle" font-size="15" fill="var(--ink-soft)" ${mono}>${s.syncShort}${label}</text>
+                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 24 : y + 29}" text-anchor="middle" font-size="17" fill="var(--ink-soft)" ${mono}>${label}</text>
               </g>`).join("")}
           </svg>
           <div><h3><span class="ink-brand">${gcLogo(20, "c3")}</span><span>${s.c3}</span></h3><p>${s.p3}</p></div>
