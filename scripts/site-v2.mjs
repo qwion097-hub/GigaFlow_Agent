@@ -177,9 +177,51 @@ function diagram(lang) {
   const brackets = `<span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>`;
   const mark = (x, y, w) =>
     `<g transform="translate(${x},${y}) scale(${(w / 96).toFixed(4)})" fill="currentColor"><path d="M22 72 L42 26 h15 L37 72 Z"/><path d="M60 72 L74 40 h15 L75 72 Z"/><circle cx="76" cy="26" r="7"/></g>`;
-  const user = (x, y, ini, live) =>
-    `<g class="ink-av"><circle cx="${x}" cy="${y}" r="11" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
-    <text x="${x}" y="${y + 3}" text-anchor="middle" font-size="7.5" ${mono} fill="var(--ink-soft)">${ini}</text>
+  const PORTRAITS = [
+    { hair: "short", beard: true, glasses: false, skin: "#b9b4ae", hairC: "#2b2a29", shirt: "#3a3a3a", bg: "#d9d6d2" },
+    { hair: "long", beard: false, glasses: false, skin: "#d6d0c9", hairC: "#8d7f6c", shirt: "#7b7b7b", bg: "#e6e3df" },
+    { hair: "buzz", beard: false, glasses: true, skin: "#a7a19a", hairC: "#3d3c3a", shirt: "#1f1f1f", bg: "#cfcfcf" },
+    { hair: "bun", beard: false, glasses: true, skin: "#9a8f84", hairC: "#1e1d1c", shirt: "#5a5a5a", bg: "#dedbd6" },
+    { hair: "curly", beard: false, glasses: false, skin: "#7f746a", hairC: "#1a1918", shirt: "#8a8a8a", bg: "#d3d0cb" },
+    { hair: "side", beard: true, glasses: true, skin: "#c7c0b8", hairC: "#5b5650", shirt: "#2c2c2c", bg: "#e1ded9" },
+  ];
+  const portrait = (idx) => {
+    const p = PORTRAITS[idx % PORTRAITS.length];
+    const id = "inkpt" + idx;
+    return `<svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.bg}"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
+      <rect width="64" height="64" fill="url(#${id})"/>
+      ${p.hair === "long" ? `<path d="M18 30c0-12 6-19 14-19s14 7 14 19v20H18z" fill="${p.hairC}"/>` : ""}
+      ${p.hair === "curly" ? [[22, 20], [28, 15], [36, 15], [42, 20], [45, 28], [19, 28]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="7" fill="${p.hairC}"/>`).join("") : ""}
+      <path d="M8 64c2-12 12-18 24-18s22 6 24 18z" fill="${p.shirt}"/>
+      <rect x="27.5" y="36" width="9" height="11" rx="3" fill="${p.skin}"/>
+      <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12"/>
+      <ellipse cx="32" cy="28" rx="11" ry="13" fill="${p.skin}"/>
+      ${p.hair === "short" ? `<path d="M21 25c0-9 5-13 11-13s11 4 11 13c-2-4-6-6-11-6s-9 2-11 6z" fill="${p.hairC}"/>` : ""}
+      ${p.hair === "buzz" ? `<path d="M21.5 24c.5-8 5-11.5 10.5-11.5S42 16 42.5 24c-3-3-6.5-4-10.5-4s-7.5 1-10.5 4z" fill="${p.hairC}" opacity=".85"/>` : ""}
+      ${p.hair === "bun" ? `<circle cx="32" cy="11" r="6" fill="${p.hairC}"/><path d="M21 26c0-10 5-14 11-14s11 4 11 14c-2-5-6-7.5-11-7.5S23 21 21 26z" fill="${p.hairC}"/>` : ""}
+      ${p.hair === "long" ? `<path d="M21 27c0-10 5-15 11-15s11 5 11 15c-3-6-8-8-14-7-3 .5-6 3-8 7z" fill="${p.hairC}"/>` : ""}
+      ${p.hair === "side" ? `<path d="M21 26c-1-9 5-14 12-14 6 0 11 4 10 12-4-5-10-6-17-3-2 1-4 3-5 5z" fill="${p.hairC}"/>` : ""}
+      ${p.beard ? `<path d="M21.5 30c1 9 5 12 10.5 12s9.5-3 10.5-12c-2 4-5 5-10.5 5s-8.5-1-10.5-5z" fill="${p.hairC}" opacity=".9"/>` : ""}
+      <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a"/><circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a"/>
+      ${p.glasses ? `<g fill="none" stroke="#1a1a1a" stroke-width="1.1"><circle cx="27.5" cy="28" r="3.6"/><circle cx="36.5" cy="28" r="3.6"/><path d="M31.1 28h1.8"/></g>` : ""}
+      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+    </svg>`;
+  };
+  const glyph = (i) => {
+    const g = [
+      `<path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"/>`,
+      `<path d="M-6 -2 L0 -6 L6 -2 L0 2 Z"/><path d="M-6 2 L0 6 L6 2"/>`,
+      `<path d="M1 -7 L-5 2 H-1 L-2 7 L5 -2 H1 Z"/>`,
+      `<path d="M-6 -4 H6 L2 5 H-2 Z"/><path d="M-6 -4 L-2 0 L0 5 L2 0 L6 -4"/>`,
+    ][i % 4];
+    return `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${g}</g>`;
+  };
+  const user = (x, y, idx, live) =>
+    `<g class="ink-av"><svg x="${x - 11}" y="${y - 11}" width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+      <defs><clipPath id="inkptc${idx}"><circle cx="11" cy="11" r="11"/></clipPath></defs>
+      <g clip-path="url(#inkptc${idx})">${portrait(idx)}</g>
+      <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
+    </svg>
     <circle cx="${x + 8}" cy="${y + 8}" r="2.4" fill="${live ? "#22c55e" : "var(--ink-faint)"}" stroke="var(--ink-paper)" stroke-width="1.1"${live ? ' class="ink-presence"' : ""}/></g>`;
   const team = [[58, 38, "A"], [104, 22, "M"], [150, 40, "K"], [46, 92, "D"], [146, 114, "S"]];
   const L1 = "M117,67 C196,67 210,100 262,100";
@@ -223,7 +265,7 @@ function diagram(lang) {
                 <rect width="26" height="26" rx="5" class="ink-node"/>
                 <g transform="translate(5,5)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
               </g>
-              ${team.map(([x, y, ini], i) => user(x, y, ini, i < 4)).join("")}
+              ${team.map(([x, y], i) => user(x, y, i, i < 4)).join("")}
             </g>
             <path d="${L1}" class="ink-flow" data-side="left"/>
             <path d="${L2}" class="ink-flow ink-dash" data-side="left"/>
@@ -272,9 +314,9 @@ function diagram(lang) {
               <rect width="34" height="34" rx="7" class="ink-node" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>
               <g transform="translate(8,8)" style="color:var(--ink-ink)">${mark(0, 0, 18)}</g>
             </g>
-            ${tiles.map(([x, y, letter, label]) => `<g class="ink-tool" tabindex="0" data-label="${label}">
+            ${tiles.map(([x, y, letter, label], i) => `<g class="ink-tool" tabindex="0" data-label="${label}">
                 <rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6" class="ink-node"/>
-                <text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" ${mono} fill="var(--ink-soft)">${letter}</text>
+                <g transform="translate(${x},${y})" style="color:var(--ink-ink)">${glyph(i)}</g>
                 <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 21 : y + 28}" text-anchor="middle" font-size="8" fill="var(--ink-muted)" ${mono}>${label}</text>
               </g>`).join("")}
             <text class="ink-status" x="150" y="112" text-anchor="middle" font-size="7.5" fill="var(--ink-faint)" ${mono}>${s.idle}</text>
