@@ -10,14 +10,26 @@
     "test": "node --test test/*.test.ts",
     "smoke": "npm test",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && node --env-file-if-exists=.env scripts/site.mjs"
+    "build": "npm run typecheck && node --env-file-if-exists=.env scripts/site.mjs",
+    "eval": "node --env-file-if-exists=.env scripts/eval.ts"
   },
   "dependencies": {
+    "@mozilla/readability": "^0.6.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "docx": "^9.16.2",
     "grammy": "^1.37.0",
+    "ipaddr.js": "^2.5.0",
+    "jszip": "^3.10.2",
+    "linkedom": "^0.18.15",
+    "mammoth": "^1.13.1",
+    "pdf-parse": "^2.4.5",
+    "pdfkit": "^0.21.0",
+    "undici": "^8.14.1",
     "zod": "^4.0.0"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
+    "@types/pdfkit": "^0.17.7",
     "typescript": "^5.9.2"
   }
 }
