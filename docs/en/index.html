@@ -62,8 +62,6 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .copy:hover{color:var(--text)}
 /* sections */
 section{padding:112px 0;border-bottom:1px solid var(--border)}
-.k{font-family:var(--mono);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:19px}
-.k b{color:var(--green);font-weight:400}
 h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margin-bottom:17px}
 .lead{color:var(--muted);max-width:880px;margin-bottom:52px;font-size:22.5px}
 /* cards */
@@ -132,17 +130,17 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 </div></section>
 
 <section id="features"><div class="wrap">
-  <div class="k"><b>//</b> features</div><h2>What Giga does</h2><p class="lead">The full upstream toolkit plus club mode and a deep GigaChat integration — the wire-format translation lives in one module; the agent never notices.</p>
+<h2>What Giga does</h2><p class="lead">The full upstream toolkit plus club mode and a deep GigaChat integration — the wire-format translation lives in one module; the agent never notices.</p>
   <div class="grid g3"><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5M5 8v8m14-8v8"/></svg></span><h3>Vault memory</h3><p>Each day lands as a word-for-word log; nights fold it into cards. Opens in Obsidian.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3Zm6-3a9 9 0 0 1-18 0m9 9v3"/></svg></span><h3>Voice and photos</h3><p>GigaChat itself transcribes voice notes (audio attachments); photos use the same key — no Deepgram bill.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1m16-1v-1a4 4 0 0 0-2-3.46M15 4a4 4 0 0 1 0 8m2 8h4v-1a4 4 0 0 0-2-3.46"/></svg></span><h3>Club on one key</h3><p>One bot for the whole crew: private vaults users/<id>, limits of 100 messages / 150k tokens a day.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l4-4 4 4m2-2 3-3 3 3M9 9.5a1 1 0 1 0 0-.01"/></svg></span><h3>Image generation</h3><p>Built-in text2image: ask it to draw — a PNG lands right in the chat.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><h3>Tools and reminders</h3><p>Tasks, cron reminders, memory search, web search — all from the chat.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Zm-3 9 2.2 2.2L15.5 10"/></svg></span><h3>Self-hosted</h3><p>Long-poll, no domain, no webhooks; keys and memory never leave your VPS.</p></div></div>
 </div></section>
 
 <section id="memory"><div class="wrap">
-  <div class="k"><b>//</b> memory</div><h2>The memory tree</h2><p class="lead">Day → week → month → year: the raw log is folded nightly into cards and a short CORE that rides in every prompt.</p>
+<h2>The memory tree</h2><p class="lead">Day → week → month → year: the raw log is folded nightly into cards and a short CORE that rides in every prompt.</p>
   <div class="rows"><div class="row"><b>LEAVES</b><div><p>The word-for-word transcript of each day, Giga's replies included. Nothing is paraphrased on arrival.</p><code>daily/YYYY-MM-DD.md</code></div></div><div class="row"><b>BRANCHES</b><div><p>Summaries fold upward every night at 04:00: day → week → month → year. Facts that change get rewritten, not piled up.</p><code>summaries/ · weekly/ · monthly/ · yearly/</code></div></div><div class="row"><b>TRUNK</b><div><p>A distilled profile under 3,600 characters that rides in every prompt, plus typed cards: contacts, projects, decisions, ideas.</p><code>CORE.md · cards/</code></div></div><div class="row"><b>SEARCH</b><div><p>BM25 on Node's built-in SQLite plus a link-graph rerank; one key turns on the vector hybrid.</p><code>memory_search</code></div></div></div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="k"><b>//</b> how it works</div><h2>No domain, no middleman</h2><p class="lead">The bridge long-polls Telegram, so any cheap VPS is enough. Incoming becomes memory and schedule — everything on your box.</p>
+<h2>No domain, no middleman</h2><p class="lead">The bridge long-polls Telegram, so any cheap VPS is enough. Incoming becomes memory and schedule — everything on your box.</p>
   <div class="diagram flow"><svg viewBox="0 0 960 404" role="img">
   <defs>
     <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
@@ -278,24 +276,24 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 </div></section>
 
 <section id="club"><div class="wrap">
-  <div class="k"><b>//</b> club mode</div><h2>One bot for the whole crew</h2><p class="lead">Individual GigaChat accounts get a single generation stream: the queue lives inside the provider, and every club member stays in their own space.</p>
+<h2>One bot for the whole crew</h2><p class="lead">Individual GigaChat accounts get a single generation stream: the queue lives inside the provider, and every club member stays in their own space.</p>
   <div class="grid g3"><div class="card"><h3>Private memory</h3><p>vault/users/<id>: personal CORE, dailies and cards. Other members' dialogs are invisible.</p></div><div class="card"><h3>Daily limits</h3><p>100 messages and 150k tokens per person per day; the owner is unlimited. Numbers live in .env.</p></div><div class="card"><h3>Shell for the owner</h3><p>The bash tool runs on the real filesystem — by default only the first allowlist ID may call it.</p></div></div>
 </div></section>
 
 <section id="models"><div class="wrap">
-  <div class="k"><b>//</b> models</div><h2>The GigaChat catalog</h2><p class="lead">The live list is fetched from the API; switching is one /model button in Telegram. Freemium for individuals: 365M tokens for 12 months.</p>
+<h2>The GigaChat catalog</h2><p class="lead">The live list is fetched from the API; switching is one /model button in Telegram. Freemium for individuals: 365M tokens for 12 months.</p>
   <table class="tbl"><thead><tr><th>Model</th><th>Character</th><th>Context</th><th>Input</th></tr></thead>
   <tbody><tr><td>GigaChat-3-Lightning</td><td>fast, everyday</td><td>128k</td><td>text</td></tr><tr><td>GigaChat-2-Pro</td><td>instructions, code — default</td><td>128k</td><td>text · photo · audio</td></tr><tr><td>GigaChat-2-Max</td><td>hard creative tasks</td><td>128k</td><td>text · photo · audio</td></tr><tr><td>GigaChat-3-Ultra</td><td>freemium flagship</td><td>128k</td><td>text</td></tr></tbody></table>
 </div></section>
 
 <section id="install"><div class="wrap">
-  <div class="k"><b>//</b> install</div><h2>Up in five minutes</h2><p class="lead"></p>
+<h2>Up in five minutes</h2><p class="lead"></p>
   <ol class="steps"><li><span>Get the key in <a class='code-inline' href='#'>Studio → API settings → Get key</a> and a bot token from @BotFather.</span></li><li><span>On a fresh Ubuntu VPS run the command on the right — the installer brings Node 24, the Russian trusted root CA and systemd units.</span></li><li><span>Message the bot on Telegram: it picks up your ID, seeds your private memory — and Giga answers.</span></li></ol>
   <div class="note mono">…left in .env: MODEL_PROVIDER=gigachat · GIGACHAT_API_KEY · club limits · NODE_EXTRA_CA_CERTS</div>
 </div></section>
 
 <section id="security"><div class="wrap">
-  <div class="k"><b>//</b> security</div><h2>Fail-closed on both sides</h2><p class="lead" style="margin-bottom:0">An unknown Telegram ID is dropped before any model call. Outbound traffic passes a secret scanner. Upstream telemetry is off by default.</p>
+<h2>Fail-closed on both sides</h2><p class="lead" style="margin-bottom:0">An unknown Telegram ID is dropped before any model call. Outbound traffic passes a secret scanner. Upstream telemetry is off by default.</p>
 </div></section>
 </main>
 

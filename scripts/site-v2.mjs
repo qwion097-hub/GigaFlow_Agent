@@ -57,8 +57,6 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .copy:hover{color:var(--text)}
 /* sections */
 section{padding:112px 0;border-bottom:1px solid var(--border)}
-.k{font-family:var(--mono);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:19px}
-.k b{color:var(--green);font-weight:400}
 h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margin-bottom:17px}
 .lead{color:var(--muted);max-width:880px;margin-bottom:52px;font-size:22.5px}
 /* cards */
@@ -422,39 +420,39 @@ function diagram(lang) {
 </div></section>
 
 <section id="features"><div class="wrap">
-  <div class="k"><b>//</b> ${t.k_feat}</div><h2>${t.h_feat}</h2><p class="lead">${t.lead_feat}</p>
+<h2>${t.h_feat}</h2><p class="lead">${t.lead_feat}</p>
   <div class="grid g3">${t.cards.map(([ic, h, p]) => `<div class="card">${ic}<h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
 </div></section>
 
 <section id="memory"><div class="wrap">
-  <div class="k"><b>//</b> ${t.k_mem}</div><h2>${t.h_mem}</h2><p class="lead">${t.lead_mem}</p>
+<h2>${t.h_mem}</h2><p class="lead">${t.lead_mem}</p>
   <div class="rows">${t.rows.map(([b, p, c]) => `<div class="row"><b>${b}</b><div><p>${p}</p><code>${c}</code></div></div>`).join("")}</div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="k"><b>//</b> ${t.k_how}</div><h2>${t.h_how}</h2><p class="lead">${t.lead_how}</p>
+<h2>${t.h_how}</h2><p class="lead">${t.lead_how}</p>
   ${diagram(lang)}
 </div></section>
 
 <section id="club"><div class="wrap">
-  <div class="k"><b>//</b> ${t.k_club}</div><h2>${t.h_club}</h2><p class="lead">${t.lead_club}</p>
+<h2>${t.h_club}</h2><p class="lead">${t.lead_club}</p>
   <div class="grid g3">${t.club.map(([h, p]) => `<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join("")}</div>
 </div></section>
 
 <section id="models"><div class="wrap">
-  <div class="k"><b>//</b> ${t.k_giga}</div><h2>${t.h_giga}</h2><p class="lead">${t.lead_giga}</p>
+<h2>${t.h_giga}</h2><p class="lead">${t.lead_giga}</p>
   <table class="tbl"><thead><tr>${t.th.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
   <tbody>${t.models.map((m) => `<tr>${m.map((c, i) => `<td${i === 0 ? "" : ""}>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>
 </div></section>
 
 <section id="install"><div class="wrap">
-  <div class="k"><b>//</b> ${t.k_install}</div><h2>${t.h_install}</h2><p class="lead"></p>
+<h2>${t.h_install}</h2><p class="lead"></p>
   <ol class="steps">${t.steps.map((s) => `<li><span>${s}</span></li>`).join("")}</ol>
   <div class="note mono">${t.env}</div>
 </div></section>
 
 <section id="security"><div class="wrap">
-  <div class="k"><b>//</b> ${t.k_sec}</div><h2>${t.h_sec}</h2><p class="lead" style="margin-bottom:0">${t.sec_p}</p>
+<h2>${t.h_sec}</h2><p class="lead" style="margin-bottom:0">${t.sec_p}</p>
 </div></section>
 </main>
 

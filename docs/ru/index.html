@@ -62,8 +62,6 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .copy:hover{color:var(--text)}
 /* sections */
 section{padding:112px 0;border-bottom:1px solid var(--border)}
-.k{font-family:var(--mono);font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:19px}
-.k b{color:var(--green);font-weight:400}
 h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margin-bottom:17px}
 .lead{color:var(--muted);max-width:880px;margin-bottom:52px;font-size:22.5px}
 /* cards */
@@ -132,17 +130,17 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 </div></section>
 
 <section id="features"><div class="wrap">
-  <div class="k"><b>//</b> возможности</div><h2>Всё, что умеет Гига</h2><p class="lead">Полный набор апстрима плюс клубный режим и глубокая интеграция GigaChat — перевод форматов живёт в одном модуле, агент разницы не замечает.</p>
+<h2>Всё, что умеет Гига</h2><p class="lead">Полный набор апстрима плюс клубный режим и глубокая интеграция GigaChat — перевод форматов живёт в одном модуле, агент разницы не замечает.</p>
   <div class="grid g3"><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5M5 8v8m14-8v8"/></svg></span><h3>Память-хранилище</h3><p>Каждый день — дословный лог; ночью сворачивается в карточки. Открывается в Obsidian.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3Zm6-3a9 9 0 0 1-18 0m9 9v3"/></svg></span><h3>Голос и фото</h3><p>Голосовые расшифровывает сама модель GigaChat (audio-attachments), фото — тем же ключом, без Deepgram.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1m16-1v-1a4 4 0 0 0-2-3.46M15 4a4 4 0 0 1 0 8m2 8h4v-1a4 4 0 0 0-2-3.46"/></svg></span><h3>Клуб на один ключ</h3><p>Один бот на компанию: у каждого своя память users/<id>, лимиты 100 сообщ / 150k токенов в день.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l4-4 4 4m2-2 3-3 3 3M9 9.5a1 1 0 1 0 0-.01"/></svg></span><h3>Генерация картинок</h3><p>Встроенная text2image: попроси «нарисуй» — вернётся PNG прямо в чат.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><h3>Инструменты и напоминания</h3><p>Задачи, cron-напоминания, поиск по памяти, веб-поиск — всё из чата.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Zm-3 9 2.2 2.2L15.5 10"/></svg></span><h3>Всё на своём сервере</h3><p>Long-poll без домена и вебхуков; ключи и память не покидают твой VPS.</p></div></div>
 </div></section>
 
 <section id="memory"><div class="wrap">
-  <div class="k"><b>//</b> память</div><h2>Дерево памяти</h2><p class="lead">День → неделя → месяц → год: сырой лог каждую ночь сворачивается в карточки и короткий CORE, который ездит в каждом промпте.</p>
+<h2>Дерево памяти</h2><p class="lead">День → неделя → месяц → год: сырой лог каждую ночь сворачивается в карточки и короткий CORE, который ездит в каждом промпте.</p>
   <div class="rows"><div class="row"><b>LEAVES</b><div><p>Дословный транскрипт дня, включая ответы Гиги. Ничего не пересказывается на входе.</p><code>daily/YYYY-MM-DD.md</code></div></div><div class="row"><b>BRANCHES</b><div><p>Выжимки складываются вверх каждую ночь в 04:00: день → неделя → месяц → год. Меняющиеся факты переписываются, а не копятся.</p><code>summaries/ · weekly/ · monthly/ · yearly/</code></div></div><div class="row"><b>TRUNK</b><div><p>Сжатый профиль до 3600 знаков в каждом промпте + типизированные карточки: контакты, проекты, решения, идеи.</p><code>CORE.md · cards/</code></div></div><div class="row"><b>SEARCH</b><div><p>BM25 на встроенном SQLite плюс переранжирование по графу связей; один ключ включает векторный гибрид.</p><code>memory_search</code></div></div></div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="k"><b>//</b> как это работает</div><h2>Никаких доменов и посредников</h2><p class="lead">Мост long-poll'ит Telegram, поэтому хватит любого дешёвого VPS. Приходящее складывается в память и расписание — всё на твоей машине.</p>
+<h2>Никаких доменов и посредников</h2><p class="lead">Мост long-poll'ит Telegram, поэтому хватит любого дешёвого VPS. Приходящее складывается в память и расписание — всё на твоей машине.</p>
   <div class="diagram flow"><svg viewBox="0 0 960 404" role="img">
   <defs>
     <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
@@ -278,24 +276,24 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 </div></section>
 
 <section id="club"><div class="wrap">
-  <div class="k"><b>//</b> клубный режим</div><h2>Один бот — на всю команду</h2><p class="lead">Физлицам GigaChat выдаёт один поток генерации: очередь встроена в провайдер, а каждый пользователь клуба живёт в своём пространстве.</p>
+<h2>Один бот — на всю команду</h2><p class="lead">Физлицам GigaChat выдаёт один поток генерации: очередь встроена в провайдер, а каждый пользователь клуба живёт в своём пространстве.</p>
   <div class="grid g3"><div class="card"><h3>Своя память</h3><p>vault/users/<id>: личный CORE, дневники и карточки. Чужие диалоги не видны.</p></div><div class="card"><h3>Дневные лимиты</h3><p>100 сообщений и 150k токенов на человека в сутки; владелец — без лимитов. Цифры меняются в .env.</p></div><div class="card"><h3>Shell только владельцу</h3><p>Bash-инструмент на реальной ФС — по умолчанию разрешён лишь первому ID из allowlist.</p></div></div>
 </div></section>
 
 <section id="models"><div class="wrap">
-  <div class="k"><b>//</b> модели</div><h2>Каталог GigaChat</h2><p class="lead">Живой список тянется с API; переключение — кнопкой /model в Telegram. Freemium физлиц: 365 млн токенов на 12 месяцев.</p>
+<h2>Каталог GigaChat</h2><p class="lead">Живой список тянется с API; переключение — кнопкой /model в Telegram. Freemium физлиц: 365 млн токенов на 12 месяцев.</p>
   <table class="tbl"><thead><tr><th>Модель</th><th>Характер</th><th>Контекст</th><th>Вход</th></tr></thead>
   <tbody><tr><td>GigaChat-3-Lightning</td><td>быстрая, повседневная</td><td>128k</td><td>текст</td></tr><tr><td>GigaChat-2-Pro</td><td>инструкции, код — дефолт</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-2-Max</td><td>сложные творческие задачи</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-3-Ultra</td><td>freemium-флагман</td><td>128k</td><td>текст</td></tr></tbody></table>
 </div></section>
 
 <section id="install"><div class="wrap">
-  <div class="k"><b>//</b> установка</div><h2>Подъём за пять минут</h2><p class="lead"></p>
+<h2>Подъём за пять минут</h2><p class="lead"></p>
   <ol class="steps"><li><span>Получи ключ в <a class='code-inline' href='#'>Studio → Настройки API → Получить ключ</a> и токен бота у @BotFather.</span></li><li><span>На чистом Ubuntu-VPS выполни команду справа — инсталлер поставит Node 24, сертификат НУЦ Минцифры и systemd-юниты.</span></li><li><span>Напиши боту в Telegram: он подхватит твой ID, сеет личную память — и Гига отвечает.</span></li></ol>
   <div class="note mono">…в .env останется: MODEL_PROVIDER=gigachat · GIGACHAT_API_KEY · лимиты клуба · NODE_EXTRA_CA_CERTS</div>
 </div></section>
 
 <section id="security"><div class="wrap">
-  <div class="k"><b>//</b> безопасность</div><h2>Fail-closed с обеих сторон</h2><p class="lead" style="margin-bottom:0">Незнакомый Telegram-ID дропается до любого вызова модели. Исходящие проходят сканер секретов. Телеметрия апстрима выключена по умолчанию.</p>
+<h2>Fail-closed с обеих сторон</h2><p class="lead" style="margin-bottom:0">Незнакомый Telegram-ID дропается до любого вызова модели. Исходящие проходят сканер секретов. Телеметрия апстрима выключена по умолчанию.</p>
 </div></section>
 </main>
 
