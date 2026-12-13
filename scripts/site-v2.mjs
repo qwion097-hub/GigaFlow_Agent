@@ -220,7 +220,7 @@ function diagram(lang) {
     return `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${g}</g>`;
   };
   const user = (x, y, idx, live) => {
-    const dx = x - 104, dy = y - 108, len = Math.hypot(dx, dy) || 1;
+    const dx = x - 104, dy = y - 103, len = Math.hypot(dx, dy) || 1;
     const px = (x + (dx / len) * 9).toFixed(1), py = (y + (dy / len) * 9).toFixed(1);
     return `<g class="ink-av"><svg x="${x - 13}" y="${y - 13}" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc${idx}"><circle cx="11" cy="11" r="11"/></clipPath></defs>
@@ -231,11 +231,11 @@ function diagram(lang) {
   };
   const tgLogo = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.4-.1-.6-.6-.2L6.1 12.3.9 10.6c-1.1-.4-1.1-1.1.2-1.6L20.6 2c.9-.3 1.7.2 1.3 2.3z"/></svg>`;
   const gcLogo = (size, id) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="gcg${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcg${id})"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg>`;
-  const team = [[104, 54], [155, 91], [136, 152], [72, 152], [53, 91]];
-  const L1 = "M117,105 C196,105 210,100 262,100";
-  const L2 = "M117,111 C186,111 206,120 262,120";
-  const R1 = "M378,100 C412,100 418,86 450,86";
-  const R2 = "M378,120 C412,120 418,134 450,134";
+  const team = [[104, 49], [151, 76], [151, 130], [104, 157], [57, 130], [57, 76]];
+  const L1 = "M117,100 C196,100 210,93 262,93";
+  const L2 = "M117,106 C186,106 206,113 262,113";
+  const R1 = "M378,93 C412,93 418,79 450,79";
+  const R2 = "M378,113 C412,113 418,127 450,127";
   const tiles = [[66, 46, "P", "2-Pro"], [66, 116, "M", "2-Max"], [234, 46, "L", "3-Lightning"], [234, 116, "U", "3-Ultra"]];
   const tpath = (x, y) => {
     const dir = x < 150 ? -1 : 1;
@@ -259,22 +259,22 @@ function diagram(lang) {
       <div class="ink-frame ink-wide" data-flow>
         ${brackets}
         <div class="ink-card">
-          <svg class="ink-diagram" viewBox="16 17 596 172" role="img" aria-label="${s.c1}">
+          <svg class="ink-diagram" viewBox="20 12 592 182" role="img" aria-label="${s.c1}">
             <defs>
-              <radialGradient id="inkGlow" cx="320" cy="110" r="200" gradientUnits="userSpaceOnUse">
+              <radialGradient id="inkGlow" cx="320" cy="103" r="200" gradientUnits="userSpaceOnUse">
                 <stop offset="0" stop-color="#1e1e1e"/><stop offset="1" stop-color="#1e1e1e" stop-opacity="0"/>
               </radialGradient>
             </defs>
-            <rect x="16" y="17" width="596" height="172" fill="url(#inkGlow)"/>
+            <rect x="20" y="12" width="592" height="182" fill="url(#inkGlow)"/>
             <g class="ink-team">
               <rect x="14" y="4" width="180" height="142" fill="transparent"/>
-              ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="108" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
-              <circle cx="104" cy="108" r="54" fill="none" stroke="rgba(255,255,255,.06)"/>
-              <g transform="translate(91,95)">
+              ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="103" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
+              <circle cx="104" cy="103" r="54" fill="none" stroke="rgba(255,255,255,.06)"/>
+              <g transform="translate(91,90)">
                 <rect width="26" height="26" rx="5" class="ink-node"/>
                 <g transform="translate(5,5)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
               </g>
-              ${team.map(([x, y], i) => user(x, y, i, i < 4)).join("")}
+              ${team.map(([x, y], i) => user(x, y, i, i < 5)).join("")}
             </g>
             <path d="${L1}" class="ink-flow" data-side="left"/>
             <path d="${L2}" class="ink-flow ink-dash" data-side="left"/>
@@ -284,24 +284,22 @@ function diagram(lang) {
             <circle class="ink-pkt" r="2.2"><animateMotion dur="2.8s" begin="0.35s" repeatCount="indefinite" path="${L2}"/></circle>
             <circle class="ink-pkt" r="2.2"><animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="${R1}"/></circle>
             <circle class="ink-pkt" r="2.2"><animateMotion dur="2.8s" begin="1.05s" repeatCount="indefinite" path="${R2}"/></circle>
-            <g transform="translate(262,88)">
+            <g transform="translate(262,81)">
               <rect x="-4" y="-4" width="124" height="52" rx="8" fill="none" stroke="var(--ink-line)"/>
               <rect width="116" height="44" rx="6" class="ink-node" style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"/>
               <g transform="translate(13,14)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
               <text x="36" y="26" font-size="11" letter-spacing="1.2" font-weight="600" fill="var(--ink-soft)" ${mono}>GIGAFLOW</text>
             </g>
             <g class="ink-stack">
-              <g transform="translate(450,42)" opacity=".5"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
-              <g transform="translate(450,52)" opacity=".75"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
-              <g transform="translate(450,62)">
+              <g transform="translate(450,36)">
                 <g class="ink-sheet">
-                  <rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
-                  <text x="10" y="16" font-size="9" fill="var(--ink-muted)" ${mono}>CORE.md</text>
-                  <rect x="10" y="24" width="64" height="5" rx="1" fill="var(--ink-ink)" opacity=".75"/>
-                  <rect x="10" y="33" width="92" height="3" rx="1" fill="var(--ink-line2)"/>
-                  <rect x="10" y="39" width="80" height="3" rx="1" fill="var(--ink-line2)"/>
-                  ${[18, 26, 14, 30, 22, 34].map((h, j) => `<rect x="${12 + j * 13}" y="${92 - h}" width="8" height="${h}" fill="var(--ink-ink)" opacity="${(0.25 + j * 0.12).toFixed(2)}"/>`).join("")}
-                  <path d="M92 64h34M92 72h28M92 80h32" stroke="var(--ink-line2)" stroke-width="2.5"/>
+                  <rect width="138" height="134" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
+                  <text x="10" y="18" font-size="9" fill="var(--ink-muted)" ${mono}>CORE.md</text>
+                  <rect x="10" y="26" width="64" height="5" rx="1" fill="var(--ink-ink)" opacity=".75"/>
+                  <rect x="10" y="35" width="92" height="3" rx="1" fill="var(--ink-line2)"/>
+                  <rect x="10" y="41" width="80" height="3" rx="1" fill="var(--ink-line2)"/>
+                  ${[24, 34, 20, 38, 30, 42].map((h, j) => `<rect x="${12 + j * 13}" y="${122 - h}" width="8" height="${h}" fill="var(--ink-ink)" opacity="${(0.25 + j * 0.12).toFixed(2)}"/>`).join("")}
+                  <path d="M92 94h34M92 102h28M92 110h32" stroke="var(--ink-line2)" stroke-width="2.5"/>
                 </g>
               </g>
             </g>
