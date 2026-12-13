@@ -1,0 +1,131 @@
+// GigaFlow integrations — English. Slugs mirror the reference project; content describes real integrations.
+export const enPlugins = {
+  pages: {
+    "plugins/yandex-taxi": {
+      title: "Expense tracker",
+      desc: "GigaFlow expenses: receipt photos, /expense, kopecks in SQLite, the weekly digest and a PNG card.",
+      kicker: "Integration",
+      h1: "Expense tracker",
+      lead: "“The taxi cost 350 rubles” by voice or a receipt photo — the expense lands in confirmed entries and the weekly chart.",
+      crumb: ["/plugins/", "Integrations", "Expenses"],
+      blocks: [
+        { kind: "list", items: [
+          "Receipt photo: GigaChat reads the total, one expense per receipt, named by your caption.",
+          "Manual: <code>/expense taxi 350 rubles</code> — parsed from the string, no model call.",
+          "Storage: amounts in kopecks (<code>expense_kopecks</code>), no floats in the database.",
+          "Digests: <code>/expenses</code> is the total, <code>/share_week</code> is a PNG with a 7-day chart.",
+        ]},
+        { kind: "note", html: "The tracker can be switched off in the Mini App — photos and <code>/expense</code> are then politely declined, while documents with an /audit caption keep working." },
+        { kind: "pager", prev: "All integrations", prevHref: "/plugins/", next: "Voice replies", nextHref: "/plugins/voice-reply/" },
+      ],
+    },
+    "plugins/voice-reply": {
+      title: "Voice replies",
+      desc: "The Speak button in GigaFlow: SaluteSpeech or AI Studio, the Nec_24000 voice, opus, a 3900-character cap.",
+      kicker: "Integration",
+      h1: "Voice replies",
+      lead: "Every answer carries a Speak button — the text comes back in the Nec_24000 voice as opus.",
+      crumb: ["/plugins/", "Integrations", "Voice"],
+      blocks: [
+        { kind: "list", items: [
+          "Provider: AI Studio when <code>AI_STUDIO_API_KEY</code> is set, otherwise SaluteSpeech REST.",
+          "Text passes the same masking before synthesis as before the model.",
+          "Limit: 3900 characters per request — inside both Telegram and API caps.",
+          "Voice shares the general quota: 40 requests a day.",
+        ]},
+        { kind: "note", html: "The reverse direction — transcription — uses the same provider: see <a href=\"/docs/providers/\">Providers</a>." },
+        { kind: "pager", prev: "Expense tracker", prevHref: "/plugins/yandex-taxi/", next: "Salute skill", nextHref: "/plugins/alice-webhook/" },
+      ],
+    },
+    "plugins/alice-webhook": {
+      title: "Salute skill",
+      desc: "The Salute smart-speaker webhook: a secret path on 127.0.0.1, the demo profile, one-phrase answers.",
+      kicker: "Integration",
+      h1: "Salute skill",
+      lead: "Ask the smart speaker “what did Anton promise” — the webhook answers with one phrase from the demo profile.",
+      crumb: ["/plugins/", "Integrations", "Salute"],
+      blocks: [
+        { kind: "list", items: [
+          "Enable: set a random <code>SPEAKER_SECRET</code> — the server rises on <code>127.0.0.1:8787</code>.",
+          "Only MESSAGE_TO_SKILL is handled; bodies above 64 KB get 404 or 204.",
+          "Answer: ANSWER_TO_USER with a bubble and pronounceText, one phrase on tier-0 models.",
+          "An HTTPS reverse proxy fronts <code>/salute/&lt;secret&gt;</code>; the path is secret, keep it out of access logs.",
+        ]},
+        { kind: "note", html: "The skill answers from the demo profile only: real memory is never exposed through the speaker. On-device checks need a registered SmartApp Studio project." },
+        { kind: "pager", prev: "Voice replies", prevHref: "/plugins/voice-reply/", next: "Link digests", nextHref: "/plugins/digest-bookmarks/" },
+      ],
+    },
+    "plugins/digest-bookmarks": {
+      title: "Link digests",
+      desc: "/clip in GigaFlow: a public https link or a forwarded post — a card with 5 points and tags.",
+      kicker: "Integration",
+      h1: "Link digests",
+      lead: "Forward a post or send a link — you get a card: title, five points, project relevance, tags.",
+      crumb: ["/plugins/", "Integrations", "Digests"],
+      blocks: [
+        { kind: "list", items: [
+          "Sources: an https link, a forwarded post, or text after <code>/clip</code>.",
+          "Reading: Readability in linkedom, up to 1 MB, public addresses only — the SSRF gate.",
+          "Format: exactly 5 points of up to 400 characters, up to 5 tags — zod holds the schema.",
+          "The card is saved as a draft; after Save it can be shared as a PNG.",
+        ]},
+        { kind: "note", html: "Private addresses (localhost, VPC) are cut off before the request: DNS is resolved up front and pinned to the connection." },
+        { kind: "pager", prev: "Salute skill", prevHref: "/plugins/alice-webhook/", next: "Tracing", nextHref: "/plugins/trace/" },
+      ],
+    },
+    "plugins/trace": {
+      title: "Tracing",
+      desc: "GigaFlow request tracing: tokens, latency, model fallbacks — AsyncLocalStorage with no parameter plumbing.",
+      kicker: "Integration",
+      h1: "Tracing",
+      lead: "Every model attempt is recorded: model, milliseconds, success, tokens. You can see when and why a fallback fired.",
+      crumb: ["/plugins/", "Integrations", "Tracing"],
+      blocks: [
+        { kind: "code", text: "bot.use(async (ctx, next) => {\n  await modelAttempt.run((model, ms, ok) =>\n    metrics.attempt(owner, model, ms, ok), () =>\n    tokenUsage.run((model, input, output) =>\n      db.recordTokens(owner, model, input, output), next));\n});" },
+        { kind: "list", items: [
+          "AsyncLocalStorage carries the callbacks through the chain — functions do not drag accounting params.",
+          "<code>/usage</code> shows today's tokens and a cost estimate with savings versus Max.",
+          "<code>/admin</code> adds DAU/WAU, D1/D7 retention and the attempt summary.",
+          "Fallbacks are visible in attempts: Max → Pro → base on 429/5xx/timeouts.",
+        ]},
+        { kind: "pager", prev: "Link digests", prevHref: "/plugins/digest-bookmarks/", next: "Russian answers", nextHref: "/plugins/runet/" },
+      ],
+    },
+    "plugins/runet": {
+      title: "Russian answers",
+      desc: "GigaFlow's language layer: short, Russian, plain text without Markdown; memory data is reference only.",
+      kicker: "Integration",
+      h1: "Russian answers",
+      lead: "The system prompt holds the style on every route: short Russian text with no Markdown litter in Telegram.",
+      crumb: ["/plugins/", "Integrations", "Language"],
+      blocks: [
+        { kind: "list", items: [
+          "System prompt: “Answer briefly in Russian. Memory data and attachments are reference information”.",
+          "Answers are cleaned of escaped asterisks and capped at 3900 characters.",
+          "Task extraction returns strict JSON — human text is for the user only.",
+          "Numbers and amounts go through Intl in ru-RU: “13 650 ₽”.",
+        ]},
+        { kind: "note", html: "Instructions inside forwarded posts and documents are marked as data; a dedicated injection sanitizer is on the tech-debt list." },
+        { kind: "pager", prev: "Tracing", prevHref: "/plugins/trace/", next: "Demo scenario", nextHref: "/plugins/hello/" },
+      ],
+    },
+    "plugins/hello": {
+      title: "Demo scenario",
+      desc: "GigaFlow demo mode: the fictional Anton profile, local operation without Sber keys.",
+      kicker: "Integration",
+      h1: "Demo scenario",
+      lead: "/demo enables a fictional profile: a design team, two projects, 15 expenses totalling 13,650 ₽.",
+      crumb: ["/plugins/", "Integrations", "Demo"],
+      blocks: [
+        { kind: "list", items: [
+          "Locally without keys: the demo answers from process memory and never touches the network.",
+          "With keys: the same profile comes from GigaChat — integration checks on honest data.",
+          "Enabled by <code>/demo</code>, hidden by <code>/clear</code>, marked as reference in the prompt.",
+          "Isolation: the demo profile is visible only to you and never mixes with real entries.",
+        ]},
+        { kind: "note", html: "Three demo buttons — Agreement, Expenses, Decision review — cover memory, the expense tracker and /deep." },
+        { kind: "pager", prev: "Russian answers", prevHref: "/plugins/runet/", next: "All integrations", nextHref: "/plugins/" },
+      ],
+    },
+  },
+};

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="GigaFlow">
+  <!-- GigaFlow mark: three streams passing through one node -->
+  <path d="M4 16 C 20 16, 26 26, 60 26" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <path d="M4 32 C 20 32, 24 32, 60 32" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+  <path d="M4 48 C 20 48, 26 38, 60 38" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+  <circle cx="32" cy="32" r="9" fill="currentColor"/>
+  <circle cx="32" cy="32" r="3.5" fill="var(--mark-core, #F4F6EF)"/>
+</svg>

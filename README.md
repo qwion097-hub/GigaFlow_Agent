@@ -1,41 +1,32 @@
 # GigaFlow
 
-Помощник в Telegram на Node.js 24 с личной памятью, аудитом документов и Mini App.
+A personal assistant in Telegram on Node 24 with memory, document audit and a Mini App. Runs on Sber services: GigaChat 2, SaluteSpeech, AI Studio, Kandinsky, and a Salute smart-speaker skill.
 
-## Запуск
+Site: https://timurthenix-glitch.github.io/GigaFlow_Agent/ (RU/EN, 72 pages of docs).
 
-Выполните `npm ci`, скопируйте .env.example в .env. В TELEGRAM_BOT_TOKEN укажите токен тестового бота BotFather, в BOT_USERNAME его имя без @. Для GIGACHAT_AUTH_KEY и SALUTE_AUTH_KEY нужны отдельные ключи авторизации Base64 из кабинета разработчика Сбера. Выберите scope для своего тарифа. При необходимости задайте NODE_EXTRA_CA_CERTS как абсолютный путь к доверенному PEM для Node перед запуском процесса.
+(Russian version: [README.ru.md](README.ru.md))
+
+## Run
+
+Run `npm ci`, copy .env.example to .env. Put a BotFather test-bot token in TELEGRAM_BOT_TOKEN and the bot name (without @) in BOT_USERNAME. GIGACHAT_AUTH_KEY and SALUTE_AUTH_KEY are Base64 authorization keys from the Sber developer console. Pick the scope for your tariff. Set NODE_EXTRA_CA_CERTS to an absolute PEM path if your network needs it.
 
 ```sh
-npm run build
-npm test
-npm start
+npm run build   # typecheck + landing build
+npm test        # smoke tests on mocked APIs
+npm start       # long polling
+npm run site    # generate the website into site/dist
 ```
 
-Запускайте один экземпляр с long polling без webhook. На VPS поместите приложение в /opt/gigaflow, предоставьте пользователю gigaflow доступ к .env и запись в data. При установленном в /usr/bin/node Node 24 скопируйте deploy/gigaflow.service в /etc/systemd/system и выполните `sudo systemctl daemon-reload` и `sudo systemctl enable --now gigaflow`.
+Without Sber keys the bot runs a local demo on a fictional profile. With keys — the full scenario: /demo, voice notes, receipts, /audit, /clip, /deep, /draw, /app, /usage, /admin.
 
-## Показ за минуту
+## Deploy
 
-1. В личном чате отправьте /demo и спросите «Что обещал Антон?». /clear скрывает пример. /memory выводит последние 20 сохранённых пакетов.
-2. Запишите «Во вторник позвонить Антону, такси обошлось в 350 рублей». SaluteSpeech принимает до минуты и 2 МБ. Проверьте предложение GigaChat, подтвердите и откройте /memory. Для текста используйте /task с описанием. Фото тестового чека отправляйте как фото.
-3. Отправьте /deep Стоит ли брать ещё одного дизайнера? Разбор можно сохранить и скачать в PDF. Для проверки озвучки задайте обычный вопрос и нажмите «Озвучить» под ответом. Затем отправьте /draw Северное сияние над озером для проверки генерации изображений.
+One VPS: /opt/gigaflow, the gigaflow user, `deploy/gigaflow.service` into /etc/systemd/system, `sudo systemctl enable --now gigaflow`. Long polling — no domain or webhook needed.
 
-Используйте вымышленные данные. Запросы, файлы и контекст памяти передаются сервисам Сбера. SQLite в data содержит подтверждённые записи и черновики. Дневная квота составляет 40 запросов по UTC. ADMIN_IDS принимает Telegram ID через запятую.
+## Docs and community
 
-## Колонки и сайт
+- Docs: the site's Docs section (install, configuration, memory, security).
+- Decisions: docs/adr — eight short context/decision/consequences records.
+- Tech debt: docs/tech-debt.md — public commitments toward reference-architecture parity.
 
-Экспериментальный webhook Салют запускается при заданном случайном SPEAKER_SECRET. Настройте HTTPS reverse proxy на 127.0.0.1:8787/salute/<секрет> и зарегистрируйте этот URL в SmartApp Studio. Отключите журналирование секретного пути. Навык отвечает только по демо-профилю. Проверка на устройстве требует зарегистрированного проекта.
-
-Лендинг собирается в dist через npm run build. Без BOT_USERNAME кнопка открывает примеры. Для Mini App направьте HTTPS-прокси на локальный порт MINI_APP_PORT и укажите публичный адрес в MINI_APP_URL. Для распознавания и озвучки через GigaPlatform AI Studio задайте AI_STUDIO_API_KEY.
-
-Тесты используют имитацию API. Живую проверку выполните по сценарию выше на двух аккаунтах, убедившись, что их записи изолированы.
-
-Взяты модули разбора карточек и проверки личных чатов из [smixs/iva-agent](https://github.com/smixs/iva-agent/tree/84e3dd3e71698abdc23687c401ba8df807bad0b7). Лицензия MIT в LICENSE.
-
-## Дополнительные команды
-
-- /packs открывает четыре профиля помощника. Профиль влияет на обычные ответы бота.
-- /share_week отправляет PNG с расходами за семь дней и текущим состоянием задач. После сохранения карточки клиппера кнопка «Поделиться карточкой» отправляет PNG с конспектом.
-- /app открывает Mini App при заданном MINI_APP_URL. Для локального предпросмотра установите MINI_APP_PORT=8788 и откройте http://localhost:8788/.
-- В разделе «Агент» можно настроить рассылки, выгрузить личные записи в ZIP с Markdown и JSON или удалить личные данные из базы бота с подтверждением. В браузерном предпросмотре используются примеры.
-- npm run eval проверяет 15 сценариев и показывает время каждого. 13 проверок используют API GigaChat, две проверяют локальное маскирование.
+Card-parsing and private-chat modules are taken from [smixs/iva-agent](https://github.com/smixs/iva-agent) (MIT, see LICENSE). Requests, files and memory context are sent to Sber services — use fictional data.

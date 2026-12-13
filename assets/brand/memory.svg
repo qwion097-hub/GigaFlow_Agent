@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" fill="none" role="img" aria-label="SQLite storage feeds saved notes into every prompt">
+  <style>
+    text { font-family: ui-monospace, Consolas, monospace; font-size: 24px; letter-spacing: .04em; }
+    .row { stroke: currentColor; stroke-width: 2.5; }
+  </style>
+  <!-- database cylinder -->
+  <ellipse cx="140" cy="76" rx="66" ry="18" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M74 76 v130 c0 10 30 18 66 18 s66 -8 66 -18 V76" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M74 118 c0 10 30 18 66 18 s66 -8 66 -18 M74 160 c0 10 30 18 66 18 s66 -8 66 -18" stroke="currentColor" stroke-width="2.5" opacity=".5"/>
+  <text x="86" y="52" opacity=".85">SQLITE</text>
+  <!-- flow -->
+  <path d="M212 160 C 254 160, 268 160, 302 160" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 10"/>
+  <!-- notes stack -->
+  <g>
+    <rect x="306" y="106" width="200" height="50" rx="10" class="row" opacity=".35" transform="translate(12 8)"/>
+    <rect x="306" y="106" width="200" height="50" rx="10" class="row" opacity=".6" transform="translate(6 4)"/>
+    <rect x="306" y="106" width="200" height="50" rx="10" class="row"/>
+    <path d="M326 124 h140 M326 140 h100" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  </g>
+  <text x="322" y="88" opacity=".85">SAVED NOTES</text>
+  <!-- flow -->
+  <path d="M530 160 C 556 160, 562 160, 584 160" stroke="currentColor" stroke-width="2.5" stroke-dasharray="6 10"/>
+  <!-- prompt card -->
+  <rect x="588" y="102" width="150" height="116" rx="12" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M606 128 h108 M606 146 h72 M606 164 h92 M606 182 h80" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <text x="606" y="86" opacity=".85">PROMPT</text>
+  <text x="74" y="270" opacity=".65">+ FOUNDER ROLE · DEMO PROFILE</text>
+</svg>

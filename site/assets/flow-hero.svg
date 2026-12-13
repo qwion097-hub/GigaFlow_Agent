@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" fill="none" role="img" aria-label="Telegram voice, photo or text goes through GigaFlow to GigaChat, SaluteSpeech and Kandinsky">
+  <style>
+    .stream { stroke-dasharray: 6 10; animation: dash 2.4s linear infinite; }
+    @media (prefers-reduced-motion: reduce) { .stream { animation: none; stroke-dasharray: none; } }
+    @keyframes dash { to { stroke-dashoffset: -64; } }
+    text { font-family: ui-monospace, Consolas, monospace; font-size: 24px; letter-spacing: .04em; }
+  </style>
+  <!-- source: Telegram chat -->
+  <rect x="14" y="128" width="170" height="104" rx="16" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M48 162 h64 M48 184 h100 M48 206 h46" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+  <text x="48" y="112" opacity=".85">TELEGRAM</text>
+  <!-- hub -->
+  <circle cx="330" cy="180" r="52" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="330" cy="180" r="8" fill="currentColor"/>
+  <text x="292" y="270" opacity=".85">GIGAFLOW</text>
+  <!-- streams in -->
+  <path class="stream" d="M184 180 C 236 180, 262 180, 278 180" stroke="currentColor" stroke-width="2.5"/>
+  <!-- streams out -->
+  <path class="stream" d="M382 154 C 458 122, 528 108, 588 102" stroke="currentColor" stroke-width="2.5"/>
+  <path class="stream" d="M382 180 C 458 180, 528 180, 588 180" stroke="currentColor" stroke-width="2.5"/>
+  <path class="stream" d="M382 206 C 458 238, 528 252, 588 258" stroke="currentColor" stroke-width="2.5"/>
+  <!-- services -->
+  <g stroke="currentColor" stroke-width="2.5">
+    <rect x="592" y="70" width="158" height="60" rx="12"/>
+    <rect x="592" y="150" width="158" height="60" rx="12"/>
+    <rect x="592" y="230" width="158" height="60" rx="12"/>
+  </g>
+  <text x="608" y="108" opacity=".85">GIGACHAT</text>
+  <text x="608" y="188" opacity=".85">SALUTE</text>
+  <text x="608" y="268" opacity=".85">KANDINSKY</text>
+  <!-- return stream -->
+  <path class="stream" d="M330 232 C 330 292, 220 296, 120 292" stroke="currentColor" stroke-width="2" opacity=".5"/>
+  <text x="128" y="332" opacity=".65">ANSWER · VOICE · CARD</text>
+</svg>

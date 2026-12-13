@@ -1,0 +1,216 @@
+// GigaFlow site content — Russian core pages. Docs/plugins live in ru-docs.mjs / ru-plugins.mjs.
+import { ruDocs } from "./ru-docs.mjs";
+import { ruPlugins } from "./ru-plugins.mjs";
+
+const botLink = "https://t.me/djsdfleslvdvldfbot?start=demo";
+
+export const ru = {
+  meta: { lang: "ru", dir: "ru" },
+  nav: { docs: "Документация", plugins: "Интеграции", about: "О проекте", brand: "Бренд", cta: "Открыть в Telegram" },
+  a11y: { nav: "Основная навигация", crumbs: "Хлебные крошки", side: "Разделы" },
+  footer: {
+    tagline: "Персональный помощник в Telegram с интеграциями Сбера: GigaChat, SaluteSpeech, Kandinsky.",
+    columns: [
+      { title: "Продукт", links: [
+        { href: "/docs/", label: "Документация" },
+        { href: "/plugins/", label: "Интеграции" },
+        { href: "/docs/brand/", label: "Бренд" },
+        { href: "/docs/use-cases/", label: "Сценарии" },
+      ]},
+      { title: "Проект", links: [
+        { href: "/about/", label: "О проекте" },
+        { href: "/docs/adr/", label: "ADR" },
+        { href: "/docs/tech-debt/", label: "Техдолг" },
+        { href: "https://github.com/timurthenix-glitch/GigaFlow_Agent", label: "GitHub", ext: true },
+      ]},
+      { title: "Экосистема Сбера", links: [
+        { href: "https://giga.chat", label: "GigaChat", ext: true },
+        { href: "https://developers.sber.ru/docs/ru/salutespeech/overview", label: "SaluteSpeech", ext: true },
+        { href: "https://developers.sber.ru/docs/ru/aistudio/overview", label: "AI Studio", ext: true },
+      ]},
+      { title: "Право", links: [
+        { href: "/privacy/", label: "Приватность" },
+        { href: "/docs/security/", label: "Безопасность" },
+        { href: "https://github.com/timurthenix-glitch/GigaFlow_Agent/blob/main/LICENSE", label: "Лицензия MIT", ext: true },
+      ]},
+    ],
+    fine: "Запросы, файлы и контекст памяти передаются сервисам Сбера. Используйте вымышленные данные.",
+  },
+  side: {
+    docs: [
+      { label: "Начало", items: [
+        { href: "/docs/", label: "Обзор" },
+        { href: "/docs/install/", label: "Установка" },
+        { href: "/docs/configuration/", label: "Конфигурация" },
+        { href: "/docs/deploy/", label: "Деплой" },
+      ]},
+      { label: "Помощник", items: [
+        { href: "/docs/memory/", label: "Память" },
+        { href: "/docs/tasks/", label: "Задачи" },
+        { href: "/docs/goals/", label: "Разборы решений" },
+        { href: "/docs/reminders/", label: "Напоминания" },
+        { href: "/docs/schedules/", label: "Планировщик" },
+        { href: "/docs/eve/", label: "Среда выполнения" },
+        { href: "/docs/menu/", label: "Меню и Mini App" },
+        { href: "/docs/cli/", label: "Команды" },
+        { href: "/docs/helpers/", label: "Служебные модули" },
+      ]},
+      { label: "Доверие", items: [
+        { href: "/docs/security/", label: "Безопасность" },
+        { href: "/docs/trace/", label: "Телеметрия" },
+        { href: "/docs/providers/", label: "Провайдеры" },
+      ]},
+      { label: "Сообщество", items: [
+        { href: "/docs/adr/", label: "ADR" },
+        { href: "/docs/tech-debt/", label: "Техдолг" },
+        { href: "/docs/philosophy/", label: "Философия" },
+        { href: "/docs/brand/", label: "Бренд" },
+        { href: "/docs/extending/", label: "Расширение" },
+        { href: "/docs/plugins/", label: "Плагины" },
+        { href: "/docs/faq/", label: "FAQ" },
+        { href: "/docs/troubleshooting/", label: "Проблемы" },
+        { href: "/docs/use-cases/", label: "Сценарии" },
+        { href: "/docs/userbot/", label: "Групповой режим" },
+      ]},
+    ],
+    plugins: [
+      { label: "Интеграции", items: [
+        { href: "/plugins/", label: "Все интеграции" },
+        { href: "/plugins/yandex-taxi/", label: "Финтрекер" },
+        { href: "/plugins/voice-reply/", label: "Озвучка ответов" },
+        { href: "/plugins/alice-webhook/", label: "Навык Салют" },
+        { href: "/plugins/digest-bookmarks/", label: "Конспекты ссылок" },
+        { href: "/plugins/trace/", label: "Трассировка" },
+        { href: "/plugins/runet/", label: "Русские ответы" },
+        { href: "/plugins/hello/", label: "Тестовый сценарий" },
+      ]},
+    ],
+  },
+  pages: {
+    index: {
+      title: "Личный помощник в Telegram",
+      desc: "GigaFlow — помощник в Telegram с памятью, аудитом документов и Mini App. Работает на GigaChat, SaluteSpeech и Kandinsky от Сбера.",
+      hero: {
+        eyebrow: "Экосистема Сбера · Telegram",
+        h1: "Что обещал Антон?",
+        lead: "GigaFlow помнит договорённости, ведёт расходы, разбирает документы и решения. Голос, фото и текст — через GigaChat, SaluteSpeech и Kandinsky. Всё на вашем сервере, с вашими ключами Сбера.",
+        cta: "Открыть в Telegram",
+        secondary: "Установка за 5 минут",
+        figure: "flow-hero",
+        caption: "Голосовые, фото и текст идут через GigaFlow в сервисы Сбера и возвращаются ответом, озвучкой или карточкой.",
+      },
+      blocks: [
+        { kind: "toc", label: "Разделы страницы", items: [["#features", "Что умеет"], ["#integr", "Интеграции Сбера"], ["#trust", "Доверие"]] },
+        { kind: "darkband", blocks: [
+          { kind: "demo", label: "Живое демо", tabs: [
+            { id: "mem", label: "Память", q: "Что мы договорились с Антоном?", a: "К пятнице Антон пришлёт два макета. На дизайн вы заложили 18 000 ₽.", svc: "GigaChat · память" },
+            { id: "exp", label: "Расходы", q: "Сколько потратили за неделю?", a: "В демопрофиле 15 расходов на 13 650 ₽. Например, кофе — 350 ₽, такси — 1 200 ₽.", svc: "GigaChat · демоданные" },
+            { id: "deep", label: "Разбор", q: "Стоит ли нанимать ещё одного дизайнера?", a: "Дождитесь пятницы. Если макеты задержатся, отдайте второму дизайнеру одну задачу и сравните сроки и затраты.", svc: "GigaChat · разбор решения" },
+          ]},
+        ]},
+        { kind: "h2", id: "features", html: "Что умеет" },
+        { kind: "cards", items: [
+          { title: "Память с подтверждением", text: "Задачи и расходы попадают в черновик, сохраняются только после вашего «Сохранить». /memory показывает последние записи." },
+          { title: "Голос и чеки", text: "Голосовые до минуты расшифровывает SaluteSpeech, фото чека превращается в расход одной строкой." },
+          { title: "Аудит документов", text: "PDF и DOCX до 10 МБ: сводка по сторонам, сумме и срокам, красные флаги и напоминания о датах." },
+          { title: "Разборы решений", text: "/deep прогоняет вопрос через аналитика, критика и стратега и отдаёт план на семь дней в PDF." },
+          { title: "Конспекты ссылок", text: "Пришлите https-ссылку или пересланный пост — получите карточку с пятью пунктами и тегами." },
+          { title: "Mini App", text: "Задачи, память, расходы и расход токенов — в приложении внутри Telegram. Экспорт ZIP и удаление данных." },
+        ]},
+        { kind: "figure", svg: "memory", caption: "Подтверждённые записи и роль «основатель» попадают в каждый промпт." },
+        { kind: "h2", id: "integr", html: "Интеграции Сбера" },
+        { kind: "cards", items: [
+          { title: "GigaChat 2", text: "Три уровня моделей — базовая, Pro, Max — с автоматическим фолбэком при 429 и таймаутах.", href: "/docs/providers/" },
+          { title: "SaluteSpeech", text: "Распознавание голосовых и синтез озвучки, включая AI Studio API.", href: "/plugins/voice-reply/" },
+          { title: "Kandinsky", text: "Генерация иллюстраций по /draw через function-call GigaChat.", href: "/docs/cli/" },
+          { title: "Навык Салют", text: "Webhook для умной колонки: спросите у колонки, что обещал Антон.", href: "/plugins/alice-webhook/" },
+        ]},
+        { kind: "h2", id: "trust", html: "Доверие по умолчанию" },
+        { kind: "list", items: [
+          "Номера карт проверяются по алгоритму Луна, СНИЛС, паспорта и API-ключи маскируются до отправки в модель.",
+          "Конспекты внешних ссылок идут только на публичные адреса: DNS проверяется, приватные сети отсекаются.",
+          "Mini App принимает запросы только с валидной подписью Telegram и свежим timestamp.",
+          "40 запросов в день на пользователя по умолчанию, администраторы — без квоты.",
+        ]},
+        { kind: "note", html: "Демо-профиль использует вымышленные данные: Антон, Лена и бюджет 18 000 ₽ не существуют. Реальные запросы передаются сервисам Сбера." },
+        { kind: "quote", html: "Самый короткий сценарий проверки — отправить /demo и спросить «Что обещал Антон?».", cite: "README GigaFlow" },
+      ],
+    },
+    about: {
+      title: "О проекте",
+      desc: "Как GigaFlow появился: адаптация архитектуры iva-agent под экосистему Сбера — GigaChat, SaluteSpeech, Kandinsky.",
+      kicker: "О проекте",
+      h1: "Ива — под Сбера, со своим характером",
+      lead: "GigaFlow начался как упражнение «скопировать и адаптировать»: взять проверенную архитектуру self-hosted ассистента и пересадить её на рельсы экосистемы Сбера.",
+      blocks: [
+        { kind: "p", html: "База — открытый проект <a href=\"https://github.com/smixs/iva-agent\" rel=\"noopener\" target=\"_blank\">iva-agent</a> (MIT): из него взяты модули разбора карточек и проверки личных чатов. Остальное — собственный код: интеграции Сбера, Mini App, аудит документов и конспекты." },
+        { kind: "h2", html: "Что взято, а что своё" },
+        { kind: "table", head: ["Слой", "Источник"], rows: [
+          ["Разбор карточек (<code>card-text</code>)", "iva-agent, дословно, MIT"],
+          ["Проверка личных чатов", "iva-agent, дословно, MIT"],
+          ["OAuth и клиенты GigaChat / SaluteSpeech / AI Studio", "свой код"],
+          ["Mini App с HMAC-валидацией", "свой код"],
+          ["Аудит PDF/DOCX и напоминания", "свой код"],
+          ["Конспекты ссылок с SSRF-гейтом", "свой код"],
+        ]},
+        { kind: "h2", html: "Принципы стека" },
+        { kind: "list", items: [
+          "Node 24 и TypeScript без сборки: <code>node src/main.ts</code> запускается как есть.",
+          "Ноль тяжёлых фреймворков: grammy, zod и встроенный <code>node:sqlite</code>.",
+          "Тесты на встроенном раннере <code>node --test</code> с имитацией API.",
+          "Один экземпляр, long polling, systemd — деплой без домена и webhook.",
+        ]},
+        { kind: "note", html: "Дорожная карта до функционального паритета с Ивой — многослойная память, поиск, санитайзер инъекций — открыто ведётся в <a href=\"/docs/tech-debt/\">техдолге</a>." },
+      ],
+    },
+    privacy: {
+      title: "Приватность",
+      desc: "Какие данные GigaFlow хранит локально, что уходит в сервисы Сбера и как всё удалить.",
+      kicker: "Приватность",
+      h1: "Данные — ваши, сервер — ваш",
+      lead: "GigaFlow хранит записи в локальной SQLite рядом с ботом. В облака Сбера уходят только те фрагменты, которые нужны для ответа.",
+      blocks: [
+        { kind: "h2", html: "Что где живёт" },
+        { kind: "table", head: ["Данные", "Где", "Когда уходит наружу"], rows: [
+          ["Записи памяти, задачи, расходы", "SQLite <code>data/gigaflow.db</code>", "никогда; в промпт попадают только последние 20 строк"],
+          ["Голосовые", "буфер в памяти", "SaluteSpeech или AI Studio для расшифровки"],
+          ["Фото чеков", "буфер в памяти", "GigaChat для разбора; файл удаляется из API сразу после"],
+          ["Документы аудита", "SQLite, разбор без текста документа", "текст документа — GigaChat, один запрос"],
+          ["Токены и метрики", "SQLite, агрегаты", "никогда"],
+        ]},
+        { kind: "h2", html: "Маскирование до отправки" },
+        { kind: "figure", svg: "security-gate", caption: "Номера карт, СНИЛС, паспорта и API-ключи маскируются до запроса к модели." },
+        { kind: "h2", html: "Ваши права в один шаг" },
+        { kind: "list", items: [
+          "Экспорт: в Mini App раздел «Агент» собирает ZIP с Markdown-записями и JSON-снимком.",
+          "Удаление: та же вкладка стирает все личные записи из базы после ввода слова <code>DELETE</code>.",
+          "Изоляция: записи одного аккаунта Telegram никогда не попадают в ответы другому.",
+          "Демо: профиль «Антон и 18 000 ₽» — вымышленные данные, включается и выключается <code>/demo</code> и <code>/clear</code>.",
+        ]},
+        { kind: "note", html: "Разговоры с ботом передаются GigaChat (Sber), расшифровка и озвучка — SaluteSpeech / AI Studio. Оператор этих API — ПАО «Сбер»; их политики обработки данных применяются к запросам." },
+      ],
+    },
+    plugins: {
+      title: "Интеграции",
+      desc: "Семь интеграций GigaFlow: финтрекер, озвучка SaluteSpeech, навык Салют, конспекты, трассировка, русские ответы и тестовый сценарий.",
+      kicker: "Интеграции",
+      h1: "Всё держится на сервисах Сбера",
+      lead: "Каждая интеграция — маленький модуль с ясным входом: одна команда, один файл конфигурации, один источник правды.",
+      crumb: ["/docs/plugins/", "Плагины", "Обзор"],
+      blocks: [
+        { kind: "cards", items: [
+          { title: "Финтрекер", text: "Фото чека или «/expense такси 350» — расход в копейках попадает в недельную сводку и Mini App.", href: "/plugins/yandex-taxi/" },
+          { title: "Озвучка ответов", text: "Кнопка «Озвучить» под ответом: SaluteSpeech или AI Studio, голос Nec_24000, формат opus.", href: "/plugins/voice-reply/" },
+          { title: "Навык Салют", text: "Webhook для умной колонки с секретным путём — спросите у колонки про демо-профиль.", href: "/plugins/alice-webhook/" },
+          { title: "Конспекты ссылок", text: "Публичная https-ссылка или пересланный пост превращается в карточку с пунктами и тегами.", href: "/plugins/digest-bookmarks/" },
+          { title: "Трассировка", text: "Токены, latency и фолбэки моделей пишутся в SQLite и показываются по /usage.", href: "/plugins/trace/" },
+          { title: "Русские ответы", text: "Системный промпт держит стиль: коротко, по-русски, обычный текст без Markdown.", href: "/plugins/runet/" },
+          { title: "Тестовый сценарий", text: "/demo включает вымышленный профиль «Антон» — проверка без реальных данных.", href: "/plugins/hello/" },
+        ]},
+        { kind: "note", html: "Имена каталогов плагинов сохранены 1:1 с проектом-первоисточником; содержимое каждой страницы описывает реальную интеграцию GigaFlow." },
+      ],
+    },
+    ...ruDocs.pages,
+    ...ruPlugins.pages,
+  },
+};

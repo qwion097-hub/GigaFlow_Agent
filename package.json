@@ -11,7 +11,8 @@
     "smoke": "npm test",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && node --env-file-if-exists=.env scripts/site.mjs",
-    "eval": "node --env-file-if-exists=.env scripts/eval.ts"
+    "eval": "node --env-file-if-exists=.env scripts/eval.ts",
+    "site": "node site/build.mjs"
   },
   "dependencies": {
     "@mozilla/readability": "^0.6.0",

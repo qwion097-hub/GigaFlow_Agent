@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" fill="none" role="img" aria-label="Mini App screen with tasks, expenses and token usage">
+  <style>
+    text { font-family: ui-monospace, Consolas, monospace; font-size: 14px; letter-spacing: .06em; }
+  </style>
+  <!-- phone -->
+  <rect x="60" y="14" width="300" height="312" rx="28" stroke="currentColor" stroke-width="2.5"/>
+  <path d="M170 34 h80" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+  <!-- header -->
+  <text x="84" y="76" opacity=".85">GIGAFLOW · APP</text>
+  <rect x="290" y="60" width="46" height="20" rx="10" stroke="currentColor" stroke-width="2"/>
+  <circle cx="301" cy="70" r="5" fill="currentColor"/>
+  <path d="M318 70 h10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  <!-- tabs -->
+  <g stroke="currentColor" stroke-width="2">
+    <rect x="84" y="92" width="76" height="26" rx="13"/>
+    <rect x="170" y="92" width="76" height="26" rx="13"/>
+    <rect x="256" y="92" width="80" height="26" rx="13"/>
+  </g>
+  <rect x="84" y="92" width="76" height="26" rx="13" fill="currentColor" opacity=".12"/>
+  <!-- task rows -->
+  <g stroke="currentColor" stroke-width="2">
+    <circle cx="94" cy="146" r="7"/>
+    <circle cx="94" cy="176" r="7"/>
+    <circle cx="94" cy="206" r="7" fill="currentColor"/>
+  </g>
+  <path d="M112 146 h130 M112 176 h104 M112 206 h118" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".4"/>
+  <!-- expense bar chart -->
+  <g fill="currentColor">
+    <rect x="84" y="286" width="18" height="20" rx="3" opacity=".5"/>
+    <rect x="108" y="274" width="18" height="32" rx="3" opacity=".65"/>
+    <rect x="132" y="262" width="18" height="44" rx="3" opacity=".45"/>
+    <rect x="156" y="252" width="18" height="54" rx="3" opacity=".85"/>
+    <rect x="180" y="268" width="18" height="38" rx="3" opacity=".55"/>
+    <rect x="204" y="258" width="18" height="48" rx="3" opacity=".7"/>
+    <rect x="228" y="244" width="18" height="62" rx="3"/>
+  </g>
+  <text x="84" y="238" opacity=".7">7-DAY SPEND · ₽</text>
+  <!-- token counter -->
+  <text x="256" y="146" opacity=".7">TOKENS TODAY</text>
+  <text x="256" y="168" fill="currentColor" font-size="18">12 480</text>
+  <path d="M256 186 h88 M256 200 h64" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+</svg>
