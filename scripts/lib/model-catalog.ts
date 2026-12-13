@@ -256,13 +256,14 @@ export const CATALOG: Record<string, ProviderCatalogEntry> = {
     // модель чата через attachments — agent/lib/gigachat.ts переводит image_url).
     visionVar: "GIGACHAT_VISION_MODEL",
     visionDef: null,
-    // Вшитый список = запасной путь живого GET /models. Все id из docs «Выбор модели»:
-    // legacy-алиас GigaChat и линейка GigaChat-2 / GigaChat-3-Ultra (freemium физлиц).
+    // Вшитый список = запасной путь живого GET /models. Живой список проверен 13.12.2026
+    // с VPS: GigaChat-2, -2-Max, -2-Pro, -3-Lightning (+3-Ultra из docs, freemium физлиц).
     models: [
       "GigaChat",
       "GigaChat-2",
       "GigaChat-2-Pro",
       "GigaChat-2-Max",
+      "GigaChat-3-Lightning",
       "GigaChat-3-Ultra",
     ],
   },

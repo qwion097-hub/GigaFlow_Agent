@@ -217,6 +217,45 @@ export function functionResultContent(raw: unknown): string {
   return JSON.stringify({ result: raw ?? null });
 }
 
+// --- Санитайзер JSON-Schema под диалект GigaChat ---------------------------------------------
+// GigaChat отвергает целый запрос (422), если в схеме параметра встречается то, чего он
+// не знает: union-типы (`type: ["string","null"]`), anyOf/oneOf/allOf, default, examples,
+// additionalProperties и прочие OpenAI-расширения. Живой случай 13.12.2026:
+// «Type properties.due.type is wrong» на тулзе remind. Правило: дерево срезается до
+// {type, description, properties, required, items, enum}; type-массив → основной тип
+// (null отбрасываем), anyOf/oneOf → первый ненулевой вариант.
+export function sanitizeGigaSchema(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(sanitizeGigaSchema);
+  if (!isJson(schema)) return schema;
+  const out: Json = {};
+  const type = schema.type;
+  if (Array.isArray(type)) {
+    const primary = type.find((t) => t !== "null") ?? type[0];
+    if (typeof primary === "string") out.type = primary;
+  } else if (typeof type === "string") {
+    out.type = type;
+  } else if (schema.anyOf || schema.oneOf) {
+    const variants = (schema.anyOf ?? schema.oneOf) as unknown[];
+    const pick = (Array.isArray(variants) ? variants : []).find(
+      (v) => isJson(v) && v.type !== "null",
+    );
+    return sanitizeGigaSchema(pick ?? {});
+  }
+  if (typeof schema.description === "string") out.description = schema.description;
+  if (isJson(schema.properties)) {
+    const props: Json = {};
+    for (const [key, value] of Object.entries(schema.properties))
+      props[key] = sanitizeGigaSchema(value);
+    out.properties = props;
+  }
+  if (Array.isArray(schema.required))
+    out.required = schema.required.filter((r) => typeof r === "string");
+  if (schema.items !== undefined) out.items = sanitizeGigaSchema(schema.items);
+  if (schema.enum !== undefined && Array.isArray(schema.enum)) out.enum = schema.enum;
+  if (out.type === undefined) out.type = "string";
+  return out;
+}
+
 /** OpenAI-диалект → диалект GigaChat. Картинки уходят в upload и приходят назад attachment id. */
 export async function toGigachatBody(
   body: Json,
@@ -300,7 +339,7 @@ export async function toGigachatBody(
         .map((fn) => ({
           name: fn.name,
           description: fn.description,
-          parameters: fn.parameters,
+          parameters: sanitizeGigaSchema(fn.parameters),
         }))
     : undefined;
 

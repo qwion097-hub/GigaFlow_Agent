@@ -209,6 +209,49 @@ describe("toGigachatBody", () => {
     ]);
   });
 
+  test("схемы инструментов санитизируются под GigaChat (union → тип)", async () => {
+    const out = await toGigachatBody(
+      {
+        model: "GigaChat-2-Pro",
+        messages: [],
+        tools: [
+          {
+            type: "function",
+            function: {
+              name: "remind",
+              description: "",
+              parameters: {
+                type: "object",
+                properties: {
+                  due: {
+                    anyOf: [
+                      { type: "string", description: "когда" },
+                      { type: "null" },
+                    ],
+                  },
+                  count: { type: ["integer", "null"], default: 5 },
+                  tags: { type: "array", items: { type: "string" } },
+                },
+                required: ["due"],
+                additionalProperties: false,
+              },
+            },
+          },
+        ],
+      },
+      noUpload,
+    );
+    const fn = (out.functions as Array<Record<string, any>>)[0];
+    const props = fn.parameters.properties as Record<string, any>;
+    assert.equal(props.due.type, "string");
+    assert.equal(props.due.description, "когда");
+    assert.equal(props.count.type, "integer");
+    assert.equal(props.count.default, undefined);
+    assert.deepEqual(props.tags.items, { type: "string" });
+    assert.equal(fn.parameters.additionalProperties, undefined);
+    assert.deepEqual(fn.parameters.required, ["due"]);
+  });
+
   test("несколько system склеиваются в один первый", async () => {
     const out = await toGigachatBody(
       {
@@ -376,8 +419,9 @@ describe("gigachatFetch", () => {
     assert.equal(res.status, 200);
     // calls[0] — OAuth, calls[1] — чат.
     const sent = JSON.parse(String(calls[1].init?.body));
+    // Санитайзер схемы добавляет обязательный для GigaChat type.
     assert.deepEqual(sent.functions, [
-      { name: "t", description: "", parameters: {} },
+      { name: "t", description: "", parameters: { type: "string" } },
     ]);
     assert.equal(sent.tools, undefined);
     const auth = new Headers(calls[1].init?.headers).get("Authorization");
