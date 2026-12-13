@@ -83,6 +83,14 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.015em;margin-
 /* diagram */
 .diagram{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:34px 24px}
 .diagram svg{width:100%;height:auto;display:block}
+.flow .dash{animation:dashmove 1.2s linear infinite}
+.flow .dash-2{animation-delay:.4s}
+.flow .dash-3{animation-delay:.8s}
+.flow .dash-slow{animation:dashmove 2.6s linear infinite}
+.flow .pulse{animation:pulse 2s ease-out infinite;transform-origin:center}
+@keyframes dashmove{to{stroke-dashoffset:-26}}
+@keyframes pulse{0%{opacity:1;r:4}70%{opacity:.25;r:9}100%{opacity:1;r:4}}
+@media(prefers-reduced-motion:reduce){.flow .dash,.flow .dash-slow,.flow .pulse{animation:none}}
 .cap{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint)}
 /* table */
 .tbl{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:14px}
@@ -118,30 +126,83 @@ const I = {
 };
 
 function diagram(lang) {
-  const t =
-    lang === "ru"
-      ? { tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT", v1: "голос · текст · фото", v2: "GigaChat · инструменты · память", v3: "markdown-карточки · git", cap1: "ОДИН VPS, БЕЗ ДОМЕНА И ВЕБХУКОВ", cap2: "ДВА SYSTEMD-ЮНИТА" }
-      : { tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT", v1: "voice · text · photo", v2: "GigaChat · tools · memory", v3: "markdown cards · git", cap1: "ONE VPS, NO DOMAIN, NO WEBHOOKS", cap2: "TWO SYSTEMD UNITS" };
-  return `<div class="diagram"><svg viewBox="0 0 960 260" role="img">
-    <g font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="2">
-      <rect x="30" y="92" width="200" height="76" rx="10" fill="#101013" stroke="rgba(255,255,255,.14)"/>
-      <text x="130" y="125" fill="#ececee" text-anchor="middle">${t.tg}</text>
-      <text x="130" y="147" fill="#63636e" text-anchor="middle">${t.v1}</text>
-      <rect x="380" y="72" width="220" height="116" rx="10" fill="#101013" stroke="url(#gg)"/>
-      <text x="490" y="122" fill="#ececee" text-anchor="middle">${t.agent}</text>
-      <text x="490" y="146" fill="#63636e" text-anchor="middle">${t.v2}</text>
-      <rect x="730" y="92" width="200" height="76" rx="10" fill="#101013" stroke="rgba(255,255,255,.14)"/>
-      <text x="830" y="125" fill="#ececee" text-anchor="middle">${t.vault}</text>
-      <text x="830" y="147" fill="#63636e" text-anchor="middle">${t.v3}</text>
-      <path d="M230 130 H 380" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 5"/>
-      <path d="M600 130 H 730" stroke="rgba(255,255,255,.2)" stroke-dasharray="3 5"/>
-      <path d="M374 126 l8 4 -8 4" fill="none" stroke="#21a038"/><path d="M724 126 l8 4 -8 4" fill="none" stroke="#21a038"/>
-      <text x="305" y="118" fill="#4b4b55" text-anchor="middle">long-poll</text>
-      <text x="665" y="118" fill="#4b4b55" text-anchor="middle">127.0.0.1</text>
-    </g>
-    <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="rgba(33,160,56,.5)"/><stop offset="1" stop-color="rgba(106,92,255,.5)"/></linearGradient></defs>
-  </svg></div>
-  <div class="cap"><span>${t.cap1}</span><span>${t.cap2}</span></div>`;
+  const ru = lang === "ru";
+  const t = ru
+    ? {
+        users: "УЧАСТНИКИ КЛУБА", each: "свой лимит и память",
+        tg: "TELEGRAM", tgSub: "голос · текст · фото",
+        agent: "GIGAFLOW AGENT", agentSub: "GigaChat · инструменты",
+        queue: "очередь: 1 поток",
+        vault: "VAULT", vaultSub: "markdown-карточки · git",
+        priv: "users/<id>/ — у каждого своё",
+        night: "ночной rollup · 04:00",
+        l1: "long-poll", l2: "127.0.0.1",
+        cap1: "ОДИН VPS, БЕЗ ДОМЕНА И ВЕБХУКОВ", cap2: "ОБНОВЛЕНИЕ — ОДНА КОМАНДА",
+      }
+    : {
+        users: "CLUB MEMBERS", each: "own limits and memory",
+        tg: "TELEGRAM", tgSub: "voice · text · photo",
+        agent: "GIGAFLOW AGENT", agentSub: "GigaChat · tools",
+        queue: "queue: single stream",
+        vault: "VAULT", vaultSub: "markdown cards · git",
+        priv: "users/<id>/ — private by design",
+        night: "nightly rollup · 04:00",
+        l1: "long-poll", l2: "127.0.0.1",
+        cap1: "ONE VPS, NO DOMAIN, NO WEBHOOKS", cap2: "UPDATE IS ONE COMMAND",
+      };
+  const mono = 'font-family="ui-monospace,Menlo,monospace"';
+  const user = (x, y, ini) => `
+    <circle cx="${x}" cy="${y}" r="17" fill="#141418" stroke="rgba(255,255,255,.18)"/>
+    <text x="${x}" y="${y + 4}" fill="#21d4fd" text-anchor="middle" font-size="12" ${mono}>${ini}</text>`;
+  return `<div class="diagram flow"><svg viewBox="0 0 960 320" role="img">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="rgba(33,160,56,.55)"/><stop offset="1" stop-color="rgba(106,92,255,.55)"/>
+    </linearGradient>
+    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#21a038"/><stop offset="1" stop-color="#21d4fd"/>
+    </linearGradient>
+  </defs>
+
+  <!-- users -->
+  <g>
+    ${user(96, 96, "A")}${user(140, 74, "M")}${user(184, 96, "K")}${user(140, 118, "D")}
+    <text x="140" y="162" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.users}</text>
+    <text x="140" y="182" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.each}</text>
+  </g>
+
+  <!-- telegram -->
+  <rect x="266" y="94" width="168" height="64" rx="11" fill="#101013" stroke="rgba(255,255,255,.16)"/>
+  <text x="350" y="121" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.tg}</text>
+  <text x="350" y="141" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.tgSub}</text>
+
+  <!-- agent -->
+  <rect x="524" y="86" width="212" height="80" rx="12" fill="#101013" stroke="url(#gg)" stroke-width="1.5"/>
+  <circle class="pulse" cx="524" cy="126" r="5" fill="#21a038"/>
+  <text x="630" y="118" fill="#ececee" text-anchor="middle" font-size="12.5" letter-spacing="2" ${mono}>${t.agent}</text>
+  <text x="630" y="139" fill="#8a8a95" text-anchor="middle" font-size="10.5" ${mono}>${t.agentSub}</text>
+  <text x="630" y="156" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.queue}</text>
+
+  <!-- vault -->
+  <rect x="826" y="94" width="108" height="64" rx="11" fill="#101013" stroke="rgba(255,255,255,.16)"/>
+  <text x="880" y="121" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.vault}</text>
+  <text x="880" y="141" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.vaultSub}</text>
+
+  <!-- wires -->
+  <path class="dash" d="M206 126 H 264" stroke="url(#wire)" stroke-width="1.4" stroke-dasharray="6 7" fill="none"/>
+  <path class="dash dash-2" d="M434 126 H 522" stroke="url(#wire)" stroke-width="1.4" stroke-dasharray="6 7" fill="none"/>
+  <path class="dash dash-3" d="M736 126 H 824" stroke="url(#wire)" stroke-width="1.4" stroke-dasharray="6 7" fill="none"/>
+  <text x="235" y="116" fill="#4b4b55" text-anchor="middle" font-size="10" ${mono}>${t.l1}</text>
+  <text x="478" y="116" fill="#4b4b55" text-anchor="middle" font-size="10" ${mono}>${t.l2}</text>
+
+  <!-- night rollup loop -->
+  <path class="dash dash-slow" d="M630 166 V 224 H 880 V 160" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 6" fill="none"/>
+  <text x="755" y="216" fill="#4b4b55" text-anchor="middle" font-size="10" ${mono}>${t.night}</text>
+
+  <!-- private note -->
+  <text x="880" y="196" fill="#21d4fd" text-anchor="middle" font-size="10" opacity=".75" ${mono}>${t.priv}</text>
+</svg></div>
+<div class="cap"><span>${t.cap1}</span><span>${t.cap2}</span></div>`;
 }
 
 function page(lang) {
