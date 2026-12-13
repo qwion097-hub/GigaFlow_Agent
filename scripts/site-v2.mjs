@@ -220,7 +220,7 @@ function diagram(lang) {
     return `<g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${g}</g>`;
   };
   const user = (x, y, idx, live) => {
-    const dx = x - 104, dy = y - 95, len = Math.hypot(dx, dy) || 1;
+    const dx = x - 104, dy = y - 110, len = Math.hypot(dx, dy) || 1;
     const px = (x + (dx / len) * 9).toFixed(1), py = (y + (dy / len) * 9).toFixed(1);
     return `<g class="ink-av"><svg x="${x - 13}" y="${y - 13}" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
       <defs><clipPath id="inkptc${idx}"><circle cx="11" cy="11" r="11"/></clipPath></defs>
@@ -231,9 +231,9 @@ function diagram(lang) {
   };
   const tgLogo = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.4-.1-.6-.6-.2L6.1 12.3.9 10.6c-1.1-.4-1.1-1.1.2-1.6L20.6 2c.9-.3 1.7.2 1.3 2.3z"/></svg>`;
   const gcLogo = (size, id) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="gcg${id}" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcg${id})"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg>`;
-  const team = [[104, 41], [155, 78], [136, 139], [72, 139], [53, 78]];
-  const L1 = "M117,92 C196,92 210,100 262,100";
-  const L2 = "M117,98 C186,98 206,120 262,120";
+  const team = [[104, 56], [155, 93], [136, 154], [72, 154], [53, 93]];
+  const L1 = "M117,107 C196,107 210,100 262,100";
+  const L2 = "M117,113 C186,113 206,120 262,120";
   const R1 = "M378,100 C412,100 418,86 450,86";
   const R2 = "M378,120 C412,120 418,134 450,134";
   const tiles = [[66, 40, "P", "2-Pro"], [66, 116, "M", "2-Max"], [234, 40, "L", "3-Lightning"], [234, 116, "U", "3-Ultra"]];
@@ -268,9 +268,9 @@ function diagram(lang) {
             <rect width="640" height="190" fill="url(#inkGlow)"/>
             <g class="ink-team">
               <rect x="14" y="4" width="180" height="142" fill="transparent"/>
-              ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="95" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
-              <circle cx="104" cy="95" r="54" fill="none" stroke="rgba(255,255,255,.06)"/>
-              <g transform="translate(91,82)">
+              ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="110" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
+              <circle cx="104" cy="110" r="54" fill="none" stroke="rgba(255,255,255,.06)"/>
+              <g transform="translate(91,97)">
                 <rect width="26" height="26" rx="5" class="ink-node"/>
                 <g transform="translate(5,5)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
               </g>
