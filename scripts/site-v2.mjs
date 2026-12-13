@@ -78,7 +78,7 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 .row code{font-family:var(--mono);font-size:15.5px;color:var(--faint)}
 @media(max-width:760px){.row{grid-template-columns:1fr;gap:8px}}
 /* diagram */
-.diagram{border:1px solid var(--border);border-radius:16px;background:radial-gradient(120% 140% at 62% 0%,#14141b,#0b0b0f 70%);padding:36px 20px 26px}
+.diagram{border:1px solid var(--border);border-radius:16px;background:radial-gradient(120% 140% at 62% 0%,#14141b,#0b0b0f 70%);padding:22px 18px}
 .diagram svg{width:100%;height:auto;display:block}
 .flow .dash-slow{animation:dashmove 2.6s linear infinite}
 .flow .pulse{animation:pulse 2.2s ease-out infinite}
@@ -131,60 +131,52 @@ function diagram(lang) {
         models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
         chips: ["allowlist", "лимиты", "очередь"], agentSub: "инструменты · память · cron",
         tgSub: "голос · текст · фото", poll: "long-poll",
-        l1: "входящее", l2: "ответ", l3: "GigaChat API", l4: "запись в память",
         night: "ночной rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
-        legend: "потоки",
       }
     : {
         vps: "YOUR VPS · 127.0.0.1",
-        users: "CLUB MEMBERS", each: "own limits and memory",
+        users: "CLUB MEMBERS", each: "own limits · memory",
         tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
         api: "GIGACHAT API", apiSub: "OAuth · 30 min token",
         models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
         chips: ["allowlist", "limits", "queue"], agentSub: "tools · memory · cron",
         tgSub: "voice · text · photo", poll: "long-poll",
-        l1: "incoming", l2: "reply", l3: "GigaChat API", l4: "memory write",
         night: "nightly rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
-        legend: "flows",
       };
   const mono = 'font-family="ui-monospace,Menlo,monospace"';
   const G = "#21a038", C = "#21d4fd", V = "#6a5cff", K = "#aeb0bd", W = "#8a8a95";
   const tw = (t, fs = 10) => t.length * fs * 0.585;
   const node = (x, y, w, h, stroke = "rgba(255,255,255,.14)", sw = 1.2) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="url(#ng)" stroke="${stroke}" stroke-width="${sw}" filter="url(#sh)"/>
-    <rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${(h - 2) / 2}" rx="13" fill="url(#hl)"/>`;
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="url(#ng)" stroke="${stroke}" stroke-width="${sw}" filter="url(#sh)"/>
+    <rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${(h - 2) / 2}" rx="14" fill="url(#hl)"/>`;
   const arrow = (id, color) =>
     `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`;
   const wire = (d, color, dur, begin) =>
     `<path d="${d}" stroke="${color}" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="${d}" stroke="${color}" stroke-width="1.7" fill="none" stroke-linecap="round" marker-end="url(#ah-${color.slice(1)})"/>
-    <circle class="pkt" r="3.4" fill="${color}" filter="url(#pg)"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${d}"/></circle>`;
+    <path d="${d}" stroke="${color}" stroke-width="1.8" fill="none" stroke-linecap="round" marker-end="url(#ah-${color.slice(1)})"/>
+    <circle class="pkt" r="3.5" fill="${color}" filter="url(#pg)"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${d}"/></circle>`;
   const user = (x, y, ini, color) => `
-    <circle cx="${x}" cy="${y}" r="22" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
-    <circle cx="${x}" cy="${y}" r="22" fill="none" stroke="${color}" stroke-width="1.2" opacity=".55"/>
-    <text x="${x}" y="${y + 5}" fill="${color}" text-anchor="middle" font-size="13.5" ${mono}>${ini}</text>`;
-  const chip = (x, y, label, fs = 12.5) => {
+    <circle cx="${x}" cy="${y}" r="18" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
+    <circle cx="${x}" cy="${y}" r="18" fill="none" stroke="${color}" stroke-width="1.2" opacity=".55"/>
+    <text x="${x}" y="${y + 5}" fill="${color}" text-anchor="middle" font-size="13" ${mono}>${ini}</text>`;
+  const chip = (x, y, label, fs = 13.5) => {
     const w = tw(label, fs) + 16;
-    return `<rect x="${x}" y="${y}" width="${w}" height="28" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
-    <text x="${x + w / 2}" y="${y + 18.5}" fill="#b4b4bf" text-anchor="middle" font-size="${fs}" ${mono}>${label}</text>`;
+    return `<rect x="${x}" y="${y}" width="${w}" height="30" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
+    <text x="${x + w / 2}" y="${y + 19.5}" fill="#b4b4bf" text-anchor="middle" font-size="${fs}" ${mono}>${label}</text>`;
   };
   const mchip = (x, label) => {
-    const w = tw(label, 12) + 16;
-    return `<rect x="${x}" y="74" width="${w}" height="26" rx="8" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
-    <text x="${x + w / 2}" y="91.5" fill="${C}" text-anchor="middle" font-size="12" ${mono}>${label}</text>`;
+    const w = tw(label, 13) + 16;
+    return `<rect x="${x}" y="70" width="${w}" height="28" rx="8" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
+    <text x="${x + w / 2}" y="88.5" fill="${C}" text-anchor="middle" font-size="13" ${mono}>${label}</text>`;
   };
-  const rowX = (labels, center, gap, fs = 12.5) => {
+  const rowX = (labels, center, gap, fs = 13.5) => {
     let x = center - (labels.reduce((a, c) => a + tw(c, fs) + 16, 0) + (labels.length - 1) * gap) / 2;
     return labels.map((c) => { const el = [c, x]; x += tw(c, fs) + 16 + gap; return el; });
   };
-  const legItem = (x, c, label) => `
-    <path d="M${x} 446 H ${x + 30}" stroke="${c}" stroke-width="5" opacity=".16" stroke-linecap="round"/>
-    <path d="M${x} 446 H ${x + 30}" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/>
-    <text x="${x + 40}" y="450" fill="#9d9da8" font-size="13.5" ${mono}>${label}</text>`;
   const tree = s.tree
-    .map((f, i) => `<text x="768" y="${232 + i * 22}" font-size="14" ${mono}><tspan fill="#6f6f7a">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#c9c9d1">${f}</tspan></text>`)
+    .map((f, i) => `<text x="766" y="${222 + i * 23}" font-size="14.5" ${mono}><tspan fill="#6f6f7a">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#c9c9d1">${f}</tspan></text>`)
     .join("");
-  return `<div class="diagram flow"><svg viewBox="0 0 960 470" role="img">
+  return `<div class="diagram flow"><svg viewBox="0 0 960 430" role="img">
   <defs>
     <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#17171e"/><stop offset="1" stop-color="#0d0d11"/>
@@ -213,61 +205,55 @@ function diagram(lang) {
     ${arrow("ah-21a038", G)}${arrow("ah-21d4fd", C)}${arrow("ah-6a5cff", V)}${arrow("ah-aeb0bd", K)}
   </defs>
 
-  <rect x="0" y="0" width="960" height="470" fill="url(#vg)"/>
-  <rect x="14" y="10" width="932" height="450" rx="14" fill="url(#dots)"/>
+  <rect x="0" y="0" width="960" height="430" fill="url(#vg)"/>
+  <rect x="14" y="10" width="932" height="410" rx="14" fill="url(#dots)"/>
 
-  <rect x="416" y="144" width="536" height="276" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
-  <text x="948" y="136" fill="${W}" text-anchor="end" font-size="12.5" letter-spacing="1.5" ${mono}>${s.vps}</text>
+  <rect x="378" y="140" width="568" height="276" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
+  <text x="944" y="132" fill="${W}" text-anchor="end" font-size="12.5" letter-spacing="1.5" ${mono}>${s.vps}</text>
 
   <g>
-    ${user(64, 222, "A", C)}${user(96, 198, "M", G)}${user(128, 222, "K", V)}${user(96, 248, "D", "#ececee")}
-    <circle cx="96" cy="235" r="60" fill="none" stroke="rgba(255,255,255,.07)"/>
-    <text x="96" y="330" fill="#ececee" text-anchor="middle" font-size="14.5" letter-spacing="2.5" ${mono}>${s.users}</text>
-    <text x="96" y="352" fill="${W}" text-anchor="middle" font-size="13.5" ${mono}>${s.each}</text>
+    ${user(44, 204, "A", C)}${user(70, 184, "M", G)}${user(96, 204, "K", V)}${user(70, 232, "D", "#ececee")}
+    <circle cx="70" cy="214" r="50" fill="none" stroke="rgba(255,255,255,.07)"/>
+    <text x="16" y="322" fill="#ececee" font-size="14" letter-spacing="2" ${mono}>${s.users}</text>
+    <text x="16" y="344" fill="${W}" font-size="13.5" ${mono}>${s.each}</text>
   </g>
 
-  ${node(186, 170, 200, 130)}
-  <text x="286" y="210" fill="#ececee" text-anchor="middle" font-size="18" letter-spacing="2.5" ${mono}>${s.tg}</text>
-  <text x="286" y="234" fill="#9d9da8" text-anchor="middle" font-size="14" ${mono}>${s.poll}</text>
-  <text x="286" y="262" fill="${W}" text-anchor="middle" font-size="14" ${mono}>${s.tgSub}</text>
+  ${node(150, 158, 215, 146)}
+  <text x="257" y="200" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.tg}</text>
+  <text x="257" y="226" fill="#9d9da8" text-anchor="middle" font-size="14.5" ${mono}>${s.poll}</text>
+  <text x="257" y="256" fill="${W}" text-anchor="middle" font-size="14.5" ${mono}>${s.tgSub}</text>
 
-  ${node(423, 6, 300, 118, "rgba(33,212,253,.45)")}
-  <text x="573" y="38" fill="#ececee" text-anchor="middle" font-size="18" letter-spacing="2.5" ${mono}>${s.api}</text>
-  <text x="573" y="60" fill="${W}" text-anchor="middle" font-size="14" ${mono}>${s.apiSub}</text>
-  ${rowX(s.models, 573, 6, 12).map(([c, x]) => mchip(x, c)).join("")}
+  ${node(392, 4, 330, 122, "rgba(33,212,253,.45)")}
+  <text x="557" y="36" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.api}</text>
+  <text x="557" y="58" fill="${W}" text-anchor="middle" font-size="14.5" ${mono}>${s.apiSub}</text>
+  ${rowX(s.models, 557, 6, 13).map(([c, x]) => mchip(x, c)).join("")}
 
-  <rect class="halo" x="434" y="168" width="278" height="134" rx="16" fill="none" stroke="url(#gg)" stroke-width="3" filter="url(#halo)" opacity=".5"/>
-  <rect x="430" y="164" width="286" height="142" rx="15" fill="url(#ng)" stroke="url(#gg)" stroke-width="1.6" filter="url(#sh)"/>
-  <rect x="431" y="165" width="284" height="70" rx="14" fill="url(#hl)"/>
-  <circle cx="452" cy="197" r="4" fill="${G}"/>
-  <circle class="pulse" cx="452" cy="197" r="4" fill="${G}" opacity=".5"/>
-  <text x="573" y="203" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.agent}</text>
-  ${rowX(s.chips, 573, 8, 12.5).map(([c, x]) => chip(x, 214, c)).join("")}
-  <text x="573" y="286" fill="${W}" text-anchor="middle" font-size="14" ${mono}>${s.agentSub}</text>
+  <rect class="halo" x="396" y="154" width="322" height="158" rx="17" fill="none" stroke="url(#gg)" stroke-width="3" filter="url(#halo)" opacity=".5"/>
+  <rect x="392" y="150" width="330" height="166" rx="16" fill="url(#ng)" stroke="url(#gg)" stroke-width="1.6" filter="url(#sh)"/>
+  <rect x="393" y="151" width="328" height="82" rx="15" fill="url(#hl)"/>
+  <circle cx="416" cy="186" r="4.2" fill="${G}"/>
+  <circle class="pulse" cx="416" cy="186" r="4.2" fill="${G}" opacity=".5"/>
+  <text x="557" y="192" fill="#ececee" text-anchor="middle" font-size="21" letter-spacing="2.5" ${mono}>${s.agent}</text>
+  ${rowX(s.chips, 557, 8, 13.5).map(([c, x]) => chip(x, 206, c)).join("")}
+  <text x="557" y="286" fill="${W}" text-anchor="middle" font-size="15" ${mono}>${s.agentSub}</text>
 
-  ${node(752, 150, 180, 160, "rgba(33,160,56,.5)")}
-  <text x="842" y="180" fill="#ececee" text-anchor="middle" font-size="18" letter-spacing="2.5" ${mono}>${s.vault}</text>
-  <text x="768" y="206" fill="${C}" font-size="14" ${mono}>users/&lt;id&gt;/</text>
+  ${node(750, 138, 184, 178, "rgba(33,160,56,.5)")}
+  <text x="842" y="170" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.vault}</text>
+  <text x="766" y="196" fill="${C}" font-size="14.5" ${mono}>users/&lt;id&gt;/</text>
   ${tree}
 
-  ${node(752, 340, 180, 52)}
-  <text x="768" y="373" font-size="13.5" ${mono}><tspan fill="#ececee">04:00</tspan><tspan fill="${W}"> · ${s.night}</tspan></text>
-  <path class="dash-slow" d="M842 310 V 338" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
-  <path class="dash-slow" d="M752 366 C 706 366, 682 340, 666 306" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
+  ${node(447, 336, 220, 52)}
+  <text x="557" y="367" fill="${W}" text-anchor="middle" font-size="14.5" ${mono}><tspan fill="#ececee">04:00</tspan> · ${s.night}</text>
+  <path class="dash-slow" d="M842 316 C 810 344, 740 362, 669 362" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
+  <path class="dash-slow" d="M557 336 V 316" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
 
-  ${wire("M155 216 C 168 212, 176 208, 186 205", G, 2.4, 0)}
-  ${wire("M186 265 C 174 260, 162 256, 154 254", V, 2.4, 1.2)}
-  ${wire("M386 205 C 398 203, 412 201, 430 200", G, 2, 0)}
-  ${wire("M430 266 C 416 264, 402 263, 386 262", V, 2, 1)}
-  ${wire("M540 124 V 164", C, 1.7, 0)}
-  ${wire("M606 164 V 124", C, 1.7, 0.85)}
-  ${wire("M716 235 H 752", K, 1.5, 0)}
-
-  <text x="40" y="450" fill="${W}" font-size="13.5" letter-spacing="2.5" ${mono}>${s.legend}</text>
-  ${legItem(140, G, s.l1)}
-  ${legItem(350, V, s.l2)}
-  ${legItem(560, C, s.l3)}
-  ${legItem(780, K, s.l4)}
+  ${wire("M120 208 C 130 207, 140 206, 150 206", G, 2.4, 0)}
+  ${wire("M150 262 C 136 254, 124 246, 114 241", V, 2.4, 1.2)}
+  ${wire("M365 204 C 374 203, 383 201, 392 200", G, 2, 0)}
+  ${wire("M392 262 C 383 260, 374 259, 365 258", V, 2, 1)}
+  ${wire("M523 126 V 150", C, 1.7, 0)}
+  ${wire("M591 150 V 126", C, 1.7, 0.85)}
+  ${wire("M722 233 H 750", K, 1.5, 0)}
 </svg></div>`;
 }
 function page(lang) {
