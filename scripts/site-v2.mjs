@@ -83,14 +83,11 @@ h2{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.015em;margin-
 /* diagram */
 .diagram{border:1px solid var(--border);border-radius:12px;background:var(--card);padding:34px 24px}
 .diagram svg{width:100%;height:auto;display:block}
-.flow .dash{animation:dashmove 1.2s linear infinite}
-.flow .dash-2{animation-delay:.4s}
-.flow .dash-3{animation-delay:.8s}
 .flow .dash-slow{animation:dashmove 2.6s linear infinite}
-.flow .pulse{animation:pulse 2s ease-out infinite;transform-origin:center}
+.flow .glow{animation:glow 2.8s ease-in-out infinite}
 @keyframes dashmove{to{stroke-dashoffset:-26}}
-@keyframes pulse{0%{opacity:1;r:4}70%{opacity:.25;r:9}100%{opacity:1;r:4}}
-@media(prefers-reduced-motion:reduce){.flow .dash,.flow .dash-slow,.flow .pulse{animation:none}}
+@keyframes glow{0%,100%{opacity:.25}50%{opacity:.8}}
+@media(prefers-reduced-motion:reduce){.flow .dash-slow,.flow .glow{animation:none}.flow .pkt{display:none}}
 .cap{display:flex;justify-content:space-between;margin-top:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;color:var(--faint)}
 /* table */
 .tbl{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:12px;overflow:hidden;font-size:14px}
@@ -150,57 +147,119 @@ function diagram(lang) {
         l1: "long-poll", l2: "127.0.0.1",
         cap1: "ONE VPS, NO DOMAIN, NO WEBHOOKS", cap2: "UPDATE IS ONE COMMAND",
       };
+  const s = ru
+    ? {
+        vps: "ТВОЙ VPS · 127.0.0.1", legend: "легенда",
+        api: "GIGACHAT API", apiSub: "api.giga.chat · OAuth 30 мин",
+        models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
+        chips: ["allowlist", "дневные лимиты", "очередь"], agentSub: "инструменты · память · cron",
+        l1: "сообщение: текст, голос, фото", l2: "одна очередь в GigaChat", l3: "ответ · карточки · напоминания",
+        night: " · ночной rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+      }
+    : {
+        vps: "YOUR VPS · 127.0.0.1", legend: "legend",
+        api: "GIGACHAT API", apiSub: "api.giga.chat · OAuth, 30 min",
+        models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
+        chips: ["allowlist", "daily limits", "queue"], agentSub: "tools · memory · cron",
+        l1: "message: text, voice, photo", l2: "one queued stream to GigaChat", l3: "reply · cards · reminders",
+        night: " · nightly rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+      };
   const mono = 'font-family="ui-monospace,Menlo,monospace"';
-  const user = (x, y, ini) => `
-    <circle cx="${x}" cy="${y}" r="17" fill="#141418" stroke="rgba(255,255,255,.18)"/>
-    <text x="${x}" y="${y + 4}" fill="#21d4fd" text-anchor="middle" font-size="12" ${mono}>${ini}</text>`;
-  return `<div class="diagram flow"><svg viewBox="0 0 960 320" role="img">
+  const G = "#21a038", C = "#21d4fd", V = "#6a5cff", W = "#4b4b55";
+  const node = (x, y, w, h, stroke = "rgba(255,255,255,.16)") =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#101013" stroke="${stroke}" stroke-width="1.2"/>`;
+  const arrow = (id, color) =>
+    `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`;
+  // линия + бегущий по ней пакет
+  const wire = ([x1, y1, x2, y2], color, dur, begin) =>
+    `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${color}" stroke-width="1.4" fill="none" marker-end="url(#ah-${color.slice(1)})"/>
+    <circle class="pkt" cx="${x1}" cy="${y1}" r="3.2" fill="${color}"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="M0 0 L${x2 - x1} ${y2 - y1}"/></circle>`;
+  const user = (x, ini, color) => `
+    <circle cx="${x}" cy="190" r="17" fill="#141418" stroke="#101013" stroke-width="3"/>
+    <circle cx="${x}" cy="190" r="17" fill="none" stroke="rgba(255,255,255,.16)"/>
+    <text x="${x}" y="194" fill="${color}" text-anchor="middle" font-size="11.5" ${mono}>${ini}</text>`;
+  const chip = (x, label) => {
+    const w = label.length * 5.7 + 14;
+    return `<rect x="${x}" y="178" width="${w}" height="20" rx="6" fill="#141418" stroke="rgba(255,255,255,.1)"/>
+    <text x="${x + w / 2}" y="191.5" fill="#9d9da8" text-anchor="middle" font-size="9.5" ${mono}>${label}</text>`;
+  };
+  const mchip = (x, label) =>
+    `<rect x="${x}" y="66" width="${label.length * 5.7 + 14}" height="18" rx="6" fill="rgba(33,212,253,.08)" stroke="rgba(33,212,253,.35)"/>
+    <text x="${x + (label.length * 5.7 + 14) / 2}" y="78.5" fill="${C}" text-anchor="middle" font-size="9.5" ${mono}>${label}</text>`;
+  const chipsW = s.chips.reduce((a, c) => a + c.length * 5.7 + 14, 0) + (s.chips.length - 1) * 6;
+  const modelsW = s.models.reduce((a, c) => a + c.length * 5.7 + 14, 0) + (s.models.length - 1) * 4;
+  let cx = 588 - chipsW / 2, mx = 588 - modelsW / 2;
+  const legend = [[G, s.l1], [C, s.l2], [V, s.l3]]
+    .map(([c, l], i) => `<path d="M40 ${316 + i * 22} H 66" stroke="${c}" stroke-width="1.6"/>
+    <text x="76" y="${320 + i * 22}" fill="#9d9da8" font-size="11" ${mono}>${l}</text>`)
+    .join("");
+  const tree = s.tree
+    .map((f, i) => `<text x="790" y="${191 + i * 19}" font-size="10.5" ${mono}><tspan fill="#4b4b55">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#b9b9c2">${f}</tspan></text>`)
+    .join("");
+  return `<div class="diagram flow"><svg viewBox="0 0 960 380" role="img">
   <defs>
     <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="rgba(33,160,56,.55)"/><stop offset="1" stop-color="rgba(106,92,255,.55)"/>
+      <stop offset="0" stop-color="rgba(33,160,56,.8)"/><stop offset="1" stop-color="rgba(106,92,255,.8)"/>
     </linearGradient>
-    <linearGradient id="wire" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#21a038"/><stop offset="1" stop-color="#21d4fd"/>
-    </linearGradient>
+    ${arrow("ah-21a038", G)}${arrow("ah-21d4fd", C)}${arrow("ah-6a5cff", V)}${arrow("ah-4b4b55", W)}
   </defs>
 
-  <!-- users -->
+  <!-- граница сервера: всё внутри не покидает машину -->
+  <rect x="452" y="108" width="498" height="260" rx="16" fill="rgba(255,255,255,.015)" stroke="rgba(255,255,255,.14)" stroke-dasharray="5 6"/>
+  <rect x="786" y="101" width="152" height="14" fill="#101013"/>
+  <text x="934" y="112" fill="${W}" text-anchor="end" font-size="9.5" letter-spacing="1" ${mono}>${s.vps}</text>
+
+  <!-- участник клуба -->
   <g>
-    ${user(96, 96, "A")}${user(140, 74, "M")}${user(184, 96, "K")}${user(140, 118, "D")}
-    <text x="140" y="162" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.users}</text>
-    <text x="140" y="182" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.each}</text>
+    ${user(64, "A", C)}${user(88, "M", G)}${user(112, "K", V)}${user(136, "D", "#ececee")}${user(160, "+", W)}
+    <text x="112" y="228" fill="#ececee" text-anchor="middle" font-size="11.5" letter-spacing="2" ${mono}>${t.users}</text>
+    <text x="112" y="245" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${t.each}</text>
   </g>
 
   <!-- telegram -->
-  <rect x="266" y="94" width="168" height="64" rx="11" fill="#101013" stroke="rgba(255,255,255,.16)"/>
-  <text x="350" y="121" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.tg}</text>
-  <text x="350" y="141" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.tgSub}</text>
+  ${node(242, 150, 150, 80)}
+  <text x="317" y="176" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.tg}</text>
+  <text x="317" y="194" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>long-poll</text>
+  <text x="317" y="212" fill="#8a8a95" text-anchor="middle" font-size="10.5" ${mono}>${t.tgSub}</text>
 
-  <!-- agent -->
-  <rect x="524" y="86" width="212" height="80" rx="12" fill="#101013" stroke="url(#gg)" stroke-width="1.5"/>
-  <circle class="pulse" cx="524" cy="126" r="5" fill="#21a038"/>
-  <text x="630" y="118" fill="#ececee" text-anchor="middle" font-size="12.5" letter-spacing="2" ${mono}>${t.agent}</text>
-  <text x="630" y="139" fill="#8a8a95" text-anchor="middle" font-size="10.5" ${mono}>${t.agentSub}</text>
-  <text x="630" y="156" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.queue}</text>
+  <!-- gigachat api -->
+  ${node(468, 20, 240, 72, "rgba(33,212,253,.4)")}
+  <text x="588" y="41" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${s.api}</text>
+  <text x="588" y="58" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${s.apiSub}</text>
+  ${s.models.map((m) => { const el = mchip(mx, m); mx += m.length * 5.7 + 18; return el; }).join("")}
 
-  <!-- vault -->
-  <rect x="826" y="94" width="108" height="64" rx="11" fill="#101013" stroke="rgba(255,255,255,.16)"/>
-  <text x="880" y="121" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.vault}</text>
-  <text x="880" y="141" fill="#63636e" text-anchor="middle" font-size="10.5" ${mono}>${t.vaultSub}</text>
+  <!-- агент -->
+  <rect class="glow" x="464" y="128" width="248" height="124" rx="15" fill="none" stroke="url(#gg)" stroke-width="2.5"/>
+  ${node(468, 132, 240, 116, "url(#gg)")}
+  <circle cx="486" cy="153" r="4" fill="${G}"/>
+  <text x="588" y="157" fill="#ececee" text-anchor="middle" font-size="12.5" letter-spacing="2" ${mono}>${t.agent}</text>
+  ${s.chips.map((c) => { const el = chip(cx, c); cx += c.length * 5.7 + 20; return el; }).join("")}
+  <text x="588" y="224" fill="${W}" text-anchor="middle" font-size="10.5" ${mono}>${s.agentSub}</text>
 
-  <!-- wires -->
-  <path class="dash" d="M206 126 H 264" stroke="url(#wire)" stroke-width="1.4" stroke-dasharray="6 7" fill="none"/>
-  <path class="dash dash-2" d="M434 126 H 522" stroke="url(#wire)" stroke-width="1.4" stroke-dasharray="6 7" fill="none"/>
-  <path class="dash dash-3" d="M736 126 H 824" stroke="url(#wire)" stroke-width="1.4" stroke-dasharray="6 7" fill="none"/>
-  <text x="235" y="116" fill="#4b4b55" text-anchor="middle" font-size="10" ${mono}>${t.l1}</text>
-  <text x="478" y="116" fill="#4b4b55" text-anchor="middle" font-size="10" ${mono}>${t.l2}</text>
+  <!-- vault: дерево файлов одного юзера -->
+  ${node(772, 128, 164, 144, "rgba(33,160,56,.45)")}
+  <text x="854" y="151" fill="#ececee" text-anchor="middle" font-size="12" letter-spacing="2" ${mono}>${t.vault}</text>
+  <text x="790" y="171" fill="${C}" font-size="10.5" ${mono}>users/&lt;id&gt;/</text>
+  ${tree}
 
-  <!-- night rollup loop -->
-  <path class="dash dash-slow" d="M630 166 V 224 H 880 V 160" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 6" fill="none"/>
-  <text x="755" y="216" fill="#4b4b55" text-anchor="middle" font-size="10" ${mono}>${t.night}</text>
+  <!-- поток -->
+  ${wire([184, 172, 240, 172], G, 2.6, 0)}
+  ${wire([242, 212, 186, 212], V, 2.6, 1.3)}
+  ${wire([394, 168, 464, 168], G, 2, 0)}
+  ${wire([466, 212, 396, 212], V, 2, 1)}
+  ${wire([576, 130, 576, 96], C, 1.8, 0)}
+  ${wire([600, 94, 600, 128], C, 1.8, 0.9)}
+  ${wire([710, 190, 768, 190], V, 1.6, 0)}
 
-  <!-- private note -->
-  <text x="880" y="196" fill="#21d4fd" text-anchor="middle" font-size="10" opacity=".75" ${mono}>${t.priv}</text>
+  <!-- ночной rollup -->
+  <path class="dash-slow" d="M854 274 V 302" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
+  ${node(772, 306, 164, 42)}
+  <text x="788" y="331.5" font-size="10.5" ${mono}><tspan fill="#ececee">04:00</tspan><tspan fill="${W}">${s.night}</tspan></text>
+  <path class="dash-slow" d="M770 327 H 640 V 252" stroke="rgba(255,255,255,.22)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-4b4b55)"/>
+
+  <!-- легенда -->
+  <text x="40" y="294" fill="${W}" font-size="10.5" letter-spacing="2" ${mono}><tspan fill="${G}">// </tspan>${s.legend}</text>
+  ${legend}
 </svg></div>
 <div class="cap"><span>${t.cap1}</span><span>${t.cap2}</span></div>`;
 }
