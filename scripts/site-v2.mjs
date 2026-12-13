@@ -77,16 +77,52 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 .row p{font-size:20px;color:var(--muted)}
 .row code{font-family:var(--mono);font-size:15.5px;color:var(--faint)}
 @media(max-width:760px){.row{grid-template-columns:1fr;gap:8px}}
-/* diagram */
-.diagram{border:1px solid var(--border);border-radius:16px;background:radial-gradient(120% 140% at 62% 0%,#14141b,#0b0b0f 70%);padding:22px 18px}
-.diagram svg{width:100%;height:auto;display:block}
-.flow .dash-slow{animation:dashmove 2.6s linear infinite}
-.flow .pulse{animation:pulse 2.2s ease-out infinite}
-.flow .halo{animation:halo 3.6s ease-in-out infinite}
-@keyframes dashmove{to{stroke-dashoffset:-26}}
-@keyframes pulse{0%,100%{opacity:.5}50%{opacity:0} }
-@keyframes halo{0%,100%{opacity:.35}50%{opacity:.65}}
-@media(prefers-reduced-motion:reduce){.flow .dash-slow,.flow .pulse,.flow .halo{animation:none}.flow .pkt{display:none}}
+/* ink block */
+.ink{--ink-page:#0b0b0b;--ink-hatch:rgba(255,255,255,.045);--ink-paper:#121212;--ink-card:#181818;--ink-raise:#1e1e1e;--ink-ink:#ececee;--ink-soft:#c9c9c9;--ink-muted:#8d8d8d;--ink-faint:#5d5d5d;--ink-line:#262626;--ink-line2:#363636;--ink-bracket:#444;--ink-inv:#efefef;--ink-inv-ink:#121212;--ink-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);--ink-mono:ui-monospace,Menlo,Consolas,monospace;background:var(--ink-paper);background-image:repeating-linear-gradient(135deg,var(--ink-hatch) 0 1px,transparent 1px 12px);border:1px solid var(--ink-line);border-radius:14px;padding:clamp(22px,3vw,38px);color:var(--ink-ink)}
+.ink-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,28px)}
+@media(min-width:860px){.ink-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-wide{grid-column:1/-1}}
+.ink-frame{position:relative;display:flex;flex-direction:column}
+.ink-frame>.ink-card{flex:1}
+.ink-card{background:linear-gradient(180deg,var(--ink-raise),var(--ink-card));border:1px solid var(--ink-line);border-radius:10px;padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;gap:16px;transition:border-color .3s,box-shadow .35s}
+.ink-card:hover{border-color:var(--ink-line2);box-shadow:var(--ink-shadow)}
+.ink-card h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.ink-card p{font-size:17px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
+.ink-card>div:last-child{margin-top:auto}
+.ink-diagram{width:100%;height:auto;overflow:visible;display:block}
+.ink-wide-copy{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){.ink-wide-copy{grid-template-columns:1fr 1fr}}
+.ink-wide-copy>div:last-child{text-align:left}
+.ink-c{position:absolute;width:14px;height:14px;border-color:var(--ink-bracket);border-style:solid;border-width:0;pointer-events:none;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.ink-tl{top:-7px;left:-7px;border-top-width:1.5px;border-left-width:1.5px}
+.ink-tr{top:-7px;right:-7px;border-top-width:1.5px;border-right-width:1.5px}
+.ink-bl{bottom:-7px;left:-7px;border-bottom-width:1.5px;border-left-width:1.5px}
+.ink-br{bottom:-7px;right:-7px;border-bottom-width:1.5px;border-right-width:1.5px}
+.ink-frame:hover>.ink-c{border-color:var(--ink-ink)}
+.ink-frame:hover>.ink-tl{transform:translate(-3px,-3px)}
+.ink-frame:hover>.ink-tr{transform:translate(3px,-3px)}
+.ink-frame:hover>.ink-bl{transform:translate(-3px,3px)}
+.ink-frame:hover>.ink-br{transform:translate(3px,3px)}
+.ink-flow{stroke:var(--ink-line2);fill:none;stroke-width:1.3;transition:stroke .3s}
+.ink-flow.is-on{stroke:var(--ink-ink)}
+.ink-dash{stroke-dasharray:3 4;animation:ink-dash 1.2s linear infinite}
+.ink-pkt{fill:var(--ink-ink)}
+.ink-node{fill:var(--ink-raise);stroke:var(--ink-line2);transition:stroke .3s}
+.ink-av{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.ink-av:hover{transform:scale(1.15)}
+.ink-presence{animation:ink-pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.ink-tool{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
+.ink-tool:hover,.ink-tool.is-on{transform:translateY(-2px)}
+.ink-tool rect{transition:stroke .3s}
+.ink-tool.is-on rect.ink-node{stroke:var(--ink-ink)}
+.ink-tool-label{opacity:0;transition:opacity .25s}
+.ink-tool.is-on .ink-tool-label{opacity:1}
+.ink-chart{cursor:crosshair}
+.ink-cursor{opacity:0;transition:opacity .2s}
+.ink-chart:hover .ink-cursor{opacity:1}
+@keyframes ink-dash{to{stroke-dashoffset:-14}}
+@keyframes ink-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.ink-dash,.ink-presence{animation:none}.ink-pkt{display:none}}
+
 /* table */
 .tbl{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:15px;overflow:hidden;font-size:19.5px}
 .tbl th{font-family:var(--mono);font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:left;padding:17px 26px;background:var(--card2);border-bottom:1px solid var(--border);font-weight:400}
@@ -124,134 +160,160 @@ function diagram(lang) {
   const ru = lang === "ru";
   const s = ru
     ? {
-        users: "УЧАСТНИКИ КЛУБА", each: "свой лимит и память",
-        tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
-        api: "GIGACHAT API", apiSub: "OAuth · токен 30 мин",
-        models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
-        chips: ["allowlist", "лимиты", "очередь"], agentSub: "инструменты · память · cron",
-        tgSub: "голос · текст · фото", poll: "long-poll",
-        night: "ночной rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+        c1: "Клуб в Telegram", p1: "Сообщение → мост → агент. У каждого участника свой vault и дневные лимиты.",
+        c2: "Ночной rollup", p2: "В 04:00 день сворачивается в карточки и CORE — память едет в каждом промпте.",
+        c3: "Модели GigaChat", p3: "2-Pro, 2-Max, 3-Lightning, 3-Ultra — живой каталог, переключение командой /model.",
+        c4: "Дневные лимиты", p4: "100 сообщений и 150k токенов на участника в сутки. Владелец — без лимитов.",
+        sync: "синхронизация · ", idle: "4 модели", chart: "Сообщения за неделю", limit: "лимит 100",
       }
     : {
-        users: "CLUB MEMBERS", each: "own limits · memory",
-        tg: "TELEGRAM", agent: "GIGAFLOW AGENT", vault: "VAULT",
-        api: "GIGACHAT API", apiSub: "OAuth · 30 min token",
-        models: ["2-Pro", "2-Max", "3-Lightning", "3-Ultra"],
-        chips: ["allowlist", "limits", "queue"], agentSub: "tools · memory · cron",
-        tgSub: "voice · text · photo", poll: "long-poll",
-        night: "nightly rollup", tree: ["CORE.md", "PERSONA.md", "daily/", "cards/"],
+        c1: "Club in Telegram", p1: "Message → bridge → agent. Every member gets a private vault and daily limits.",
+        c2: "Nightly rollup", p2: "At 04:00 the day folds into cards and CORE — memory rides in every prompt.",
+        c3: "GigaChat models", p3: "2-Pro, 2-Max, 3-Lightning, 3-Ultra — a live catalog, switched with /model.",
+        c4: "Daily limits", p4: "100 messages and 150k tokens per member per day. The owner is unlimited.",
+        sync: "syncing · ", idle: "4 models", chart: "Messages per week", limit: "limit 100",
       };
-  const mono = 'font-family="ui-monospace,Menlo,monospace"';
-  const G = "#21a038", C = "#21d4fd", V = "#6a5cff", K = "#aeb0bd", W = "#8a8a95";
-  const tw = (t, fs = 10) => t.length * fs * 0.585;
-  const node = (x, y, w, h, stroke = "rgba(255,255,255,.14)", sw = 1.2) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="url(#ng)" stroke="${stroke}" stroke-width="${sw}" filter="url(#sh)"/>
-    <rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="${(h - 2) / 2}" rx="14" fill="url(#hl)"/>`;
-  const arrow = (id, color) =>
-    `<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="${color}"/></marker>`;
-  const wire = (d, color, dur, begin) =>
-    `<path d="${d}" stroke="${color}" stroke-width="5" opacity=".14" fill="none" stroke-linecap="round"/>
-    <path d="${d}" stroke="${color}" stroke-width="1.8" fill="none" stroke-linecap="round" marker-end="url(#ah-${color.slice(1)})"/>
-    <circle class="pkt" r="3.5" fill="${color}" filter="url(#pg)"><animateMotion dur="${dur}s" begin="${begin}s" repeatCount="indefinite" path="${d}"/></circle>`;
-  const user = (x, y, ini, color) => `
-    <circle cx="${x}" cy="${y}" r="18" fill="url(#ng)" stroke="rgba(255,255,255,.14)" filter="url(#sh)"/>
-    <circle cx="${x}" cy="${y}" r="18" fill="none" stroke="${color}" stroke-width="1.2" opacity=".55"/>
-    <text x="${x}" y="${y + 5}" fill="${color}" text-anchor="middle" font-size="13" ${mono}>${ini}</text>`;
-  const chip = (x, y, label, fs = 13.5) => {
-    const w = tw(label, fs) + 16;
-    return `<rect x="${x}" y="${y}" width="${w}" height="30" rx="8" fill="rgba(255,255,255,.05)" stroke="rgba(255,255,255,.12)"/>
-    <text x="${x + w / 2}" y="${y + 19.5}" fill="#b4b4bf" text-anchor="middle" font-size="${fs}" ${mono}>${label}</text>`;
+  const mono = 'font-family="var(--ink-mono)"';
+  const brackets = `<span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>`;
+  const mark = (x, y, w) =>
+    `<g transform="translate(${x},${y}) scale(${(w / 96).toFixed(4)})" fill="currentColor"><path d="M22 72 L42 26 h15 L37 72 Z"/><path d="M60 72 L74 40 h15 L75 72 Z"/><circle cx="76" cy="26" r="7"/></g>`;
+  const user = (x, y, ini, live) =>
+    `<g class="ink-av"><circle cx="${x}" cy="${y}" r="11" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
+    <text x="${x}" y="${y + 3}" text-anchor="middle" font-size="7.5" ${mono} fill="var(--ink-soft)">${ini}</text>
+    <circle cx="${x + 8}" cy="${y + 8}" r="2.4" fill="${live ? "#22c55e" : "var(--ink-faint)"}" stroke="var(--ink-paper)" stroke-width="1.1"${live ? ' class="ink-presence"' : ""}/></g>`;
+  const team = [[58, 38, "A"], [104, 22, "M"], [150, 40, "K"], [46, 92, "D"], [146, 114, "S"]];
+  const L1 = "M117,67 C196,67 210,100 262,100";
+  const L2 = "M117,73 C186,73 206,120 262,120";
+  const R1 = "M378,100 C412,100 418,86 450,86";
+  const R2 = "M378,120 C412,120 418,134 450,134";
+  const tiles = [[66, 34, "P", "2-Pro"], [66, 116, "M", "2-Max"], [234, 34, "L", "3-Lightning"], [234, 116, "U", "3-Ultra"]];
+  const tpath = (x, y) => {
+    const dir = x < 150 ? -1 : 1;
+    return "M" + (150 + dir * 17) + ",75 H" + (150 + dir * 42) + " V" + y + " H" + (x - dir * 15);
   };
-  const mchip = (x, label) => {
-    const w = tw(label, 13) + 16;
-    return `<rect x="${x}" y="70" width="${w}" height="28" rx="8" fill="rgba(33,212,253,.1)" stroke="rgba(33,212,253,.4)"/>
-    <text x="${x + w / 2}" y="88.5" fill="${C}" text-anchor="middle" font-size="13" ${mono}>${label}</text>`;
-  };
-  const rowX = (labels, center, gap, fs = 13.5) => {
-    let x = center - (labels.reduce((a, c) => a + tw(c, fs) + 16, 0) + (labels.length - 1) * gap) / 2;
-    return labels.map((c) => { const el = [c, x]; x += tw(c, fs) + 16 + gap; return el; });
-  };
-  const tree = s.tree
-    .map((f, i) => `<text x="766" y="${236 + i * 23}" font-size="14.5" ${mono}><tspan fill="#6f6f7a">${i === s.tree.length - 1 ? "└── " : "├── "}</tspan><tspan fill="#c9c9d1">${f}</tspan></text>`)
-    .join("");
-  return `<div class="diagram flow"><svg viewBox="0 0 960 420" role="img">
-  <defs>
-    <linearGradient id="ng" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#17171e"/><stop offset="1" stop-color="#0d0d11"/>
-    </linearGradient>
-    <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="rgba(255,255,255,.06)"/><stop offset="1" stop-color="rgba(255,255,255,0)"/>
-    </linearGradient>
-    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="rgba(33,160,56,.9)"/><stop offset="1" stop-color="rgba(106,92,255,.9)"/>
-    </linearGradient>
-    <radialGradient id="vg" cx=".5" cy=".28" r=".9">
-      <stop offset="0" stop-color="rgba(106,92,255,.09)"/><stop offset=".55" stop-color="rgba(33,212,253,.035)"/><stop offset="1" stop-color="rgba(0,0,0,0)"/>
-    </radialGradient>
-    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="1.2" cy="1.2" r="1.1" fill="rgba(255,255,255,.05)"/>
-    </pattern>
-    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
-      <feDropShadow dx="0" dy="5" stdDeviation="9" flood-color="#000" flood-opacity=".55"/>
-    </filter>
-    <filter id="pg" x="-150%" y="-150%" width="400%" height="400%">
-      <feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="halo" x="-60%" y="-60%" width="220%" height="220%">
-      <feGaussianBlur stdDeviation="7"/>
-    </filter>
-    ${arrow("ah-21a038", G)}${arrow("ah-21d4fd", C)}${arrow("ah-6a5cff", V)}${arrow("ah-aeb0bd", K)}
-  </defs>
+  const cw = 300, chh = 126, cpad = 14;
+  const vals = [42, 58, 51, 73, 66, 88, 79];
+  const cpts = vals.map((v, i) => [cpad + (i / (vals.length - 1)) * (cw - cpad * 2), chh - cpad - (v / 100) * (chh - cpad * 2)]);
+  let cline = "";
+  cpts.forEach(([x, y], i) => {
+    if (i === 0) { cline = "M" + x.toFixed(1) + "," + y.toFixed(1); return; }
+    const [px, py] = cpts[i - 1];
+    const cx = ((px + x) / 2).toFixed(1);
+    cline += "C" + cx + "," + py.toFixed(1) + " " + cx + "," + y.toFixed(1) + " " + x.toFixed(1) + "," + y.toFixed(1);
+  });
+  const carea = cline + " L" + cpts[cpts.length - 1][0].toFixed(1) + "," + (chh - cpad) + " L" + cpts[0][0].toFixed(1) + "," + (chh - cpad) + " Z";
+  const last = cpts[cpts.length - 1];
+  return `<div class="ink">
+  <div class="ink-sec">
+    <div class="ink-bento">
+      <div class="ink-frame ink-wide" data-flow>
+        ${brackets}
+        <div class="ink-card">
+          <svg class="ink-diagram" viewBox="0 0 640 190" role="img" aria-label="${s.c1}">
+            <defs>
+              <radialGradient id="inkGlow" cx="320" cy="110" r="200" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#1e1e1e"/><stop offset="1" stop-color="#1e1e1e" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="640" height="190" fill="url(#inkGlow)"/>
+            <g class="ink-team">
+              <rect x="14" y="4" width="180" height="142" fill="transparent"/>
+              ${team.map(([x, y]) => `<line x1="${x}" y1="${y}" x2="104" y2="70" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>`).join("")}
+              <g transform="translate(91,57)">
+                <rect width="26" height="26" rx="5" class="ink-node"/>
+                <g transform="translate(5,5)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
+              </g>
+              ${team.map(([x, y, ini], i) => user(x, y, ini, i < 4)).join("")}
+            </g>
+            <path d="${L1}" class="ink-flow" data-side="left"/>
+            <path d="${L2}" class="ink-flow ink-dash" data-side="left"/>
+            <path d="${R1}" class="ink-flow" data-side="right"/>
+            <path d="${R2}" class="ink-flow ink-dash" data-side="right"/>
+            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="${L1}"/></circle>
+            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.8s" begin="0.35s" repeatCount="indefinite" path="${L2}"/></circle>
+            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="${R1}"/></circle>
+            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.8s" begin="1.05s" repeatCount="indefinite" path="${R2}"/></circle>
+            <g transform="translate(262,88)">
+              <rect x="-4" y="-4" width="124" height="52" rx="8" fill="none" stroke="var(--ink-line)"/>
+              <rect width="116" height="44" rx="6" class="ink-node" style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"/>
+              <g transform="translate(13,14)" style="color:var(--ink-ink)">${mark(0, 0, 16)}</g>
+              <text x="36" y="26" font-size="10" letter-spacing="1.4" font-weight="600" fill="var(--ink-soft)" ${mono}>GIGAFLOW</text>
+              <path d="M100 18l4 4-4 4" fill="none" stroke="var(--ink-muted)" stroke-width="1.3"/>
+            </g>
+            <g class="ink-stack">
+              <g transform="translate(474,20)" opacity=".5"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
+              <g transform="translate(462,30)" opacity=".75"><rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/></g>
+              <g transform="translate(450,40)">
+                <g class="ink-sheet">
+                  <rect width="138" height="102" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
+                  <text x="10" y="16" font-size="7.5" fill="var(--ink-muted)" ${mono}>CORE.md</text>
+                  <rect x="10" y="24" width="64" height="5" rx="1" fill="var(--ink-ink)" opacity=".75"/>
+                  <rect x="10" y="33" width="92" height="3" rx="1" fill="var(--ink-line2)"/>
+                  <rect x="10" y="39" width="80" height="3" rx="1" fill="var(--ink-line2)"/>
+                  ${[18, 26, 14, 30, 22, 34].map((h, j) => `<rect x="${12 + j * 13}" y="${92 - h}" width="8" height="${h}" fill="var(--ink-ink)" opacity="${(0.25 + j * 0.12).toFixed(2)}"/>`).join("")}
+                  <path d="M92 64h34M92 72h28M92 80h32" stroke="var(--ink-line2)" stroke-width="2.5"/>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <div class="ink-wide-copy">
+            <div><h3>${s.c1}</h3><p>${s.p1}</p></div>
+            <div><h3>${s.c2}</h3><p>${s.p2}</p></div>
+          </div>
+        </div>
+      </div>
 
-  <rect x="0" y="0" width="960" height="420" fill="url(#vg)"/>
-  <rect x="14" y="10" width="932" height="400" rx="14" fill="url(#dots)"/>
+      <div class="ink-frame" data-tools data-status="${s.sync}" data-idle="${s.idle}">
+        ${brackets}
+        <div class="ink-card">
+          <svg class="ink-diagram" viewBox="0 0 300 160" role="img" aria-label="${s.c3}">
+            ${tiles.map(([x, y]) => `<path d="${tpath(x, y)}" class="ink-flow" data-side="tool"/>`).join("")}
+            <g transform="translate(133,58)">
+              <rect width="34" height="34" rx="7" class="ink-node" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>
+              <g transform="translate(8,8)" style="color:var(--ink-ink)">${mark(0, 0, 18)}</g>
+            </g>
+            ${tiles.map(([x, y, letter, label]) => `<g class="ink-tool" tabindex="0" data-label="${label}">
+                <rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="6" class="ink-node"/>
+                <text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="9.5" ${mono} fill="var(--ink-soft)">${letter}</text>
+                <text class="ink-tool-label" x="${x}" y="${y < 75 ? y - 21 : y + 28}" text-anchor="middle" font-size="8" fill="var(--ink-muted)" ${mono}>${label}</text>
+              </g>`).join("")}
+            <text class="ink-status" x="150" y="112" text-anchor="middle" font-size="7.5" fill="var(--ink-faint)" ${mono}>${s.idle}</text>
+          </svg>
+          <div><h3>${s.c3}</h3><p>${s.p3}</p></div>
+        </div>
+      </div>
 
-  <rect x="378" y="140" width="568" height="264" rx="18" fill="rgba(255,255,255,.02)" stroke="rgba(255,255,255,.16)" stroke-dasharray="6 7"/>
-
-  <g>
-    ${user(44, 204, "A", C)}${user(70, 184, "M", G)}${user(96, 204, "K", V)}${user(70, 232, "D", "#ececee")}
-    <circle cx="70" cy="214" r="50" fill="none" stroke="rgba(255,255,255,.07)"/>
-    <text x="16" y="322" fill="#ececee" font-size="14" letter-spacing="2" ${mono}>${s.users}</text>
-    <text x="16" y="344" fill="${W}" font-size="13.5" ${mono}>${s.each}</text>
-  </g>
-
-  ${node(150, 158, 215, 146)}
-  <text x="257" y="200" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.tg}</text>
-  <text x="257" y="226" fill="#9d9da8" text-anchor="middle" font-size="14.5" ${mono}>${s.poll}</text>
-  <text x="257" y="256" fill="${W}" text-anchor="middle" font-size="14.5" ${mono}>${s.tgSub}</text>
-
-  ${node(392, 4, 330, 122, "rgba(33,212,253,.45)")}
-  <text x="557" y="36" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.api}</text>
-  <text x="557" y="58" fill="${W}" text-anchor="middle" font-size="14.5" ${mono}>${s.apiSub}</text>
-  ${rowX(s.models, 557, 6, 13).map(([c, x]) => mchip(x, c)).join("")}
-
-  <rect class="halo" x="396" y="154" width="322" height="158" rx="17" fill="none" stroke="url(#gg)" stroke-width="3" filter="url(#halo)" opacity=".5"/>
-  <rect x="392" y="150" width="330" height="166" rx="16" fill="url(#ng)" stroke="url(#gg)" stroke-width="1.6" filter="url(#sh)"/>
-  <rect x="393" y="151" width="328" height="82" rx="15" fill="url(#hl)"/>
-  <circle cx="416" cy="186" r="4.2" fill="${G}"/>
-  <circle class="pulse" cx="416" cy="186" r="4.2" fill="${G}" opacity=".5"/>
-  <text x="557" y="192" fill="#ececee" text-anchor="middle" font-size="21" letter-spacing="2.5" ${mono}>${s.agent}</text>
-  ${rowX(s.chips, 557, 8, 13.5).map(([c, x]) => chip(x, 206, c)).join("")}
-  <text x="557" y="286" fill="${W}" text-anchor="middle" font-size="15" ${mono}>${s.agentSub}</text>
-
-  ${node(750, 152, 184, 172, "rgba(33,160,56,.5)")}
-  <text x="842" y="184" fill="#ececee" text-anchor="middle" font-size="19" letter-spacing="2.5" ${mono}>${s.vault}</text>
-  <text x="766" y="210" fill="${C}" font-size="14.5" ${mono}>users/&lt;id&gt;/</text>
-  ${tree}
-
-  ${node(447, 336, 220, 52)}
-  <text x="557" y="367" fill="${W}" text-anchor="middle" font-size="14.5" ${mono}><tspan fill="#ececee">04:00</tspan> · ${s.night}</text>
-  <path class="dash-slow" d="M842 324 C 805 350, 740 362, 669 362" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
-  <path class="dash-slow" d="M557 336 V 316" stroke="rgba(255,255,255,.28)" stroke-dasharray="3 6" fill="none" marker-end="url(#ah-aeb0bd)"/>
-
-  ${wire("M120 208 C 130 207, 140 206, 150 206", G, 2.4, 0)}
-  ${wire("M150 262 C 136 254, 124 246, 114 241", V, 2.4, 1.2)}
-  ${wire("M365 204 C 374 203, 383 201, 392 200", G, 2, 0)}
-  ${wire("M392 262 C 383 260, 374 259, 365 258", V, 2, 1)}
-  ${wire("M523 126 V 150", C, 1.7, 0)}
-  ${wire("M591 150 V 126", C, 1.7, 0.85)}
-  ${wire("M722 233 H 750", K, 1.5, 0)}
-</svg></div>`;
+      <div class="ink-frame" data-chart>
+        ${brackets}
+        <div class="ink-card">
+          <svg class="ink-diagram ink-chart" viewBox="0 0 300 140" role="img" aria-label="${s.chart}"
+            data-x="${cpts.map((p) => p[0].toFixed(1)).join(",")}" data-y="${cpts.map((p) => p[1].toFixed(1)).join(",")}" data-vals="${vals.join(",")}">
+            <defs>
+              <linearGradient id="inkArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--ink-ink)" stop-opacity=".14"/><stop offset="1" stop-color="var(--ink-ink)" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            ${[0.25, 0.5, 0.75].map((g) => `<line x1="14" x2="286" y1="${(chh * g).toFixed(1)}" y2="${(chh * g).toFixed(1)}" stroke="var(--ink-line)"/>`).join("")}
+            <path d="${carea}" fill="url(#inkArea)"/>
+            <path d="${cline}" fill="none" stroke="var(--ink-ink)" stroke-width="1.5" opacity=".85"/>
+            <line x1="14" x2="286" y1="${cpad}" y2="${cpad}" stroke="var(--ink-line2)" stroke-dasharray="3 4"/>
+            <text x="286" y="${cpad - 4}" text-anchor="end" font-size="7.5" fill="var(--ink-faint)" ${mono}>${s.limit}</text>
+            <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.2" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
+            <g class="ink-cursor">
+              <line class="ink-cur-line" x1="${last[0].toFixed(1)}" x2="${last[0].toFixed(1)}" y1="8" y2="${chh - cpad}" stroke="var(--ink-ink)" stroke-opacity=".35"/>
+              <circle class="ink-cur-dot" cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="3.4" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
+              <g class="ink-cur-label" transform="translate(${last[0].toFixed(1)},${(last[1] - 12).toFixed(1)})">
+                <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ink-inv)"/>
+                <text x="0" y="-1" text-anchor="middle" font-size="7.5" fill="var(--ink-inv-ink)" ${mono}>${vals[vals.length - 1]} / 100</text>
+              </g>
+            </g>
+          </svg>
+          <div><h3>${s.c4}</h3><p>${s.p4}</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
 }
 function page(lang) {
   const ru = lang === "ru";
@@ -440,7 +502,56 @@ function page(lang) {
   <div class="f-in"><a class="brand" href="#">${MARK}<span>GIGAFLOW</span></a><a href="${REPO}" target="_blank" rel="noopener">GitHub</a><a href="#install">${t.k_install}</a><a class="lang" href="${other}" onclick="try{localStorage.setItem('gf-lang','${ru ? "en" : "ru"}')}catch(e){}">${ru ? "EN" : "RU"}</a></div>
   <p class="f-note">${t.f_note}</p>
 </div></footer>
-<script>document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})}));</script>
+<script>document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})}));
+(function(){
+  var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-flow]").forEach(function(card){
+    function side(s, on){
+      card.querySelectorAll(".ink-flow[data-side='" + s + "']").forEach(function(el){ el.classList.toggle("is-on", on); });
+    }
+    var team = card.querySelector(".ink-team"), stack = card.querySelector(".ink-stack");
+    if(team){ team.addEventListener("mouseenter", function(){ side("left", true); }); team.addEventListener("mouseleave", function(){ side("left", false); }); }
+    if(stack){ stack.addEventListener("mouseenter", function(){ side("right", true); }); stack.addEventListener("mouseleave", function(){ side("right", false); }); }
+  });
+  document.querySelectorAll("[data-tools]").forEach(function(card){
+    var tools = Array.prototype.slice.call(card.querySelectorAll(".ink-tool"));
+    if(!tools.length) return;
+    var status = card.querySelector(".ink-status");
+    var idle = card.getAttribute("data-idle") || "";
+    var sync = card.getAttribute("data-status") || "";
+    var cur = 0, timer = null;
+    function act(i){
+      tools.forEach(function(t, k){ t.classList.toggle("is-on", k === i); });
+      if(status) status.textContent = i < 0 ? idle : sync + (tools[i].getAttribute("data-label") || "");
+    }
+    function start(){ if(rm) return; clearInterval(timer); timer = setInterval(function(){ act((cur + 1) % tools.length); }, 1700); }
+    tools.forEach(function(t, i){
+      t.addEventListener("mouseenter", function(){ clearInterval(timer); act(i); });
+      t.addEventListener("mouseleave", function(){ start(); });
+    });
+    if(rm){ act(-1); } else { act(0); start(); }
+  });
+  document.querySelectorAll("[data-chart]").forEach(function(card){
+    var svg = card.querySelector(".ink-chart");
+    if(!svg || !svg.dataset.x) return;
+    var xs = svg.dataset.x.split(",").map(Number), ys = svg.dataset.y.split(",").map(Number), vs = svg.dataset.vals.split(",");
+    var line = svg.querySelector(".ink-cur-line"), dot = svg.querySelector(".ink-cur-dot"), label = svg.querySelector(".ink-cur-label");
+    var txt = label && label.querySelector("text");
+    if(!line || !dot || !label) return;
+    function move(e){
+      var r = svg.getBoundingClientRect();
+      var x = ((e.clientX - r.left) / r.width) * 300;
+      var best = 0;
+      for(var i = 1; i < xs.length; i++) if(Math.abs(xs[i] - x) < Math.abs(xs[best] - x)) best = i;
+      line.setAttribute("x1", xs[best]); line.setAttribute("x2", xs[best]);
+      dot.setAttribute("cx", xs[best]); dot.setAttribute("cy", ys[best]);
+      label.setAttribute("transform", "translate(" + Math.min(Math.max(xs[best], 40), 260) + "," + (ys[best] > 34 ? ys[best] - 12 : ys[best] + 22) + ")");
+      if(txt) txt.textContent = vs[best] + " / 100";
+    }
+    if(!rm) svg.addEventListener("pointermove", move);
+  });
+})();
+</script>
 </body>
 </html>`;
 }
