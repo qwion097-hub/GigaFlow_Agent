@@ -3,514 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Гига (GigaFlow) — личный ИИ-ассистент в Telegram на GigaChat</title>
-<meta name="description" content="Голосовые, фото и пересланные посты становятся markdown-карточками в твоём Obsidian-хранилище. Клуб на один общий ключ: у каждого своя память и дневные лимиты. Всё — на своём VPS.">
+<title>GigaFlow — личный помощник в Telegram</title>
+<meta name="description" content="GigaFlow выделит задачи из голосового, запишет расходы по фото чека и напомнит, о чём вы договорились на встрече.">
 <meta property="og:title" content="GigaFlow">
-<meta property="og:description" content="Голосовые, фото и пересланные посты становятся markdown-карточками в твоём Obsidian-хранилище. Клуб на один общий ключ: у каждого своя память и дневные лимиты. Всё — на своём VPS.">
+<meta property="og:description" content="GigaFlow выделит задачи из голосового, запишет расходы по фото чека и напомнит, о чём вы договорились на встрече.">
 <meta property="og:image" content="https://timurthenix-glitch.github.io/GigaFlow_Agent/brand/og-dark.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>:root{
-  color-scheme:dark;
-  --bg:#09090b;--card:#101013;--card2:#141418;
-  --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
-  --text:#ececee;--muted:#9d9da8;--faint:#63636e;
-  --green:#21a038;--cyan:#21d4fd;--violet:#6a5cff;
-  --grad:linear-gradient(90deg,#21a038,#21d4fd 55%,#6a5cff);
-  --mono:ui-monospace,Menlo,Consolas,monospace;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 23px/1.6 "Geologica",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.mono{font-family:var(--mono)}
-/* nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(9,9,11,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-.nav-in{display:flex;align-items:center;gap:30px;height:74px}
-.brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-weight:700;letter-spacing:.06em;font-size:18px}
-.brand .mark{display:block}
-.nav-links{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:17px;color:var(--muted)}
-.nav-links a:hover{color:var(--text)}
-.nav-gh{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border2);border-radius:10px;padding:9px 17px;font-size:16px;color:var(--text)}
-.lang{font-size:16px;color:var(--muted)}
-.lang:hover{color:var(--text)}
-/* hero */
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:660px;background:
- radial-gradient(740px 330px at 70% 0%,rgba(106,92,255,.13),transparent 65%),
- radial-gradient(660px 310px at 25% 10%,rgba(33,160,56,.10),transparent 60%);pointer-events:none}
-.hero-in{position:relative;padding:124px 28px 108px;display:grid;gap:27px}
-h1{font-size:clamp(42px,4.7vw,58px);line-height:1.1;font-weight:600;letter-spacing:-.02em;max-width:1090px}
-h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--muted);max-width:840px;font-size:23.5px}
-.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
-.btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:16px 28px;font-size:19px;font-weight:500;cursor:pointer;border:1px solid var(--border2);color:var(--text);background:var(--card)}
-.btn:hover{border-color:var(--border2);background:var(--card2)}
-.btn.primary{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box}
-/* terminal */
-.term{margin-top:46px;max-width:1040px;border:1px solid var(--border);border-radius:14px;background:var(--card);overflow:hidden}
-.term-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--border)}
-.term-bar i{width:10px;height:10px;border-radius:50%;background:var(--border2)}
-.term-bar span{margin-left:auto;font-family:var(--mono);font-size:14px;color:var(--faint)}
-.term pre{padding:21px 23px;font-family:var(--mono);font-size:16px;color:#c9d1d9;white-space:pre;overflow-x:auto}
-.term .p{color:var(--green)}
-.copy{margin-left:12px;border:1px solid var(--border2);background:none;color:var(--muted);border-radius:8px;padding:5px 12px;font-family:var(--mono);font-size:14px;cursor:pointer}
-.copy:hover{color:var(--text)}
-/* sections */
-section{padding:112px 0}
-h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margin-bottom:17px}
-.lead{color:var(--muted);max-width:880px;margin-bottom:52px;font-size:22.5px}
-/* cards */
-.grid{display:grid;gap:20px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:900px){.g3,.g2{grid-template-columns:1fr}.nav-links a:not(.keep){display:none}}
-.card{border:1px solid var(--border);border-radius:15px;background:var(--card);padding:32px}
-.card h3{font-size:21.5px;font-weight:600;margin:17px 0 11px}
-.card p{font-size:19.5px;color:var(--muted)}
-.card .ic{width:48px;height:48px;border-radius:11px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);background:var(--card2)}
-.card .ic svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-/* memory rows */
-.rows{border:1px solid var(--border);border-radius:15px;overflow:hidden}
-.row{display:grid;grid-template-columns:230px 1fr;gap:28px;padding:26px 32px;border-bottom:1px solid var(--border);background:var(--card)}
-.row:last-child{border-bottom:0}
-.row b{font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:var(--text);padding-top:5px}
-.row p{font-size:20px;color:var(--muted)}
-.row code{font-family:var(--mono);font-size:15.5px;color:var(--faint)}
-@media(max-width:760px){.row{grid-template-columns:1fr;gap:8px}}
-/* ink block */
-.ink{--ink-page:#0b0b0b;--ink-hatch:rgba(255,255,255,.045);--ink-paper:#121212;--ink-card:#181818;--ink-raise:#1e1e1e;--ink-ink:#ececee;--ink-soft:#c9c9c9;--ink-muted:#8d8d8d;--ink-faint:#5d5d5d;--ink-line:#262626;--ink-line2:#363636;--ink-bracket:#444;--ink-inv:#efefef;--ink-inv-ink:#121212;--ink-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);--ink-mono:ui-monospace,Menlo,Consolas,monospace;background:var(--ink-paper);background-image:repeating-linear-gradient(135deg,var(--ink-hatch) 0 1px,transparent 1px 12px);border:1px solid var(--ink-line);border-radius:14px;padding:clamp(22px,3vw,38px);color:var(--ink-ink)}
-.ink-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,28px)}
-@media(min-width:860px){.ink-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.ink-wide{grid-column:1/-1}}
-.ink-frame{position:relative;display:flex;flex-direction:column}
-.ink-frame>.ink-card{flex:1}
-.ink-card{background:linear-gradient(180deg,var(--ink-raise),var(--ink-card));border:1px solid var(--ink-line);border-radius:10px;padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;gap:22px;transition:border-color .3s,box-shadow .35s}
-.ink-card:hover{border-color:var(--ink-line2);box-shadow:var(--ink-shadow)}
-.ink-card h3{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:600;letter-spacing:-.01em}
-.ink-card p{font-size:18px;line-height:1.55;color:var(--ink-muted);max-width:46ch}
-.ink-brand{display:inline-flex;flex:none;color:var(--ink-soft)}
-.ink-brand svg{display:block}
-.ink-diagram{width:100%;height:auto;overflow:visible;display:block}
-.ink-wide-copy{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:640px){.ink-wide-copy{grid-template-columns:1fr 1fr}}
-.ink-wide-copy>div:last-child{text-align:left}
-.ink-c{position:absolute;width:14px;height:14px;border-color:var(--ink-bracket);border-style:solid;border-width:0;pointer-events:none;transition:border-color .3s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.ink-tl{top:-7px;left:-7px;border-top-width:1.5px;border-left-width:1.5px}
-.ink-tr{top:-7px;right:-7px;border-top-width:1.5px;border-right-width:1.5px}
-.ink-bl{bottom:-7px;left:-7px;border-bottom-width:1.5px;border-left-width:1.5px}
-.ink-br{bottom:-7px;right:-7px;border-bottom-width:1.5px;border-right-width:1.5px}
-.ink-frame:hover>.ink-c{border-color:var(--ink-ink)}
-.ink-frame:hover>.ink-tl{transform:translate(-3px,-3px)}
-.ink-frame:hover>.ink-tr{transform:translate(3px,-3px)}
-.ink-frame:hover>.ink-bl{transform:translate(-3px,3px)}
-.ink-frame:hover>.ink-br{transform:translate(3px,3px)}
-.ink-flow{stroke:var(--ink-line2);fill:none;stroke-width:1.3;transition:stroke .3s}
-.ink-flow.is-on{stroke:var(--ink-ink)}
-.ink-dash{stroke-dasharray:3 4;animation:ink-dash 1.2s linear infinite}
-.ink-pkt{fill:var(--ink-ink)}
-.ink-node{fill:var(--ink-raise);stroke:var(--ink-line2);transition:stroke .3s}
-.ink-av{cursor:pointer;transition:transform .35s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
-.ink-av:hover{transform:scale(1.15)}
-.ink-presence{animation:ink-pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
-.ink-tool{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
-.ink-tool:hover,.ink-tool.is-on{transform:translateY(-2px)}
-.ink-tool rect{transition:stroke .3s}
-.ink-tool.is-on rect.ink-node{stroke:var(--ink-ink)}
-.ink-status{font-family:var(--ink-mono);font-size:14px;color:var(--ink-faint)}
-.ink-tool-label{opacity:0;transition:opacity .25s}
-.ink-tool.is-on .ink-tool-label{opacity:1}
-.ink-chart{cursor:crosshair}
-.ink-cursor{opacity:0;transition:opacity .2s}
-.ink-chart:hover .ink-cursor{opacity:1}
-@keyframes ink-dash{to{stroke-dashoffset:-14}}
-@keyframes ink-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.35)}}
-@media(prefers-reduced-motion:reduce){.ink-dash,.ink-presence{animation:none}.ink-pkt{display:none}}
-
-/* table */
-.tbl{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:15px;overflow:hidden;font-size:19.5px}
-.tbl th{font-family:var(--mono);font-size:14.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-align:left;padding:17px 26px;background:var(--card2);border-bottom:1px solid var(--border);font-weight:400}
-.tbl td{padding:17px 26px;border-bottom:1px solid var(--border);color:var(--muted)}
-.tbl tr:last-child td{border-bottom:0}
-.tbl td:first-child{color:var(--text);font-family:var(--mono);font-size:17px}
-.tbl .ok{color:var(--green)}
-/* steps */
-.steps{counter-reset:s;display:grid;gap:16px;max-width:860px}
-.steps li{list-style:none;border:1px solid var(--border);border-radius:15px;background:var(--card);padding:24px 30px;font-size:21px;color:var(--muted);display:flex;gap:18px}
-.steps li::before{counter-increment:s;content:counter(s,decimal-leading-zero);font-family:var(--mono);color:var(--green);font-size:16px;padding-top:4px}
-.code-inline{font-family:var(--mono);font-size:17px;color:#c9d1d9;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:3px 10px}
-.note{margin-top:30px;border:1px solid var(--border);border-radius:15px;background:var(--card);padding:21px 27px;font-size:19px;color:var(--muted)}
-.note b{color:var(--text)}
-/* footer */
-footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
-.f-in{display:flex;gap:34px;flex-wrap:wrap;align-items:center}
-.f-in a{display:inline-flex;align-items:center;gap:8px}
-.gh-ic{display:block;flex:none}
-.f-in .brand{font-size:16px}
-.f-note{margin-top:22px;font-family:var(--mono);font-size:15px;line-height:1.7}
-.f-note a{color:var(--muted)}
-</style>
+<link rel="stylesheet" href="../landing.css">
+<script defer src="../examples.js"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="../ru/" aria-label="GigaFlow"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a>
-  <nav class="nav-links"><a href="#features">Возможности</a><a href="#how">Как устроено</a><a href="#memory">Память</a><a href="#club">Клуб</a><a href="#models">Модели</a><a href="#install">Установка</a><a class="lang keep" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+  <nav class="nav-links">
+    <a href="#examples">Примеры</a>
+    <a href="#features">Возможности</a>
+    <a href="#faq">Вопросы</a>
+    <a class="lang keep" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
-
 <main>
 <section class="hero"><div class="wrap hero-in">
-  <h1>Личный ИИ-ассистент в Telegram,<br>на моделях <em>GigaChat</em></h1>
-  <p class="sub">Голосовые, фото и пересланные посты становятся markdown-карточками в твоём Obsidian-хранилище. Клуб на один общий ключ: у каждого своя память и дневные лимиты. Всё — на своём VPS.</p>
-  <div class="cta"><a class="btn primary" href="#install">Установить за 5 минут</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Код на GitHub</a></div>
-  <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash">copy</button></div><pre><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash</pre></div>
-</div></section>
-
-<section id="features"><div class="wrap">
-<h2>Всё, что умеет Гига</h2><p class="lead">Полный набор апстрима плюс клубный режим и глубокая интеграция GigaChat — перевод форматов живёт в одном модуле, агент разницы не замечает.</p>
-  <div class="grid g3"><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5M5 8v8m14-8v8"/></svg></span><h3>Память-хранилище</h3><p>Каждый день — дословный лог; ночью сворачивается в карточки. Открывается в Obsidian.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3Zm6-3a9 9 0 0 1-18 0m9 9v3"/></svg></span><h3>Голос и фото</h3><p>Голосовые расшифровывает сама модель GigaChat (audio-attachments), фото — тем же ключом, без Deepgram.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1m16-1v-1a4 4 0 0 0-2-3.46M15 4a4 4 0 0 1 0 8m2 8h4v-1a4 4 0 0 0-2-3.46"/></svg></span><h3>Клуб на один ключ</h3><p>Один бот на компанию: у каждого своя память users/&lt;id&gt;, лимиты 100 сообщ / 150k токенов в день.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l4-4 4 4m2-2 3-3 3 3M9 9.5a1 1 0 1 0 0-.01"/></svg></span><h3>Генерация картинок</h3><p>Встроенная text2image: попроси «нарисуй» — вернётся PNG прямо в чат.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><h3>Инструменты и напоминания</h3><p>Задачи, cron-напоминания, поиск по памяти, веб-поиск — всё из чата.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Zm-3 9 2.2 2.2L15.5 10"/></svg></span><h3>Всё на своём сервере</h3><p>Long-poll без домена и вебхуков; ключи и память не покидают твой VPS.</p></div></div>
-</div></section>
-
-<section id="memory"><div class="wrap">
-<h2>Дерево памяти</h2><p class="lead">День → неделя → месяц → год: сырой лог каждую ночь сворачивается в карточки и короткий CORE, который ездит в каждом промпте.</p>
-  <div class="rows"><div class="row"><b>LEAVES</b><div><p>Дословный транскрипт дня, включая ответы Гиги. Ничего не пересказывается на входе.</p><code>daily/YYYY-MM-DD.md</code></div></div><div class="row"><b>BRANCHES</b><div><p>Выжимки складываются вверх каждую ночь в 04:00: день → неделя → месяц → год. Меняющиеся факты переписываются, а не копятся.</p><code>summaries/ · weekly/ · monthly/ · yearly/</code></div></div><div class="row"><b>TRUNK</b><div><p>Сжатый профиль до 3600 знаков в каждом промпте + типизированные карточки: контакты, проекты, решения, идеи.</p><code>CORE.md · cards/</code></div></div><div class="row"><b>SEARCH</b><div><p>BM25 на встроенном SQLite плюс переранжирование по графу связей; один ключ включает векторный гибрид.</p><code>memory_search</code></div></div></div>
-</div></section>
-
-<section id="how"><div class="wrap">
-<h2>Никаких доменов и посредников</h2><p class="lead">Мост long-poll'ит Telegram, поэтому хватит любого дешёвого VPS. Приходящее складывается в память и расписание — всё на твоей машине.</p>
-  <div class="ink">
-  <div class="ink-sec">
-    <div class="ink-bento">
-      <div class="ink-frame ink-wide" data-flow>
-        <span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>
-        <div class="ink-card">
-          <svg class="ink-diagram" viewBox="20 12 592 182" role="img" aria-label="Клуб в Telegram">
-            <defs>
-              <radialGradient id="inkGlow" cx="320" cy="103" r="200" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#1e1e1e"/><stop offset="1" stop-color="#1e1e1e" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect x="20" y="12" width="592" height="182" fill="url(#inkGlow)"/>
-            <g class="ink-team">
-              <rect x="14" y="4" width="180" height="142" fill="transparent"/>
-              <line x1="104" y1="49" x2="104" y2="103" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="151" y1="76" x2="104" y2="103" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="151" y1="130" x2="104" y2="103" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="104" y1="157" x2="104" y2="103" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="57" y1="130" x2="104" y2="103" stroke="var(--ink-line2)" stroke-dasharray="2 3"/><line x1="57" y1="76" x2="104" y2="103" stroke="var(--ink-line2)" stroke-dasharray="2 3"/>
-              <circle cx="104" cy="103" r="54" fill="none" stroke="rgba(255,255,255,.06)"/>
-              <g transform="translate(91,90)">
-                <rect width="26" height="26" rx="5" class="ink-node"/>
-                <g transform="translate(5,5)" style="color:var(--ink-ink)"><g transform="translate(0,0) scale(0.1667)" fill="currentColor"><path d="M22 72 L42 26 h15 L37 72 Z"/><path d="M60 72 L74 40 h15 L75 72 Z"/><circle cx="76" cy="26" r="7"/></g></g>
-              </g>
-              <g class="ink-av"><svg x="91" y="36" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
-      <defs><clipPath id="inkptc0"><circle cx="11" cy="11" r="11"/></clipPath></defs>
-      <g clip-path="url(#inkptc0)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9d6d2"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
-      <rect width="64" height="64" fill="url(#inkpt0)"/>
-      
-      
-      <path d="M8 64c2-12 12-18 24-18s22 6 24 18z" fill="#3a3a3a"/>
-      <rect x="27.5" y="36" width="9" height="11" rx="3" fill="#b9b4ae"/>
-      <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12"/>
-      <ellipse cx="32" cy="28" rx="11" ry="13" fill="#b9b4ae"/>
-      <path d="M21 25c0-9 5-13 11-13s11 4 11 13c-2-4-6-6-11-6s-9 2-11 6z" fill="#2b2a29"/>
-      
-      
-      
-      
-      <path d="M21.5 30c1 9 5 12 10.5 12s9.5-3 10.5-12c-2 4-5 5-10.5 5s-8.5-1-10.5-5z" fill="#2b2a29" opacity=".9"/>
-      <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a"/><circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a"/>
-      
-      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
-    </svg></g>
-      <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
-    </svg>
-    <circle cx="104.0" cy="40.0" r="2.6" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="138" y="63" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
-      <defs><clipPath id="inkptc1"><circle cx="11" cy="11" r="11"/></clipPath></defs>
-      <g clip-path="url(#inkptc1)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e3df"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
-      <rect width="64" height="64" fill="url(#inkpt1)"/>
-      <path d="M18 30c0-12 6-19 14-19s14 7 14 19v20H18z" fill="#8d7f6c"/>
-      
-      <path d="M8 64c2-12 12-18 24-18s22 6 24 18z" fill="#7b7b7b"/>
-      <rect x="27.5" y="36" width="9" height="11" rx="3" fill="#d6d0c9"/>
-      <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12"/>
-      <ellipse cx="32" cy="28" rx="11" ry="13" fill="#d6d0c9"/>
-      
-      
-      
-      <path d="M21 27c0-10 5-15 11-15s11 5 11 15c-3-6-8-8-14-7-3 .5-6 3-8 7z" fill="#8d7f6c"/>
-      
-      
-      <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a"/><circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a"/>
-      
-      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
-    </svg></g>
-      <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
-    </svg>
-    <circle cx="158.8" cy="71.5" r="2.6" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="138" y="117" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
-      <defs><clipPath id="inkptc2"><circle cx="11" cy="11" r="11"/></clipPath></defs>
-      <g clip-path="url(#inkptc2)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfcfcf"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
-      <rect width="64" height="64" fill="url(#inkpt2)"/>
-      
-      
-      <path d="M8 64c2-12 12-18 24-18s22 6 24 18z" fill="#1f1f1f"/>
-      <rect x="27.5" y="36" width="9" height="11" rx="3" fill="#a7a19a"/>
-      <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12"/>
-      <ellipse cx="32" cy="28" rx="11" ry="13" fill="#a7a19a"/>
-      
-      <path d="M21.5 24c.5-8 5-11.5 10.5-11.5S42 16 42.5 24c-3-3-6.5-4-10.5-4s-7.5 1-10.5 4z" fill="#3d3c3a" opacity=".85"/>
-      
-      
-      
-      
-      <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a"/><circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a"/>
-      <g fill="none" stroke="#1a1a1a" stroke-width="1.1"><circle cx="27.5" cy="28" r="3.6"/><circle cx="36.5" cy="28" r="3.6"/><path d="M31.1 28h1.8"/></g>
-      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
-    </svg></g>
-      <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
-    </svg>
-    <circle cx="158.8" cy="134.5" r="2.6" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="91" y="144" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
-      <defs><clipPath id="inkptc3"><circle cx="11" cy="11" r="11"/></clipPath></defs>
-      <g clip-path="url(#inkptc3)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dedbd6"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
-      <rect width="64" height="64" fill="url(#inkpt3)"/>
-      
-      
-      <path d="M8 64c2-12 12-18 24-18s22 6 24 18z" fill="#5a5a5a"/>
-      <rect x="27.5" y="36" width="9" height="11" rx="3" fill="#9a8f84"/>
-      <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12"/>
-      <ellipse cx="32" cy="28" rx="11" ry="13" fill="#9a8f84"/>
-      
-      
-      <circle cx="32" cy="11" r="6" fill="#1e1d1c"/><path d="M21 26c0-10 5-14 11-14s11 4 11 14c-2-5-6-7.5-11-7.5S23 21 21 26z" fill="#1e1d1c"/>
-      
-      
-      
-      <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a"/><circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a"/>
-      <g fill="none" stroke="#1a1a1a" stroke-width="1.1"><circle cx="27.5" cy="28" r="3.6"/><circle cx="36.5" cy="28" r="3.6"/><path d="M31.1 28h1.8"/></g>
-      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
-    </svg></g>
-      <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
-    </svg>
-    <circle cx="104.0" cy="166.0" r="2.6" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="44" y="117" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
-      <defs><clipPath id="inkptc4"><circle cx="11" cy="11" r="11"/></clipPath></defs>
-      <g clip-path="url(#inkptc4)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3d0cb"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
-      <rect width="64" height="64" fill="url(#inkpt4)"/>
-      
-      <circle cx="22" cy="20" r="7" fill="#1a1918"/><circle cx="28" cy="15" r="7" fill="#1a1918"/><circle cx="36" cy="15" r="7" fill="#1a1918"/><circle cx="42" cy="20" r="7" fill="#1a1918"/><circle cx="45" cy="28" r="7" fill="#1a1918"/><circle cx="19" cy="28" r="7" fill="#1a1918"/>
-      <path d="M8 64c2-12 12-18 24-18s22 6 24 18z" fill="#8a8a8a"/>
-      <rect x="27.5" y="36" width="9" height="11" rx="3" fill="#7f746a"/>
-      <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12"/>
-      <ellipse cx="32" cy="28" rx="11" ry="13" fill="#7f746a"/>
-      
-      
-      
-      
-      
-      
-      <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a"/><circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a"/>
-      
-      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
-    </svg></g>
-      <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
-    </svg>
-    <circle cx="49.2" cy="134.5" r="2.6" fill="#22c55e" stroke="var(--ink-paper)" stroke-width="1.1" class="ink-presence"/></g><g class="ink-av"><svg x="44" y="63" width="26" height="26" viewBox="0 0 22 22" overflow="visible">
-      <defs><clipPath id="inkptc5"><circle cx="11" cy="11" r="11"/></clipPath></defs>
-      <g clip-path="url(#inkptc5)"><svg width="22" height="22" viewBox="0 0 64 64"><defs><linearGradient id="inkpt5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1ded9"/><stop offset="1" stop-color="#9d9a96"/></linearGradient></defs>
-      <rect width="64" height="64" fill="url(#inkpt5)"/>
-      
-      
-      <path d="M8 64c2-12 12-18 24-18s22 6 24 18z" fill="#2c2c2c"/>
-      <rect x="27.5" y="36" width="9" height="11" rx="3" fill="#c7c0b8"/>
-      <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12"/>
-      <ellipse cx="32" cy="28" rx="11" ry="13" fill="#c7c0b8"/>
-      
-      
-      
-      
-      <path d="M21 26c-1-9 5-14 12-14 6 0 11 4 10 12-4-5-10-6-17-3-2 1-4 3-5 5z" fill="#5b5650"/>
-      <path d="M21.5 30c1 9 5 12 10.5 12s9.5-3 10.5-12c-2 4-5 5-10.5 5s-8.5-1-10.5-5z" fill="#5b5650" opacity=".9"/>
-      <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a"/><circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a"/>
-      <g fill="none" stroke="#1a1a1a" stroke-width="1.1"><circle cx="27.5" cy="28" r="3.6"/><circle cx="36.5" cy="28" r="3.6"/><path d="M31.1 28h1.8"/></g>
-      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" stroke-width="1" stroke-linecap="round" opacity=".7"/>
-    </svg></g>
-      <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ink-paper)" stroke-width="1.5"/>
-    </svg>
-    <circle cx="49.2" cy="71.5" r="2.6" fill="var(--ink-faint)" stroke="var(--ink-paper)" stroke-width="1.1"/></g>
-            </g>
-            <path d="M117,100 C196,100 210,93 262,93" class="ink-flow" data-side="left"/>
-            <path d="M117,106 C186,106 206,113 262,113" class="ink-flow ink-dash" data-side="left"/>
-            <path d="M378,93 C412,93 418,79 450,79" class="ink-flow" data-side="right"/>
-            <path d="M378,113 C412,113 418,127 450,127" class="ink-flow ink-dash" data-side="right"/>
-            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M117,100 C196,100 210,93 262,93"/></circle>
-            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.8s" begin="0.35s" repeatCount="indefinite" path="M117,106 C186,106 206,113 262,113"/></circle>
-            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.2s" begin="0.7s" repeatCount="indefinite" path="M378,93 C412,93 418,79 450,79"/></circle>
-            <circle class="ink-pkt" r="2.2"><animateMotion dur="2.8s" begin="1.05s" repeatCount="indefinite" path="M378,113 C412,113 418,127 450,127"/></circle>
-            <g transform="translate(262,81)">
-              <rect x="-4" y="-4" width="124" height="52" rx="8" fill="none" stroke="var(--ink-line)"/>
-              <rect width="116" height="44" rx="6" class="ink-node" style="filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))"/>
-              <g transform="translate(13,14)" style="color:var(--ink-ink)"><g transform="translate(0,0) scale(0.1667)" fill="currentColor"><path d="M22 72 L42 26 h15 L37 72 Z"/><path d="M60 72 L74 40 h15 L75 72 Z"/><circle cx="76" cy="26" r="7"/></g></g>
-              <text x="36" y="26" font-size="11" letter-spacing="1.2" font-weight="600" fill="var(--ink-soft)" font-family="var(--ink-mono)">GIGAFLOW</text>
-            </g>
-            <g class="ink-stack">
-              <g transform="translate(450,36)">
-                <g class="ink-sheet">
-                  <rect width="138" height="134" rx="3" fill="var(--ink-raise)" stroke="var(--ink-line2)"/>
-                  <text x="10" y="18" font-size="9" fill="var(--ink-muted)" font-family="var(--ink-mono)">CORE.md</text>
-                  <rect x="10" y="26" width="64" height="5" rx="1" fill="var(--ink-ink)" opacity=".75"/>
-                  <rect x="10" y="35" width="92" height="3" rx="1" fill="var(--ink-line2)"/>
-                  <rect x="10" y="41" width="80" height="3" rx="1" fill="var(--ink-line2)"/>
-                  <rect x="12" y="98" width="8" height="24" fill="var(--ink-ink)" opacity="0.25"/><rect x="25" y="88" width="8" height="34" fill="var(--ink-ink)" opacity="0.37"/><rect x="38" y="102" width="8" height="20" fill="var(--ink-ink)" opacity="0.49"/><rect x="51" y="84" width="8" height="38" fill="var(--ink-ink)" opacity="0.61"/><rect x="64" y="92" width="8" height="30" fill="var(--ink-ink)" opacity="0.73"/><rect x="77" y="80" width="8" height="42" fill="var(--ink-ink)" opacity="0.85"/>
-                  <path d="M92 94h34M92 102h28M92 110h32" stroke="var(--ink-line2)" stroke-width="2.5"/>
-                </g>
-              </g>
-            </g>
-          </svg>
-          <div class="ink-wide-copy">
-            <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18 5.6c.4-.4-.1-.6-.6-.2L6.1 12.3.9 10.6c-1.1-.4-1.1-1.1.2-1.6L20.6 2c.9-.3 1.7.2 1.3 2.3z"/></svg></span><span>Клуб в Telegram</span></h3><p>Сообщение → мост → агент. У каждого участника свой vault и дневные лимиты.</p></div>
-            <div><h3>Ночной rollup</h3><p>В 04:00 день сворачивается в карточки и CORE — память едет в каждом промпте.</p></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="ink-frame" data-tools data-status="активна · " data-idle="4 модели">
-        <span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>
-        <div class="ink-card">
-          <span class="ink-status">4 модели</span>
-          <svg class="ink-diagram" viewBox="0 0 300 176" role="img" aria-label="Модели GigaChat">
-            <path d="M133,75 H108 V46 H81" class="ink-flow" data-side="tool"/><path d="M133,75 H108 V116 H81" class="ink-flow" data-side="tool"/><path d="M167,75 H192 V46 H219" class="ink-flow" data-side="tool"/><path d="M167,75 H192 V116 H219" class="ink-flow" data-side="tool"/>
-            <g transform="translate(133,58)">
-              <rect width="34" height="34" rx="7" class="ink-node" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>
-              <g transform="translate(7,7)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcghub" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcghub)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></g>
-            </g>
-            <g class="ink-tool" tabindex="0" data-label="2-Pro">
-                <rect x="51" y="31" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(66,46) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"/></g></g>
-                <text class="ink-tool-label" x="66" y="22" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">2-Pro</text>
-              </g><g class="ink-tool" tabindex="0" data-label="2-Max">
-                <rect x="51" y="101" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(66,116) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -2 L0 -6 L6 -2 L0 2 Z"/><path d="M-6 2 L0 6 L6 2"/></g></g>
-                <text class="ink-tool-label" x="66" y="154" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">2-Max</text>
-              </g><g class="ink-tool" tabindex="0" data-label="3-Lightning">
-                <rect x="219" y="31" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(234,46) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 -7 L-5 2 H-1 L-2 7 L5 -2 H1 Z"/></g></g>
-                <text class="ink-tool-label" x="234" y="22" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">3-Lightning</text>
-              </g><g class="ink-tool" tabindex="0" data-label="3-Ultra">
-                <rect x="219" y="101" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(234,116) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -4 H6 L2 5 H-2 Z"/><path d="M-6 -4 L-2 0 L0 5 L2 0 L6 -4"/></g></g>
-                <text class="ink-tool-label" x="234" y="154" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">3-Ultra</text>
-              </g>
-          </svg>
-          <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcgc3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcgc3)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></span><span>Модели GigaChat</span></h3><p>2-Pro, 2-Max, 3-Lightning, 3-Ultra — живой каталог, переключение командой /model.</p></div>
-        </div>
-      </div>
-
-      <div class="ink-frame" data-chart>
-        <span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>
-        <div class="ink-card">
-          <svg class="ink-diagram ink-chart" viewBox="0 0 300 176" role="img" aria-label="Сообщения за неделю" data-unit="сообщ."
-            data-x="14.0,59.3,104.7,150.0,195.3,240.7,286.0" data-y="70.8,55.2,62.0,40.5,47.3,25.8,34.6" data-vals="42,58,51,73,66,88,79">
-            <defs>
-              <linearGradient id="inkArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="var(--ink-ink)" stop-opacity=".14"/><stop offset="1" stop-color="var(--ink-ink)" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line x1="14" x2="286" y1="31.5" y2="31.5" stroke="var(--ink-line)"/><line x1="14" x2="286" y1="63.0" y2="63.0" stroke="var(--ink-line)"/><line x1="14" x2="286" y1="94.5" y2="94.5" stroke="var(--ink-line)"/>
-            <path d="M14.0,70.8C36.7,70.8 36.7,55.2 59.3,55.2C82.0,55.2 82.0,62.0 104.7,62.0C127.3,62.0 127.3,40.5 150.0,40.5C172.7,40.5 172.7,47.3 195.3,47.3C218.0,47.3 218.0,25.8 240.7,25.8C263.3,25.8 263.3,34.6 286.0,34.6 L286.0,112 L14.0,112 Z" fill="url(#inkArea)"/>
-            <path d="M14.0,70.8C36.7,70.8 36.7,55.2 59.3,55.2C82.0,55.2 82.0,62.0 104.7,62.0C127.3,62.0 127.3,40.5 150.0,40.5C172.7,40.5 172.7,47.3 195.3,47.3C218.0,47.3 218.0,25.8 240.7,25.8C263.3,25.8 263.3,34.6 286.0,34.6" fill="none" stroke="var(--ink-ink)" stroke-width="1.5" opacity=".85"/>
-            <line x1="14" x2="286" y1="14" y2="14" stroke="var(--ink-line2)" stroke-dasharray="3 4"/>
-            <text x="14" y="10" font-size="9" fill="var(--ink-faint)" font-family="var(--ink-mono)">сообщ./день</text>
-            <text x="286" y="10" text-anchor="end" font-size="9" fill="var(--ink-faint)" font-family="var(--ink-mono)">лимит 100</text>
-            <circle cx="286.0" cy="34.6" r="3.2" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
-            <g class="ink-cursor">
-              <line class="ink-cur-line" x1="286.0" x2="286.0" y1="8" y2="112" stroke="var(--ink-ink)" stroke-opacity=".35"/>
-              <circle class="ink-cur-dot" cx="286.0" cy="34.6" r="3.4" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
-              <g class="ink-cur-label" transform="translate(286.0,22.6)">
-                <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ink-inv)"/>
-                <text x="0" y="-1" text-anchor="middle" font-size="9" fill="var(--ink-inv-ink)" font-family="var(--ink-mono)">79 сообщ.</text>
-              </g>
-            </g>
-          </svg>
-          <div><h3>Дневные лимиты</h3><p>100 сообщений и 150k токенов на участника в сутки.</p></div>
-        </div>
-      </div>
-    </div>
+  <h1>Личный помощник в Telegram<br> на базе <em>GigaChat</em></h1>
+  <p class="sub">GigaFlow выделит задачи из голосового, запишет расходы по фото чека и напомнит, о чём вы договорились на встрече.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7 8-17ZM10 13 21 3"/></svg>Открыть в Telegram</a>
+    <a class="btn" href="#examples">Как это работает<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
   </div>
+</div></section>
+<section id="examples" class="wrap" aria-label="Примеры">
+  <div class="samples">
+    <div class="tabs"><button type="button" aria-controls="mic" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></svg>Голосовое</button>
+<button type="button" aria-controls="receipt" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Чек</button>
+<button type="button" aria-controls="chat" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3ZM8 9h8m-8 4h4"/></svg>Память</button>
 </div>
-</div></section>
+    <div aria-live="polite"><div class="example" id="mic">
+        <div class="source"><p class="recording"><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14v4M7 12v8M12 9v14M17 11v10M22 7v18M27 2v28M32 6v20M37 10v12M42 12v8M47 8v16M52 11v10M57 14v4M62 13v6M67 10v12M72 4v24M77 6v20M82 2v28M87 8v16M92 11v10M97 14v4M102 13v6M107 10v12M112 12v8M117 9v14M122 5v22M127 7v18M132 10v12M137 12v8M142 9v14M147 4v24M152 1v30M157 6v20M162 9v14M167 13v6M172 14v4M177 12v8M182 9v14M187 11v10M192 13v6M197 14v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> 0:06</p><p>«Во вторник позвонить Антону. И ещё 350 рублей на такси».</p></div>
+        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M8 11l4 4 9-11"/></svg>Позвонить Антону во вторник</p><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Такси · 350 ₽</p></div>
+      </div>
+<div class="example" id="receipt" hidden>
+        <div class="source"><p class="file"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg> Фото чека</p><p>Капучино 220 ₽ · Круассан 130 ₽</p></div>
+        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Кофейня · 350 ₽</p></div>
+      </div>
+<div class="example" id="chat" hidden>
+        <div class="source"><p>«Когда Антон обещал прислать макеты?»</p></div>
+        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16"/></svg>Антон обещал прислать два макета к пятнице.</p></div>
+      </div>
+</div>
+  </div>
+</section>
+<section id="features" class="wrap">
+  <h2>Что ещё умеет GigaFlow</h2>
+  <div class="grid"><article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Статьи</h3><p>Пришли ссылку. Бот выделит главные мысли и сохранит ссылку на оригинал.</p></article>
+<article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg>Договоры</h3><p>Загрузи договор. Бот найдёт суммы, сроки оплаты и условия, которые стоит перепроверить.</p></article>
+<article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Расходы</h3><p>Открой мини-приложение и посмотри, сколько потратил за неделю или за 30 дней.</p></article>
+</div>
+</section>
+<section id="faq" class="wrap">
+  <h2>Частые вопросы</h2>
+  <details><summary>Как попробовать бота?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Открой бота в Telegram и нажми «Старт». Отправь /demo и спроси «Что обещал Антон?». Команда /clear скроет пример.</p></details>
+<details><summary>Где посмотреть свои записи?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Отправь /memory для просмотра последних записей. Чтобы отредактировать их или посмотреть расходы, открой мини-приложение командой /app.</p></details>
+<details><summary>Какие данные можно отправлять?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Используй вымышленные данные. Сервисы Сбера обрабатывают сообщения, файлы и связанные записи из памяти. Не отправляй личные документы и реквизиты.</p></details>
 
-<section id="club"><div class="wrap">
-<h2>Один бот — на всю команду</h2><p class="lead">Физлицам GigaChat выдаёт один поток генерации: очередь встроена в провайдер, а каждый пользователь клуба живёт в своём пространстве.</p>
-  <div class="grid g3"><div class="card"><h3>Своя память</h3><p>vault/users/&lt;id&gt;: личный CORE, дневники и карточки. Чужие диалоги не видны.</p></div><div class="card"><h3>Дневные лимиты</h3><p>100 сообщений и 150k токенов на человека в сутки; владелец — без лимитов. Цифры меняются в .env.</p></div><div class="card"><h3>Shell только владельцу</h3><p>Bash-инструмент на реальной ФС — по умолчанию разрешён лишь первому ID из allowlist.</p></div></div>
-</div></section>
-
-<section id="models"><div class="wrap">
-<h2>Каталог GigaChat</h2><p class="lead">Живой список тянется с API; переключение — кнопкой /model в Telegram. Freemium физлиц: 365 млн токенов на 12 месяцев.</p>
-  <table class="tbl"><thead><tr><th>Модель</th><th>Характер</th><th>Контекст</th><th>Вход</th></tr></thead>
-  <tbody><tr><td>GigaChat-3-Lightning</td><td>быстрая, повседневная</td><td>128k</td><td>текст</td></tr><tr><td>GigaChat-2-Pro</td><td>инструкции, код — дефолт</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-2-Max</td><td>сложные творческие задачи</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-3-Ultra</td><td>freemium-флагман</td><td>128k</td><td>текст</td></tr></tbody></table>
-</div></section>
-
-<section id="install"><div class="wrap">
-<h2>Подъём за пять минут</h2><p class="lead">Одна команда на чистом Ubuntu-VPS: инсталлер сам поставит Node 24, сертификат НУЦ Минцифры и systemd-юниты.</p>
-  <ol class="steps"><li><span>Получи ключ на <a class='code-inline' href='https://developers.sber.ru/portal/endpoints/products/free_GPT' target='_blank' rel='noopener'>platform.sber.ru → Настройки API → Получить ключ</a> и токен бота у @BotFather.</span></li><li><span>На чистом Ubuntu-VPS выполни команду справа — инсталлер поставит Node 24, сертификат НУЦ Минцифры и systemd-юниты.</span></li><li><span>Напиши боту в Telegram: он подхватит твой ID, сеет личную память — и Гига отвечает.</span></li></ol>
-  <div class="note mono">…в .env останется: MODEL_PROVIDER=gigachat · GIGACHAT_API_KEY · лимиты клуба · NODE_EXTRA_CA_CERTS</div>
-</div></section>
-
-<section id="security"><div class="wrap">
-<h2>Fail-closed с обеих сторон</h2><p class="lead" style="margin-bottom:0">Незнакомый Telegram-ID дропается до любого вызова модели. Исходящие проходят сканер секретов. Телеметрия апстрима выключена по умолчанию. <a href="./security.md" style="color:var(--cyan)">Как это устроено →</a></p>
-</div></section>
+</section>
 </main>
-
 <footer><div class="wrap">
-  <div class="f-in"><a class="brand" href="../ru/" aria-label="GigaFlow"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm2)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a><a href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a><a href="#install">установка</a><a class="lang" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a></div>
-  <p class="f-note">Учебный проект для портфолио. Не аффилирован со Сбером; GigaChat — товарный знак ПАО Сбербанк. Апстрим: <a href='https://github.com/smixs/iva-agent'>iva-agent</a> (MIT), фреймворк eve.</p>
+  <p>GigaFlow — независимый тестовый проект.</p>
+  <a href="https://github.com/smixs/iva-agent">iva-agent · MIT</a>
+  <a href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
 </div></footer>
-<script>document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",()=>{navigator.clipboard.writeText(b.dataset.copy).then(()=>{b.textContent="copied";setTimeout(()=>b.textContent="copy",1500)})}));
-(function(){
-  var rm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-flow]").forEach(function(card){
-    function side(s, on){
-      card.querySelectorAll(".ink-flow[data-side='" + s + "']").forEach(function(el){ el.classList.toggle("is-on", on); });
-    }
-    var team = card.querySelector(".ink-team"), stack = card.querySelector(".ink-stack");
-    if(team){ team.addEventListener("mouseenter", function(){ side("left", true); }); team.addEventListener("mouseleave", function(){ side("left", false); }); }
-    if(stack){ stack.addEventListener("mouseenter", function(){ side("right", true); }); stack.addEventListener("mouseleave", function(){ side("right", false); }); }
-  });
-  document.querySelectorAll("[data-tools]").forEach(function(card){
-    var tools = Array.prototype.slice.call(card.querySelectorAll(".ink-tool"));
-    if(!tools.length) return;
-    var status = card.querySelector(".ink-status");
-    var idle = card.getAttribute("data-idle") || "";
-    var sync = card.getAttribute("data-status") || "";
-    var cur = 0, timer = null;
-    function act(i){
-      tools.forEach(function(t, k){ t.classList.toggle("is-on", k === i); });
-      if(status) status.textContent = i < 0 ? idle : sync + (tools[i].getAttribute("data-label") || "");
-    }
-    function start(){ if(rm) return; clearInterval(timer); timer = setInterval(function(){ act((cur + 1) % tools.length); }, 1700); }
-    tools.forEach(function(t, i){
-      t.addEventListener("mouseenter", function(){ clearInterval(timer); act(i); });
-      t.addEventListener("mouseleave", function(){ act(-1); start(); });
-    });
-    if(rm){ act(-1); } else { act(0); start(); }
-  });
-  document.querySelectorAll("[data-chart]").forEach(function(card){
-    var svg = card.querySelector(".ink-chart");
-    if(!svg || !svg.dataset.x) return;
-    var xs = svg.dataset.x.split(",").map(Number), ys = svg.dataset.y.split(",").map(Number), vs = svg.dataset.vals.split(",");
-    var line = svg.querySelector(".ink-cur-line"), dot = svg.querySelector(".ink-cur-dot"), label = svg.querySelector(".ink-cur-label");
-    var txt = label && label.querySelector("text");
-    if(!line || !dot || !label) return;
-    function move(e){
-      var r = svg.getBoundingClientRect();
-      var x = ((e.clientX - r.left) / r.width) * 300;
-      var best = 0;
-      for(var i = 1; i < xs.length; i++) if(Math.abs(xs[i] - x) < Math.abs(xs[best] - x)) best = i;
-      line.setAttribute("x1", xs[best]); line.setAttribute("x2", xs[best]);
-      dot.setAttribute("cx", xs[best]); dot.setAttribute("cy", ys[best]);
-      label.setAttribute("transform", "translate(" + Math.min(Math.max(xs[best], 40), 260) + "," + (ys[best] > 34 ? ys[best] - 12 : ys[best] + 22) + ")");
-      if(txt) txt.textContent = vs[best] + " " + (svg.dataset.unit || "");
-    }
-    if(!rm) svg.addEventListener("pointermove", move);
-  });
-})();
-</script>
 </body>
 </html>
