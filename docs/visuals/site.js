@@ -1,5 +1,3 @@
-const main = document.querySelector('main');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = document.querySelector('.sculpture');
 const context = canvas.getContext('2d');
 
@@ -41,36 +39,6 @@ function drawKnot() {
   context.putImageData(pixels, 0, 0);
 }
 drawKnot();
-
-const pointer = { x: 0, y: 0 };
-const glow = document.createElement('div');
-glow.className = 'cursor-glow';
-glow.setAttribute('aria-hidden', 'true');
-main.prepend(glow);
-let frame = 0;
-let lastTime = 0;
-let x = 0;
-let y = 0;
-function glide(time) {
-  const amount = 1 - Math.exp(-Math.min(time - lastTime, 50) / 155);
-  lastTime = time;
-  x += (pointer.x - x) * amount;
-  y += (pointer.y - y) * amount;
-  glow.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
-  frame = Math.hypot(pointer.x - x, pointer.y - y) > .3 ? requestAnimationFrame(glide) : 0;
-}
-main.addEventListener('pointermove', event => {
-  if (event.pointerType === 'touch' || reduced.matches) return;
-  pointer.x = event.clientX;
-  pointer.y = event.clientY;
-  if (!glow.classList.contains('active')) {
-    x = pointer.x;
-    y = pointer.y;
-    glow.classList.add('active');
-  }
-  if (!frame) frame = requestAnimationFrame(glide);
-});
-main.addEventListener('pointerleave', () => glow.classList.remove('active'));
 
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
