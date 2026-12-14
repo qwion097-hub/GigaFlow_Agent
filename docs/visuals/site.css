@@ -67,7 +67,7 @@ h2{letter-spacing:-.045em;font-weight:700}
  .card.enter,#features .card:hover svg{animation:none}
  #features .card,#features .card::after{transition:none}
  #features .card:hover{transform:none}
- 
+
 }
 @media(min-width:761px){.sculpture{width:42%;right:1%}}
 @media(min-width:761px) and (max-width:950px){.hero-in{padding-block:44px}.cta .btn{font-size:14px;padding:12px}}
@@ -147,7 +147,7 @@ h2{letter-spacing:-.045em;font-weight:700}
 }
 #features summary::-webkit-details-marker { display: none; }
 #features summary::after { content: '+'; font-size: 19px; }
-#features details[open] summary::after { content: '−'; }
+#features details[open] summary::after { content: 'в€’'; }
 #features details p {
   margin: 12px 0 0;
   padding-left: 14px;
