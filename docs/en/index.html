@@ -152,6 +152,16 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 .f-in .brand{font-size:16px}
 .f-note{margin-top:22px;font-family:var(--mono);font-size:15px;line-height:1.7}
 .f-note a{color:var(--muted)}
+.installer{margin-top:24px;font-size:18px}
+.installer summary{cursor:pointer;color:var(--muted)}
+.installer summary:hover{color:var(--text)}
+.installer .term{margin-top:16px}
+.installer pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.hero-in{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){
+  .hero-in{padding:60px 20px}
+  .cta .btn{width:100%;justify-content:center;font-size:17px;padding:14px 12px}
+}
 </style>
 </head>
 <body>
@@ -164,8 +174,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 <section class="hero"><div class="wrap hero-in">
   <h1>Your Telegram assistant<br>powered by <em>GigaChat</em></h1>
   <p class="sub">Send the bot a voice note, photo or post. GigaFlow saves it as a note you can open in Obsidian. Later, ask what you agreed on and who’s responsible.</p>
-  <div class="cta"><a class="btn primary" href="#install">Install GigaFlow</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a></div>
-  <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash">copy</button></div><pre><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash</pre></div>
+  <div class="cta"><a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.8 20c-.2 1.1-.9 1.3-1.8.7l-6.2-4.6c-.9-.6-.6-1.1.1-1.8l6.6-6c.5-.5.2-.8-.4-.4L8 13.6c-.6.4-1.2.5-2 .2l-4.1-1.3c-1.1-.4-1.1-1 .3-1.6L20 3.5q2.1-.9 1.9.6"/></svg>Open in Telegram</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Source on GitHub</a></div>
 </div></section>
 
 <section id="features"><div class="wrap">
@@ -450,6 +459,9 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 <section id="install"><div class="wrap">
 <h2>Install on Ubuntu</h2><p class="lead">You’ll need an Ubuntu server, a GigaChat key and a Telegram bot token.</p>
   <ol class="steps"><li><span>Get the key at <a class='code-inline' href='https://developers.sber.ru/portal/endpoints/products/free_GPT' target='_blank' rel='noopener'>platform.sber.ru → GigaChat → Get key</a> and a bot token from @BotFather.</span></li><li><span>Run the command in your server terminal. The installer sets up Node.js, the certificate and automatic startup.</span></li><li><span>Message the bot in Telegram to create your profile.</span></li></ol>
+  <details class="installer"><summary>Show installation command</summary>
+  <div class="term"><div class="term-bar"><i></i><i></i><i></i><span>bash</span><button class="copy" data-copy="curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash">copy</button></div><pre><span class="p">$</span> curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash</pre></div>
+  </details>
   <div class="note mono">The .env file contains model settings, your GigaChat key and club limits.</div>
 </div></section>
 
