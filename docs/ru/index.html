@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Гига (GigaFlow) — личный ИИ-ассистент в Telegram на GigaChat</title>
-<meta name="description" content="Отправь боту голосовое, фото или пост. GigaFlow сохранит заметку в Obsidian. Позже спроси в чате, о чём вы договорились и кто за что отвечает.">
+<title>GigaFlow · ИИ-помощник в Telegram</title>
+<meta name="description" content="GigaFlow прочитает статью по ссылке и пришлёт конспект. Из голосового составит список задач, а в договоре найдёт сроки и штрафы.">
 <meta property="og:title" content="GigaFlow">
-<meta property="og:description" content="Отправь боту голосовое, фото или пост. GigaFlow сохранит заметку в Obsidian. Позже спроси в чате, о чём вы договорились и кто за что отвечает.">
+<meta property="og:description" content="GigaFlow прочитает статью по ссылке и пришлёт конспект. Из голосового составит список задач, а в договоре найдёт сроки и штрафы.">
 <meta property="og:image" content="https://timurthenix-glitch.github.io/GigaFlow_Agent/brand/og-dark.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -221,15 +221,17 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 <main>
 <section class="hero"><div class="wrap hero-in">
   <canvas class="sculpture" width="1000" height="1000" aria-hidden="true"></canvas>
-  <h1>Личный помощник<br>в Telegram</h1>
-  <p class="sub">GigaFlow на базе GigaChat расшифрует голосовое, сохранит заметку и напомнит о встрече.</p>
+  <h1>ИИ-помощник<br>в Telegram</h1>
+  <p class="sub">GigaFlow прочитает статью по ссылке и пришлёт конспект. Из голосового составит список задач, а в договоре найдёт сроки и штрафы.</p>
   <div class="cta"><a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.8 20c-.2 1.1-.9 1.3-1.8.7l-6.2-4.6c-.9-.6-.6-1.1.1-1.8l6.6-6c.5-.5.2-.8-.4-.4L8 13.6c-.6.4-1.2.5-2 .2l-4.1-1.3c-1.1-.4-1.1-1 .3-1.6L20 3.5q2.1-.9 1.9.6"/></svg>Открыть в Telegram</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Код на GitHub</a></div>
 </div></section>
 
 <section id="features"><div class="wrap">
-<h2>Возможности GigaFlow</h2><p class="lead">В чате можно поставить задачу, найти старую запись или попросить напомнить о встрече.</p>
-  <div class="grid g3"><div class="card"><span class="ic"><svg aria-hidden="true"
-  class="lucide lucide-notebook"
+<h2>Что умеет GigaFlow</h2><p class="lead">В чате можно поставить задачу, найти старую запись или попросить напомнить о встрече.</p>
+  <div class="grid g3">
+    <div class="card">
+      <span class="ic"><svg aria-hidden="true"
+  class="lucide lucide-globe"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
   height="24"
@@ -240,14 +242,19 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
   stroke-linecap="round"
   stroke-linejoin="round"
 >
-  <path d="M2 6h4" />
-  <path d="M2 10h4" />
-  <path d="M2 14h4" />
-  <path d="M2 18h4" />
-  <rect width="16" height="20" x="4" y="2" rx="2" />
-  <path d="M16 2v20" />
-</svg>
-</span><h3>Заметки в Obsidian</h3><p>Открой переписку за день или посмотри короткую сводку.</p></div><div class="card"><span class="ic"><svg aria-hidden="true"
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+</svg></span>
+      <h3>Статьи и сайты</h3>
+      <p>Пришли ссылку на открытую статью. Бот прочитает её и соберёт главное в карточку со ссылкой на источник.</p>
+      <details>
+        <summary>Пример</summary>
+        <p>Ссылка на статью об интервью с клиентами → тезисы, теги и идеи для твоего проекта.</p>
+      </details>
+    </div>
+    <div class="card">
+      <span class="ic"><svg aria-hidden="true"
   class="lucide lucide-audio-lines"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -265,8 +272,93 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
   <path d="M14 8v7" />
   <path d="M18 5v13" />
   <path d="M22 10v3" />
-</svg>
-</span><h3>Голосовые и фото</h3><p>GigaChat расшифрует запись и ответит на вопросы по фотографии.</p></div><div class="card"><span class="ic"><svg aria-hidden="true"
+</svg></span>
+      <h3>Голосовые и задачи</h3>
+      <p>Надиктуй итоги встречи. Бот расшифрует запись и предложит задачи для подтверждения.</p>
+      <details>
+        <summary>Пример</summary>
+        <p>«Во вторник позвонить Антону, в пятницу проверить макеты» → две задачи со сроками.</p>
+      </details>
+    </div>
+    <div class="card">
+      <span class="ic"><svg aria-hidden="true"
+  class="lucide lucide-file-text"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" />
+</svg></span>
+      <h3>Договоры</h3>
+      <p>Отправь PDF или DOCX. Бот найдёт суммы, сроки оплаты и условия, которые стоит перепроверить.</p>
+      <details>
+        <summary>Пример</summary>
+        <p>Договор с автопродлением → пункт о продлении и дата следующего платежа, если она указана.</p>
+      </details>
+    </div>
+    <div class="card">
+      <span class="ic"><svg aria-hidden="true"
+  class="lucide lucide-receipt"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 17V7" />
+  <path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8" />
+  <path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z" />
+</svg></span>
+      <h3>Чеки и расходы</h3>
+      <p>Сфотографируй чек и подтверди сумму. В мини-приложении можно сравнить расходы по дням.</p>
+      <details>
+        <summary>Пример</summary>
+        <p>Кофе за 220 ₽ и круассан за 130 ₽ → расход 350 ₽.</p>
+      </details>
+    </div>
+    <div class="card">
+      <span class="ic"><svg aria-hidden="true"
+  class="lucide lucide-notebook"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M2 6h4" />
+  <path d="M2 10h4" />
+  <path d="M2 14h4" />
+  <path d="M2 18h4" />
+  <rect width="16" height="20" x="4" y="2" rx="2" />
+  <path d="M16 2v20" />
+</svg></span>
+      <h3>Поиск по памяти</h3>
+      <p>Задай вопрос о прошлой встрече. Бот найдёт ответ в сохранённых записях.</p>
+      <details>
+        <summary>Пример</summary>
+        <p>«Когда Антон обещал макеты?» → «Два варианта к пятнице».</p>
+      </details>
+    </div>
+    <div class="card">
+      <span class="ic"><svg aria-hidden="true"
   class="lucide lucide-users-round"
   xmlns="http://www.w3.org/2000/svg"
   width="24"
@@ -281,62 +373,17 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
   <path d="M18 21a8 8 0 0 0-16 0" />
   <circle cx="10" cy="8" r="5" />
   <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
-</svg>
-</span><h3>Общий бот</h3><p>Пригласи друзей или коллег. У каждого будет своя история переписки.</p></div><div class="card"><span class="ic"><svg aria-hidden="true"
-  class="lucide lucide-images"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.6"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" />
-  <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" />
-  <circle cx="13" cy="7" r="1" fill="currentColor" />
-  <rect x="8" y="2" width="14" height="14" rx="2" />
-</svg>
-</span><h3>Изображения</h3><p>Опиши, что нарисовать. Бот пришлёт картинку в чат.</p></div><div class="card"><span class="ic"><svg aria-hidden="true"
-  class="lucide lucide-alarm-clock"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.6"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <circle cx="12" cy="13" r="8" />
-  <path d="M12 9v4l2 2" />
-  <path d="M5 3 2 6" />
-  <path d="m22 6-3-3" />
-  <path d="M6.38 18.7 4 21" />
-  <path d="M17.64 18.67 20 21" />
-</svg>
-</span><h3>Напоминания</h3><p>Укажи, о чём и когда напомнить. Для регулярных дел задай повтор.</p></div><div class="card"><span class="ic"><svg aria-hidden="true"
-  class="lucide lucide-server"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="1.6"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <rect width="20" height="8" x="2" y="2" rx="2" ry="2" />
-  <rect width="20" height="8" x="2" y="14" rx="2" ry="2" />
-  <line x1="6" x2="6.01" y1="6" y2="6" />
-  <line x1="6" x2="6.01" y1="18" y2="18" />
-</svg>
-</span><h3>Свой сервер</h3><p>Ты выбираешь, где хранить записи и кому разрешить доступ к боту.</p></div></div>
-</div></section>
+</svg></span>
+      <h3>Итоги переписки</h3>
+      <p>В групповом чате отправь /recap. Бот соберёт темы обсуждения, решения и открытые вопросы.</p>
+      <details>
+        <summary>Пример</summary>
+        <p>Обсуждение запуска → когда стартуем, кто готовит макет и что осталось согласовать.</p>
+      </details>
+    </div>
+  </div>
+</div>
+</section>
 
 <section id="memory"><div class="wrap">
 <h2>Как устроена память</h2><p class="lead">В переписке остаются подробности, а в сводках можно быстро найти главное за неделю, месяц или год.</p>
