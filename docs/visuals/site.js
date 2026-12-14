@@ -89,3 +89,26 @@ for (const button of scenarios) {
     }
   });
 }
+
+const navigation = document.querySelector('.nav-links');
+const menuToggle = navigation.querySelector('.menu-toggle');
+const menuOpen = () => menuToggle.getAttribute('aria-expanded') === 'true';
+function closeMenu() {
+  menuToggle.setAttribute('aria-expanded', 'false');
+}
+menuToggle.addEventListener('click', () => {
+  menuToggle.setAttribute('aria-expanded', String(!menuOpen()));
+});
+document.addEventListener('click', event => {
+  if (!menuToggle.contains(event.target)) closeMenu();
+});
+navigation.addEventListener('focusout', event => {
+  if (!navigation.contains(event.relatedTarget)) closeMenu();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menuOpen()) {
+    closeMenu();
+    menuToggle.focus();
+  }
+});
+matchMedia('(max-width: 1080px)').addEventListener('change', closeMenu);

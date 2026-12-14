@@ -134,7 +134,7 @@ h2{letter-spacing:-.045em;font-weight:700}
 }
 #features summary::-webkit-details-marker { display: none; }
 #features summary::after { content: '+'; font-size: 19px; }
-#features details[open] summary::after { content: 'Р Р†РІвЂљВ¬РІР‚в„ў'; }
+#features details[open] summary::after { content: 'Р В Р вЂ Р Р†РІР‚С™Р’В¬Р Р†Р вЂљРІвЂћСћ'; }
 #features details p {
   margin: 12px 0 0;
   padding-left: 14px;
@@ -403,4 +403,96 @@ footer,.f-note { color: var(--muted); }
   #features .card, #club .card { padding-block: 22px; }
   #features .card > p { max-width: none; }
   .links { padding-bottom: 5px; }
+}
+
+.menu-toggle { display: none; }
+@media (max-width: 1080px) {
+  .nav { z-index: 10; }
+  .nav-in { min-height: 64px; height: auto; padding-block: 8px; gap: 6px; }
+  .nav-links { gap: 2px; }
+  .nav-links .keep, .menu-toggle {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-content: center;
+  }
+  .menu-toggle {
+    order: 1;
+    background: transparent;
+    color: inherit;
+    border: 0;
+    gap: 6px;
+    cursor: pointer;
+    margin-right: -10px;
+  }
+  .menu-toggle span { width: 22px; height: 2px; background: currentColor; }
+  .menu-toggle[aria-expanded=true] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-toggle[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav-links .links {
+    display: none;
+    inset: 100% 0 auto;
+    padding: 6px var(--gutter) 18px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 22px 30px #0008;
+    max-height: calc(100dvh - 64px);
+    overflow: auto;
+  }
+  .menu-toggle[aria-expanded=true] + .links { display: block; }
+  .nav-links .links a:not(.keep) {
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+    font-size: 17px;
+    color: var(--text);
+  }
+  section, #features { scroll-margin-top: 16px; }
+}
+@media (max-width: 760px) {
+  :root { --gutter: clamp(16px, 5vw, 28px); }
+  .hero-in { padding-block: 22px 16px; gap: 26px; }
+  .intro h1 { font-size: clamp(36px, 11.2vw, 54px); }
+  .intro .sub { font-size: 16px; line-height: 1.45; margin: 16px auto 21px; text-wrap: pretty; }
+  .intro .cta { gap: 9px; flex-wrap: nowrap; }
+  .intro .cta .btn { padding: 12px 11px; font-size: 13px; white-space: nowrap; }
+  .phone { width: min(100%, 316px); border-radius: 39px; padding: 6px; }
+  .statusbar { padding-block: 6px 2px; border-radius: 32px 32px 0 0; }
+  .profile { padding-block: 6px 8px; }
+  .conversation { min-height: 0; padding: 10px; }
+  .conversation > span { margin-bottom: 8px; }
+  .thread p { padding: 8px 11px; margin-bottom: 7px; }
+  .thread p:last-child { margin-bottom: 0; }
+  .scenarios { padding: 6px 7px 20px; border-radius: 0 0 32px 32px; }
+  .scenarios button { min-height: 44px; }
+  .showcase .sculpture { width: 135%; max-width: 445px; }
+  h2 { font-size: clamp(26px,7vw,32px); margin-bottom: 14px; }
+  #features .g3 { margin-top: 18px; }
+  #features .card { display: grid; grid-template-columns: 27px 1fr; gap: 9px 13px; }
+  #features .ic { margin: 0; height: 26px; }
+  #features .ic svg { width: 23px; height: 23px; }
+  #features h3 { margin: 0; align-self: center; }
+  #features .card > p, #features details { grid-column: 2; margin: 0; }
+  #features .card h3, #club .card h3 { font-size: 19px; }
+  #features summary, .installer summary { min-height: 44px; }
+  .card p, .row p, .steps li, .lead { font-size: 16px; }
+  .lead { margin-bottom: 22px; }
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; }
+  .tbl { border: 0; border-radius: 0; }
+  .tbl thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .tbl tr { border-top: 1px solid var(--border); padding: 16px 0; }
+  .tbl td { border: 0; padding: 2px 0; }
+  .tbl td:first-child { font: 500 17px Geologica, sans-serif; }
+  .tbl td:nth-child(2) { margin-bottom: 7px; }
+  .tbl td:nth-child(n+3) { display: flex; justify-content: space-between; gap: 10px; text-align: right; color: var(--text); }
+  .tbl td:nth-child(n+3)::before { content: attr(data-label); color: var(--muted); }
+  #install li { gap: 12px; align-items: flex-start; padding: 18px 0; }
+  #install li::before { width: 34px; height: 34px; font-size: 13px; }
+  .note { padding: 16px; }
+  .f-in { gap: 12px 20px; }
+}
+@media (max-width: 380px) {
+  .intro .cta .btn { padding-inline: 10px; font-size: 13px; }
+  .intro .cta .btn:not(.primary) { font-size: 0; gap: 0; width: 48px; }
+  .intro .cta .primary { flex: 1; }
+  .nav-in .brand { font-size: 13px; }
+  .nav-links { gap: 0; }
 }
