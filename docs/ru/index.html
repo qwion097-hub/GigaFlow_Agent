@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GigaFlow · ИИ-помощник в Telegram</title>
-<meta name="description" content="Пришли GigaFlow ссылку, голосовое или договор. Бот сделает конспект статьи, запишет задачи или найдёт сроки и штрафы.">
+<meta name="description" content="GigaFlow на базе GigaChat прочитает статью по ссылке, составит список задач из голосового и найдёт в договоре сроки и штрафы.">
 <meta property="og:title" content="GigaFlow">
-<meta property="og:description" content="Пришли GigaFlow ссылку, голосовое или договор. Бот сделает конспект статьи, запишет задачи или найдёт сроки и штрафы.">
+<meta property="og:description" content="GigaFlow на базе GigaChat прочитает статью по ссылке, составит список задач из голосового и найдёт в договоре сроки и штрафы.">
 <meta property="og:image" content="https://timurthenix-glitch.github.io/GigaFlow_Agent/brand/og-dark.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>:root{
-  color-scheme:light;
+  color-scheme:dark;
   --bg:#09090b;--card:#101013;--card2:#141418;
   --border:rgba(255,255,255,.08);--border2:rgba(255,255,255,.14);
   --text:#ececee;--muted:#9d9da8;--faint:#63636e;
@@ -221,8 +221,8 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 <main>
 <section class="hero"><div class="wrap hero-in">
   <div class="intro">
-  <h1>Личный ИИ-помощник<br>в Telegram</h1>
-  <p class="sub">Пришли GigaFlow ссылку, голосовое или договор. Бот сделает конспект статьи, запишет задачи или найдёт сроки и штрафы.</p>
+  <h1>Личный ИИ‑помощник<br>в Telegram</h1>
+  <p class="sub">GigaFlow на базе GigaChat прочитает статью по ссылке, составит список задач из голосового и найдёт в договоре сроки и штрафы.</p>
   <div class="cta"><a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.8 20c-.2 1.1-.9 1.3-1.8.7l-6.2-4.6c-.9-.6-.6-1.1.1-1.8l6.6-6c.5-.5.2-.8-.4-.4L8 13.6c-.6.4-1.2.5-2 .2l-4.1-1.3c-1.1-.4-1.1-1 .3-1.6L20 3.5q2.1-.9 1.9.6"/></svg>Открыть в Telegram</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Код на GitHub</a></div>
   </div>
   <div class="showcase" role="group" aria-label="Примеры переписки">
@@ -409,7 +409,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
   <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
 </svg></span>
       <h3>Итоги переписки</h3>
-      <p>В групповом чате отправь /recap. Бот соберёт темы обсуждения, решения и открытые вопросы.</p>
+      <p>После включения сводок администратором отправь /recap 20. Бот соберёт темы обсуждения, решения и открытые вопросы.</p>
       <details>
         <summary>Пример</summary>
         <p>Обсуждение запуска → когда стартуем, кто готовит макет и что осталось согласовать.</p>
@@ -425,7 +425,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 </div></section>
 
 <section id="how"><div class="wrap">
-<h2>Как работает бот</h2><p class="lead">GigaFlow получает сообщения из Telegram и хранит заметки и напоминания на твоём сервере. Домен для этого не нужен.</p>
+<h2>Как работает бот на своём сервере</h2><p class="lead">Схема показывает, как серверная версия распределяет сообщения между участниками и хранит записи.</p>
   <div class="ink">
   <div class="ink-sec">
     <div class="ink-bento">
@@ -435,7 +435,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
           <svg class="ink-diagram" viewBox="20 12 592 182" role="img" aria-label="Клуб в Telegram">
             <defs>
               <radialGradient id="inkGlow" cx="320" cy="103" r="200" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#dcebd2"/><stop offset="1" stop-color="#dcebd2" stop-opacity="0"/>
+                <stop offset="0" stop-color="#1d252f"/><stop offset="1" stop-color="#1d252f" stop-opacity="0"/>
               </radialGradient>
             </defs>
             <rect x="20" y="12" width="592" height="182" fill="url(#inkGlow)"/>
@@ -644,7 +644,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
                 <text class="ink-tool-label" x="234" y="154" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">3-Ultra</text>
               </g>
           </svg>
-          <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcgc3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcgc3)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></span><span>Модели GigaChat</span></h3><p>Команда /model открывает список доступных моделей.</p></div>
+          <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcgc3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcgc3)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></span><span>Модели GigaChat</span></h3><p>Варианты моделей для своей установки.</p></div>
         </div>
       </div>
 
@@ -674,7 +674,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
               </g>
             </g>
           </svg>
-          <div><h3>Дневные лимиты</h3><p>По умолчанию у каждого участника 100 сообщений в день.</p></div>
+          <div><h3>Дневные лимиты</h3><p>В этом примере участник может отправить до 100 сообщений в день.</p></div>
         </div>
       </div>
     </div>
@@ -688,7 +688,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 </div></section>
 
 <section id="models"><div class="wrap">
-<h2>Модели GigaChat</h2><p class="lead">Чтобы сменить модель, отправь /model в Telegram и выбери одну из доступных.</p>
+<h2>Модели GigaChat</h2><p class="lead">Для своей установки выбери модель под задачу. Доступные варианты зависят от ключа GigaChat.</p>
   <div class="table-scroll" tabindex="0"><table class="tbl"><thead><tr><th>Модель</th><th>Для чего подходит</th><th>Контекст</th><th>Форматы</th></tr></thead>
   <tbody><tr><td>GigaChat-3-Lightning</td><td>короткие вопросы</td><td>128k</td><td>текст</td></tr><tr><td>GigaChat-2-Pro</td><td>инструкции и код</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-2-Max</td><td>творческие задачи</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-3-Ultra</td><td>работа с текстом</td><td>128k</td><td>текст</td></tr></tbody></table></div>
 </div></section>
@@ -703,7 +703,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 </div></section>
 
 <section id="security"><div class="wrap">
-<h2>Доступ к боту</h2><p class="lead" style="margin-bottom:0">Бот принимает запросы только от пользователей из списка доступа и проверяет ответы на наличие ключей и паролей. <a href="./security.md" style="color:var(--cyan)">Подробнее →</a></p>
+<h2>Данные в тестовом боте</h2><p class="lead">Сервисы Сбера обрабатывают сообщения, файлы и связанные заметки. Для проверки используй вымышленные данные. Команда /demo откроет пример профиля.</p>
 </div></section>
 </main>
 
