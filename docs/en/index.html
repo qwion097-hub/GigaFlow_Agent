@@ -40,11 +40,12 @@ a{color:inherit;text-decoration:none}
 .lang:hover{color:var(--text)}
 /* hero */
 .hero{position:relative;overflow:hidden;padding:0}
+#features h2{line-height:1.2}
 #features{padding-top:0;scroll-margin-top:88px}
 .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:660px;background:
  radial-gradient(740px 330px at 70% 0%,rgba(106,92,255,.13),transparent 65%),
  radial-gradient(660px 310px at 25% 10%,rgba(33,160,56,.10),transparent 60%);pointer-events:none}
-.hero-in{position:relative;padding:124px 28px 84px;display:grid;gap:27px}
+.hero-in{position:relative;padding:88px 28px 40px;display:grid;gap:27px}
 h1{font-size:clamp(42px,4.7vw,58px);line-height:1.1;font-weight:600;letter-spacing:-.02em;max-width:1090px}
 h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .sub{color:var(--muted);max-width:840px;font-size:23.5px}
@@ -62,7 +63,7 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .copy{margin-left:12px;border:1px solid var(--border2);background:none;color:var(--muted);border-radius:8px;padding:5px 12px;font-family:var(--mono);font-size:14px;cursor:pointer}
 .copy:hover{color:var(--text)}
 /* sections */
-section{padding:112px 0}
+section{padding:44px 0;scroll-margin-top:74px}
 h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margin-bottom:17px}
 .lead{color:var(--muted);max-width:880px;margin-bottom:52px;font-size:22.5px}
 /* cards */
@@ -160,7 +161,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 .installer pre{white-space:pre-wrap;overflow-wrap:anywhere}
 .hero-in{grid-template-columns:minmax(0,1fr)}
 @media(max-width:600px){
-  .hero-in{padding:60px 20px}
+  .hero-in{padding:48px 20px 32px}
   .cta .btn{width:100%;justify-content:center;font-size:17px;padding:14px 12px}
 }
 </style>
