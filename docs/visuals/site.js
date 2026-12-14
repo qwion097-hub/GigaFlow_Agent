@@ -52,3 +52,13 @@ document.querySelectorAll('#features .card, #install li, #club .card').forEach(c
   card.style.setProperty('--delay', (index % 3) * 165 + 'ms');
   reveal.observe(card);
 });
+const scenarios = document.querySelectorAll('.scenarios button');
+for (const button of scenarios) {
+  button.addEventListener('click', () => {
+    for (const option of scenarios) {
+      const active = option === button;
+      option.setAttribute('aria-pressed', String(active));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+    }
+  });
+}
