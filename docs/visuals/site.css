@@ -21,19 +21,18 @@ h1{font:600 clamp(48px,5.65vw,78px)/1.04 Oswald,sans-serif;letter-spacing:-.04em
 h2{letter-spacing:-.045em;font-weight:700}
 #features .lead{display:none}
 #features .g3{margin-top:26px;gap:16px}
-#features .card{background:linear-gradient(125deg,#242a33aa,#161a21aa);border-color:#ffffff20;position:relative;overflow:hidden;padding:26px;transition:transform .35s,border-color .35s}
+#features .card{background:linear-gradient(125deg,#242a33aa,#161a21aa);border-color:#ffffff20;position:relative;overflow:hidden;padding:26px;transition:transform .85s,border-color .85s}
 #features .ic{height:36px;margin-bottom:22px}
 #features .ic svg{stroke:#e2ebf3;width:32px;height:32px}
 #features h3{font-weight:700;letter-spacing:-.025em}
-#features .card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#dbeaff17,transparent 70%);transform:translateX(-110%);transition:transform .7s}
+#features .card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#dbeaff17,transparent 70%);transform:translateX(-110%);transition:transform 1.55s}
 #features .card:hover::after{transform:translateX(110%)}
 #features .card:hover{transform:translateY(-5px);border-color:#b6c9e675}
-#features .card:hover svg{animation:draw .7s ease-out}
+#features .card:hover svg{animation:draw 1.6s ease-out}
 @keyframes draw{from{stroke-dasharray:0 100}to{stroke-dasharray:100 100}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.card.enter{animation:rise .55s ease-out backwards;animation-delay:var(--delay)}
+.card.enter,.steps li.enter{animation:rise 1.15s ease-out backwards;animation-delay:var(--delay)}
 main{position:relative;isolation:isolate}
-main::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(460px at var(--x,50%) var(--y,50%),#658ec356,transparent 100%);opacity:var(--lit,0);transition:opacity .35s}
 @media(max-width:1080px){
  .nav-in{height:auto;min-height:96px;padding-block:12px 46px;position:relative}
  .links{position:absolute;bottom:8px;left:20px;right:20px;overflow-x:auto;white-space:nowrap;gap:20px;scrollbar-width:none}
@@ -61,3 +60,78 @@ main::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 }
 @media(min-width:761px){.sculpture{width:42%;right:1%}}
 @media(min-width:761px) and (max-width:950px){.hero-in{padding-block:44px}.cta .btn{font-size:14px;padding:12px}}
+
+/* Cool studio lighting */
+:root { --green: #bbcfe7; }
+.sculpture { animation: drift 14s ease-in-out infinite alternate; }
+@keyframes drift {
+  from { rotate: -4deg; }
+  to { rotate: 5deg; }
+}
+.cursor-glow {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: clamp(650px, 85vw, 1300px);
+  aspect-ratio: 1.3;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 41% 42% at 43% 53%, #769fcb45, transparent),
+    radial-gradient(ellipse 34% 48% at 62% 44%, #787cb831, transparent);
+  transition: opacity .8s;
+}
+.cursor-glow.active { opacity: 1; }
+
+#how .ink {
+  --ink-card: #151b23;
+  --ink-raise: #1d2530;
+  --ink-paper: #121820;
+  --ink-muted: #b6c1cf;
+  --ink-faint: #99a8bc;
+  --ink-line: #354150;
+  --ink-line2: #586a80;
+  --ink-soft: #c8d7e9;
+  --ink-ink: #edf5ff;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+.ink-c { display: none; }
+.ink-bento { gap: 20px; }
+.ink-card { position: relative; }
+.ink-card h3 { margin: 0 0 6px; line-height: 1.4; }
+.ink-wide-copy { gap: 20px; }
+.ink-status { position: absolute; top: 22px; left: 22px; }
+.ink-dash { animation-duration: 3.8s; }
+.ink-presence { animation-duration: 4.6s; }
+.ink-frame:not(.ink-wide) .ink-card > div:last-child { flex: 1; }
+@media(min-width:761px) and (max-width:1080px) {
+  #club .card:last-child { grid-column: 1/-1; text-align: center; padding: 30px; }
+  #club .card:last-child p { max-width: 620px; margin: auto; }
+}
+#club h3 { margin-top: 0; }
+#install .steps { max-width: none; gap: 0; }
+#install li { align-items: center; padding: 24px 0; transition: color .7s; }
+#install li:hover { color: #f4f8ff; }
+#install li::before {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #849bb759;
+  padding: 0;
+  color: #d5e6fa;
+  background: #a4cafd0b;
+  transition: background .8s, box-shadow .8s;
+}
+#install li:hover::before { background: #a4cafd24; box-shadow: 0 0 28px #96c3ff24; }
+.installer summary { color: #d1def0; }
+.installer[open] .term { animation: rise .85s ease-out; }
+@media(prefers-reduced-motion:reduce) {
+  .cursor-glow { display: none; }
+  .sculpture, .steps li.enter, .installer[open] .term { animation: none; }
+  #install li, #install li::before { transition: none; }
+}

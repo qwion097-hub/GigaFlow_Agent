@@ -2,70 +2,75 @@ const main = document.querySelector('main');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = document.querySelector('.sculpture');
 const context = canvas.getContext('2d');
-const { sin, cos, PI } = Math;
 
-// Project a trefoil onto the canvas, sorting its cross sections by depth.
-const rings = [];
-for (let i = 0; i < 480; i++) {
-  const angle = i * PI / 240;
-  const radius = 243 + 110 * cos(3 * angle);
-  rings.push({
-    x: 500 + radius * cos(2 * angle - 0.32),
-    y: 500 + radius * sin(2 * angle - 0.32),
-    z: sin(3 * angle),
-    angle
-  });
-}
-rings.sort((a, b) => a.z - b.z);
-
-function render(phase) {
-  context.clearRect(0, 0, 1000, 1000);
-  for (const { x, y, z, angle } of rings) {
-    const radius = 90 + 13 * z;
-    const shift = 0.55 * sin(angle * 5 + phase);
-    const sheen = context.createLinearGradient(x - radius, y - shift * radius, x + radius, y + shift * radius);
-    sheen.addColorStop(0, '#657180');
-    sheen.addColorStop(0.12, '#161b25');
-    sheen.addColorStop(0.28 + shift * 0.16, '#9caab8');
-    sheen.addColorStop(0.43 + shift * 0.19, '#fbfdff');
-    sheen.addColorStop(0.6, '#6f7a89');
-    sheen.addColorStop(0.78, '#10141e');
-    sheen.addColorStop(1, '#b9d0e4');
-    context.beginPath();
-    context.arc(x, y, radius, 0, 2 * PI);
-    context.fillStyle = sheen;
-    context.fill();
-    context.fillStyle = 'rgba(5,10,19,' + (1 - z) * 0.26 + ')';
-    context.fill();
-    context.strokeStyle = '#ffffff50';
-    context.lineWidth = 1.5;
-    context.stroke();
+// Sweep a sphere along the knot. The nearest surface at each pixel determines
+// both the overlap and the normal used to reflect the studio lights.
+function drawKnot() {
+  const size = canvas.width;
+  const depth = new Float32Array(size * size);
+  const radius = 77;
+  for (let i = 0; i < 1100; i++) {
+    const a = i * Math.PI * 2 / 1100;
+    const distance = 238 + 104 * Math.cos(3 * a);
+    const cx = 475 + distance * Math.cos(2 * a - .32);
+    const cy = 520 + distance * Math.sin(2 * a - .32);
+    const cz = 245 + 128 * Math.sin(3 * a);
+    for (let y = Math.ceil(cy - radius); y <= cy + radius; y++) {
+      const span = radius ** 2 - (y - cy) ** 2;
+      const half = Math.sqrt(span);
+      for (let x = Math.ceil(cx - half); x <= cx + half; x++) {
+        const index = y * size + x;
+        const z = cz + Math.sqrt(span - (x - cx) ** 2);
+        if (z > depth[index]) depth[index] = z;
+      }
+    }
   }
-}
-
-let timer;
-let visible = false;
-function updateMotion() {
-  clearInterval(timer);
-  if (visible && !reduced.matches && !document.hidden) {
-    timer = setInterval(() => render(performance.now() / 1900), 65);
+  const pixels = context.createImageData(size, size);
+  for (let i = 0; i < depth.length; i++) {
+    if (!depth[i]) continue;
+    const dx = (depth[i - 2] - depth[i + 2]) / 4;
+    const dy = (depth[i - 2 * size] - depth[i + 2 * size]) / 4;
+    const nz = 1 / Math.sqrt(1 + dx * dx + dy * dy);
+    const reflection = 2 * nz * nz * (.42 * dx + .83 * dy + .34) - .34;
+    const highlight = Math.exp(-(((reflection + .48) / .32) ** 2));
+    const strip = Math.exp(-(((reflection - .55) / .14) ** 2));
+    const rim = Math.pow(1 - nz, 2);
+    const light = (35 + 210 * highlight + 162 * strip + 140 * rim) * (.49 + depth[i] / 720);
+    pixels.data.set([light * .94, light, light * 1.07 + 5, 255], i * 4);
   }
+  context.putImageData(pixels, 0, 0);
 }
-render(0);
-new IntersectionObserver(([entry]) => {
-  visible = entry.isIntersecting;
-  updateMotion();
-}).observe(canvas);
-document.addEventListener('visibilitychange', updateMotion);
-reduced.addEventListener('change', updateMotion);
+drawKnot();
 
+const pointer = { x: 0, y: 0 };
+const glow = document.createElement('div');
+glow.className = 'cursor-glow';
+glow.setAttribute('aria-hidden', 'true');
+main.prepend(glow);
+let frame = 0;
+let lastTime = 0;
+let x = 0;
+let y = 0;
+function glide(time) {
+  const amount = 1 - Math.exp(-Math.min(time - lastTime, 50) / 155);
+  lastTime = time;
+  x += (pointer.x - x) * amount;
+  y += (pointer.y - y) * amount;
+  glow.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+  frame = Math.hypot(pointer.x - x, pointer.y - y) > .3 ? requestAnimationFrame(glide) : 0;
+}
 main.addEventListener('pointermove', event => {
   if (event.pointerType === 'touch' || reduced.matches) return;
-  main.style.setProperty('--x', event.clientX + 'px');
-  main.style.setProperty('--y', event.clientY + 'px');
-  main.style.setProperty('--lit', '1');
+  pointer.x = event.clientX;
+  pointer.y = event.clientY;
+  if (!glow.classList.contains('active')) {
+    x = pointer.x;
+    y = pointer.y;
+    glow.classList.add('active');
+  }
+  if (!frame) frame = requestAnimationFrame(glide);
 });
-main.addEventListener('pointerleave', () => main.style.removeProperty('--lit'));
+main.addEventListener('pointerleave', () => glow.classList.remove('active'));
 
 const reveal = new IntersectionObserver(entries => {
   for (const entry of entries) {
@@ -73,8 +78,9 @@ const reveal = new IntersectionObserver(entries => {
     entry.target.classList.add('enter');
     reveal.unobserve(entry.target);
   }
-});
-document.querySelectorAll('#features .card').forEach((card, index) => {
-  card.style.setProperty('--delay', (index % 3) * 80 + 'ms');
+}, {threshold: .12});
+document.querySelectorAll('#features .card, #install li, #club .card').forEach(card => {
+  const index = Array.from(card.parentElement.children).indexOf(card);
+  card.style.setProperty('--delay', (index % 3) * 165 + 'ms');
   reveal.observe(card);
 });
