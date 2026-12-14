@@ -39,7 +39,7 @@ a{color:inherit;text-decoration:none}
 .lang{font-size:16px;color:var(--muted)}
 .lang:hover{color:var(--text)}
 /* hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--border)}
+.hero{position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:-40% -20% auto;height:660px;background:
  radial-gradient(740px 330px at 70% 0%,rgba(106,92,255,.13),transparent 65%),
  radial-gradient(660px 310px at 25% 10%,rgba(33,160,56,.10),transparent 60%);pointer-events:none}
@@ -61,7 +61,7 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .copy{margin-left:12px;border:1px solid var(--border2);background:none;color:var(--muted);border-radius:8px;padding:5px 12px;font-family:var(--mono);font-size:14px;cursor:pointer}
 .copy:hover{color:var(--text)}
 /* sections */
-section{padding:112px 0;border-bottom:1px solid var(--border)}
+section{padding:112px 0}
 h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margin-bottom:17px}
 .lead{color:var(--muted);max-width:880px;margin-bottom:52px;font-size:22.5px}
 /* cards */
@@ -161,7 +161,7 @@ footer{padding:70px 0 80px;color:var(--faint);font-size:17.5px}
 </div></header>
 
 <main>
-<section class="hero" style="border-bottom:1px solid var(--border)"><div class="wrap hero-in">
+<section class="hero"><div class="wrap hero-in">
   <h1>Личный ИИ-ассистент в Telegram,<br>на моделях <em>GigaChat</em></h1>
   <p class="sub">Голосовые, фото и пересланные посты становятся markdown-карточками в твоём Obsidian-хранилище. Клуб на один общий ключ: у каждого своя память и дневные лимиты. Всё — на своём VPS.</p>
   <div class="cta"><a class="btn primary" href="#install">Установить за 5 минут</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Код на GitHub</a></div>
