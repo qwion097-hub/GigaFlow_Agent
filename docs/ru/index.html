@@ -26,48 +26,56 @@
     <a class="lang keep" href="../en/" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap hero-in">
-  <h1>Личный помощник в Telegram<br> на базе <em>GigaChat</em></h1>
-  <p class="sub">GigaFlow выделит задачи из голосового, запишет расходы по фото чека и напомнит, о чём вы договорились на встрече.</p>
-  <div class="cta">
-    <a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7 8-17ZM10 13 21 3"/></svg>Открыть в Telegram</a>
-    <a class="btn" href="#examples">Как это работает<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-  </div>
-</div></section>
-<section id="examples" class="wrap" aria-label="Примеры">
-  <div class="samples">
-    <div class="tabs"><button type="button" aria-controls="mic" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></svg>Голосовое</button>
+<section class="hero">
+  <svg class="flow" aria-hidden="true" viewBox="0 0 1440 680" preserveAspectRatio="none">
+    <defs><linearGradient id="silk"><stop stop-color="#15f694" stop-opacity="0"/><stop offset=".39" stop-color="#17edab"/><stop offset=".61" stop-color="#20dcff"/><stop offset="1" stop-color="#7776ff"/></linearGradient></defs>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="intro">
+      <h1>Личный помощник<br>в <em>Telegram</em></h1>
+      <p class="sub">GigaFlow запишет задачи из голосового, посчитает расходы по чекам и напомнит, о чём вы договорились.</p>
+      <a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.8 20c-.2 1.1-.9 1.3-1.8.7l-6.2-4.6c-.9-.6-.6-1.1.1-1.8l6.6-6c.5-.5.2-.8-.4-.4L8 13.6c-.6.4-1.2.5-2 .2l-4.1-1.3c-1.1-.4-1.1-1 .3-1.6L20 3.5q2.1-.9 1.9.6"/></svg>Открыть в Telegram</a>
+      <div class="credit">Работает на <strong>GigaChat</strong></div>
+    </div>
+    <section id="examples" aria-label="Примеры переписки">
+      <div class="window">
+        <div class="contact"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="avatar" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#avatar)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><div>GigaFlow<small>бот</small></div><span>Пример чата</span></div>
+        <div aria-live="polite">
+        <div class="example" id="mic">
+          <div class="sent"><div class="recording"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></svg><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14v4M7 12v8M12 9v14M17 11v10M22 7v18M27 2v28M32 6v20M37 10v12M42 12v8M47 8v16M52 11v10M57 14v4M62 13v6M67 10v12M72 4v24M77 6v20M82 2v28M87 8v16M92 11v10M97 14v4M102 13v6M107 10v12M112 12v8M117 9v14M122 5v22M127 7v18M132 10v12M137 12v8M142 9v14M147 4v24M152 1v30M157 6v20M162 9v14M167 13v6M172 14v4M177 12v8M182 9v14M187 11v10M192 13v6M197 14v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> 0:06</div>Во вторник позвонить Антону. И ещё 350 рублей на такси.<small>14:32 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12l5 5L17 6m-7 9 2 2L23 6"/></svg></small></div>
+          <div class="reply"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M8 11l4 4 9-11"/></svg>Позвонить Антону</p>
+            <span>Во вторник</span>
+            <p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Такси · 350 ₽</p><small>14:32</small></div>
+        </div>
+        <div class="example" id="receipt" hidden>
+          <div class="sent"><div class="paper"><b>КОФЕЙНЯ</b><p>Капучино <b>220 ₽</b></p><p>Круассан <b>130 ₽</b></p></div><small>14:36 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12l5 5L17 6m-7 9 2 2L23 6"/></svg></small></div>
+          <div class="reply"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Кофейня · 350 ₽</p><span>Еда и напитки</span><small>14:36</small></div>
+        </div>
+        <div class="example" id="chat" hidden>
+          <div class="sent">Когда Антон обещал прислать макеты?<small>14:44 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12l5 5L17 6m-7 9 2 2L23 6"/></svg></small></div>
+          <div class="reply">К пятнице. Антон обещал два варианта лендинга.<small>14:44</small></div>
+        </div>
+        </div>
+      </div>
+      <div class="tabs"><button type="button" aria-controls="mic" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></svg>Голосовое</button>
 <button type="button" aria-controls="receipt" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Чек</button>
 <button type="button" aria-controls="chat" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3ZM8 9h8m-8 4h4"/></svg>Память</button>
 </div>
-    <div aria-live="polite"><div class="example" id="mic">
-        <div class="source"><p class="recording"><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14v4M7 12v8M12 9v14M17 11v10M22 7v18M27 2v28M32 6v20M37 10v12M42 12v8M47 8v16M52 11v10M57 14v4M62 13v6M67 10v12M72 4v24M77 6v20M82 2v28M87 8v16M92 11v10M97 14v4M102 13v6M107 10v12M112 12v8M117 9v14M122 5v22M127 7v18M132 10v12M137 12v8M142 9v14M147 4v24M152 1v30M157 6v20M162 9v14M167 13v6M172 14v4M177 12v8M182 9v14M187 11v10M192 13v6M197 14v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> 0:06</p><p>«Во вторник позвонить Антону. И ещё 350 рублей на такси».</p></div>
-        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M8 11l4 4 9-11"/></svg>Позвонить Антону во вторник</p><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Такси · 350 ₽</p></div>
-      </div>
-<div class="example" id="receipt" hidden>
-        <div class="source"><p class="file"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg> Фото чека</p><p>Капучино 220 ₽ · Круассан 130 ₽</p></div>
-        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Кофейня · 350 ₽</p></div>
-      </div>
-<div class="example" id="chat" hidden>
-        <div class="source"><p>«Когда Антон обещал прислать макеты?»</p></div>
-        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16"/></svg>Антон обещал прислать два макета к пятнице.</p></div>
-      </div>
-</div>
+    </section>
   </div>
 </section>
 <section id="features" class="wrap">
-  <h2>Что ещё умеет GigaFlow</h2>
-  <div class="grid"><article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Статьи</h3><p>Пришли ссылку. Бот выделит главные мысли и сохранит ссылку на оригинал.</p></article>
-<article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg>Договоры</h3><p>Загрузи договор. Бот найдёт суммы, сроки оплаты и условия, которые стоит перепроверить.</p></article>
-<article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Расходы</h3><p>Открой мини-приложение и посмотри, сколько потратил за неделю или за 30 дней.</p></article>
+  <h2>Возможности</h2>
+  <div class="grid"><article class="card"><div class="art" aria-hidden="true"><div class="sheet notes"><i></i><i></i><i></i><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></div></div><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Статьи</h3><p>Отправь статью в чат и получи короткий конспект со ссылкой на оригинал.</p></article>
+<article class="card"><div class="art" aria-hidden="true"><div class="sheet contract"><b>§ 2</b><i></i><i></i><i></i><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></div></div><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg>Договоры</h3><p>Проверь сроки оплаты, суммы и спорные пункты перед подписанием.</p></article>
+<article class="card"><div class="art" aria-hidden="true"><div class="bars"><i style="height:22%"></i><i style="height:38%"></i><i style="height:26%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:76%"></i><i style="height:100%"></i></div></div><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Расходы</h3><p>Сравни траты по дням в мини-приложении за неделю или за 30 дней.</p></article>
 </div>
 </section>
 <section id="faq" class="wrap">
   <h2>Частые вопросы</h2>
-  <details><summary>Как попробовать бота?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Открой бота в Telegram и нажми «Старт». Отправь /demo и спроси «Что обещал Антон?». Команда /clear скроет пример.</p></details>
-<details><summary>Где посмотреть свои записи?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Отправь /memory для просмотра последних записей. Чтобы отредактировать их или посмотреть расходы, открой мини-приложение командой /app.</p></details>
-<details><summary>Какие данные можно отправлять?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Используй вымышленные данные. Сервисы Сбера обрабатывают сообщения, файлы и связанные записи из памяти. Не отправляй личные документы и реквизиты.</p></details>
-
+  <div class="questions"><details><summary>Как попробовать бота?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Открой бота в Telegram и нажми «Старт». Отправь <code>/demo</code> и спроси «Что обещал Антон?». Команда <code>/clear</code> скроет пример.</p></details>
+<details><summary>Где посмотреть свои записи?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Отправь <code>/memory</code> для просмотра последних записей. Чтобы отредактировать их или посмотреть расходы, открой мини-приложение командой <code>/app</code>.</p></details>
+<details><summary>Какие данные можно отправлять?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Используй вымышленные данные. Сервисы Сбера обрабатывают сообщения, файлы и связанные записи из памяти. Не отправляй личные документы и реквизиты.</p></details></div>
 </section>
 </main>
 <footer><div class="wrap">

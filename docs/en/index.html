@@ -26,48 +26,56 @@
     <a class="lang keep" href="../ru/" onclick="try{localStorage.setItem('gf-lang','ru')}catch(e){}">RU</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
 <main>
-<section class="hero"><div class="wrap hero-in">
-  <h1>Your Telegram assistant<br> powered by <em>GigaChat</em></h1>
-  <p class="sub">GigaFlow turns voice notes into tasks, tracks expenses from receipt photos and helps you recall what you agreed on.</p>
-  <div class="cta">
-    <a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M21 3 3 10l7 3 3 7 8-17ZM10 13 21 3"/></svg>Open in Telegram</a>
-    <a class="btn" href="#examples">How it works<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
-  </div>
-</div></section>
-<section id="examples" class="wrap" aria-label="Examples">
-  <div class="samples">
-    <div class="tabs"><button type="button" aria-controls="mic" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></svg>Voice</button>
+<section class="hero">
+  <svg class="flow" aria-hidden="true" viewBox="0 0 1440 680" preserveAspectRatio="none">
+    <defs><linearGradient id="silk"><stop stop-color="#15f694" stop-opacity="0"/><stop offset=".39" stop-color="#17edab"/><stop offset=".61" stop-color="#20dcff"/><stop offset="1" stop-color="#7776ff"/></linearGradient></defs>
+  </svg>
+  <div class="wrap hero-in">
+    <div class="intro">
+      <h1>Your personal<br><em>Telegram</em> assistant</h1>
+      <p class="sub">GigaFlow picks out tasks from voice notes, tracks spending from receipts and remembers what you agreed on.</p>
+      <a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.8 20c-.2 1.1-.9 1.3-1.8.7l-6.2-4.6c-.9-.6-.6-1.1.1-1.8l6.6-6c.5-.5.2-.8-.4-.4L8 13.6c-.6.4-1.2.5-2 .2l-4.1-1.3c-1.1-.4-1.1-1 .3-1.6L20 3.5q2.1-.9 1.9.6"/></svg>Open in Telegram</a>
+      <div class="credit">Powered by <strong>GigaChat</strong></div>
+    </div>
+    <section id="examples" aria-label="Chat examples">
+      <div class="window">
+        <div class="contact"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="avatar" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#21A038"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#avatar)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#21A038"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><div>GigaFlow<small>bot</small></div><span>Sample chat</span></div>
+        <div aria-live="polite">
+        <div class="example" id="mic">
+          <div class="sent"><div class="recording"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></svg><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14v4M7 12v8M12 9v14M17 11v10M22 7v18M27 2v28M32 6v20M37 10v12M42 12v8M47 8v16M52 11v10M57 14v4M62 13v6M67 10v12M72 4v24M77 6v20M82 2v28M87 8v16M92 11v10M97 14v4M102 13v6M107 10v12M112 12v8M117 9v14M122 5v22M127 7v18M132 10v12M137 12v8M142 9v14M147 4v24M152 1v30M157 6v20M162 9v14M167 13v6M172 14v4M177 12v8M182 9v14M187 11v10M192 13v6M197 14v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> 0:06</div>Call Anton on Tuesday. I also spent 350 rubles on a taxi.<small>14:32 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12l5 5L17 6m-7 9 2 2L23 6"/></svg></small></div>
+          <div class="reply"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M8 11l4 4 9-11"/></svg>Call Anton</p>
+            <span>Tuesday</span>
+            <p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Taxi · ₽350</p><small>14:32</small></div>
+        </div>
+        <div class="example" id="receipt" hidden>
+          <div class="sent"><div class="paper"><b>COFFEE SHOP</b><p>Cappuccino <b>220 ₽</b></p><p>Croissant <b>130 ₽</b></p></div><small>14:36 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12l5 5L17 6m-7 9 2 2L23 6"/></svg></small></div>
+          <div class="reply"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Coffee shop · ₽350</p><span>Food and drinks</span><small>14:36</small></div>
+        </div>
+        <div class="example" id="chat" hidden>
+          <div class="sent">When did Anton say he’d send the designs?<small>14:44 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12l5 5L17 6m-7 9 2 2L23 6"/></svg></small></div>
+          <div class="reply">By Friday. Anton promised two versions of the landing page.<small>14:44</small></div>
+        </div>
+        </div>
+      </div>
+      <div class="tabs"><button type="button" aria-controls="mic" aria-pressed="true"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1m-7 8v4"/></svg>Voice</button>
 <button type="button" aria-controls="receipt" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Receipt</button>
 <button type="button" aria-controls="chat" aria-pressed="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H9l-6 4V7a3 3 0 0 1 3-3ZM8 9h8m-8 4h4"/></svg>Memory</button>
 </div>
-    <div aria-live="polite"><div class="example" id="mic">
-        <div class="source"><p class="recording"><svg viewBox="0 0 200 32" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14v4M7 12v8M12 9v14M17 11v10M22 7v18M27 2v28M32 6v20M37 10v12M42 12v8M47 8v16M52 11v10M57 14v4M62 13v6M67 10v12M72 4v24M77 6v20M82 2v28M87 8v16M92 11v10M97 14v4M102 13v6M107 10v12M112 12v8M117 9v14M122 5v22M127 7v18M132 10v12M137 12v8M142 9v14M147 4v24M152 1v30M157 6v20M162 9v14M167 13v6M172 14v4M177 12v8M182 9v14M187 11v10M192 13v6M197 14v4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> 0:06</p><p>“Call Anton on Tuesday. I also spent 350 rubles on a taxi.”</p></div>
-        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9M8 11l4 4 9-11"/></svg>Call Anton on Tuesday</p><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Taxi · ₽350</p></div>
-      </div>
-<div class="example" id="receipt" hidden>
-        <div class="source"><p class="file"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg> Receipt photo</p><p>Cappuccino ₽220 · Croissant ₽130</p></div>
-        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6m-6 5h4"/></svg>Coffee shop · ₽350</p></div>
-      </div>
-<div class="example" id="chat" hidden>
-        <div class="source"><p>“When did Anton say he’d send the designs?”</p></div>
-        <div class="result"><p><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16"/></svg>Anton promised to send two designs by Friday.</p></div>
-      </div>
-</div>
+    </section>
   </div>
 </section>
 <section id="features" class="wrap">
-  <h2>More ways to use GigaFlow</h2>
-  <div class="grid"><article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Articles</h3><p>Send a link to get the main points and keep the original article handy.</p></article>
-<article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg>Contracts</h3><p>Upload a contract to find payment amounts, deadlines and terms worth a closer look.</p></article>
-<article class="card"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Spending</h3><p>Open the mini app to see how much you spent over the past week or 30 days.</p></article>
+  <h2>Features</h2>
+  <div class="grid"><article class="card"><div class="art" aria-hidden="true"><div class="sheet notes"><i></i><i></i><i></i><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4Z"/></svg></div></div><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>Articles</h3><p>Send a link to get the main points and keep the original article handy.</p></article>
+<article class="card"><div class="art" aria-hidden="true"><div class="sheet contract"><b>§ 2</b><i></i><i></i><i></i><i></i><i></i><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"/></svg></div></div><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5v6h5M9 12h6m-6 4h4"/></svg>Contracts</h3><p>Upload a contract to find payment amounts, deadlines and terms worth a closer look.</p></article>
+<article class="card"><div class="art" aria-hidden="true"><div class="bars"><i style="height:22%"></i><i style="height:38%"></i><i style="height:26%"></i><i style="height:60%"></i><i style="height:48%"></i><i style="height:76%"></i><i style="height:100%"></i></div></div><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20V10m8 10V4m8 16v-7"/></svg>Spending</h3><p>Open the mini app to see how much you spent over the past week or 30 days.</p></article>
 </div>
 </section>
 <section id="faq" class="wrap">
   <h2>Common questions</h2>
-  <details><summary>How do I try GigaFlow?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Open the bot in Telegram and tap Start. Send /demo and ask “What did Anton promise?” Send /clear to hide the sample profile.</p></details>
-<details><summary>Where are my saved items?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Send /memory for recent entries. Use /app to open the mini app, edit your notes and review spending.</p></details>
-<details><summary>What can I share?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Use sample data. Sber services process messages, files and relevant saved entries. Keep personal documents and payment details out of the chat.</p></details>
-
+  <div class="questions"><details><summary>How do I try GigaFlow?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Open the bot in Telegram and tap Start. Send <code>/demo</code> and ask “What did Anton promise?” Send <code>/clear</code> to hide the sample profile.</p></details>
+<details><summary>Where are my saved items?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Send <code>/memory</code> for recent entries. Use <code>/app</code> to open the mini app, edit your notes and review spending.</p></details>
+<details><summary>What can I share?<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></summary><p>Use sample data. Sber services process messages, files and relevant saved entries. Keep personal documents and payment details out of the chat.</p></details></div>
 </section>
 </main>
 <footer><div class="wrap">
