@@ -147,7 +147,7 @@ h2{letter-spacing:-.045em;font-weight:700}
 }
 #features summary::-webkit-details-marker { display: none; }
 #features summary::after { content: '+'; font-size: 19px; }
-#features details[open] summary::after { content: 'в€’'; }
+#features details[open] summary::after { content: 'Р Р†РІвЂљВ¬РІР‚в„ў'; }
 #features details p {
   margin: 12px 0 0;
   padding-left: 14px;
@@ -211,12 +211,6 @@ main::before { background: radial-gradient(ellipse 42% 360px at 74% 350px,#20222
 .scenarios button[aria-pressed=true] { background: #dcecff; color: #101823; }
 .scenarios button:hover { filter: brightness(1.2); }
 #features .card { background: linear-gradient(135deg,#18181b,#0e0e10); }
-@media(prefers-reduced-motion:no-preference){
-  .thread p { animation: rise .65s ease-out backwards; }
-  .thread p:nth-child(2) { animation-delay: .18s; }
-  .thread p:nth-child(3) { animation-delay: .38s; }
-  .thread p:nth-child(4) { animation-delay: .56s; }
-}
 @media(max-width:980px){
   .intro .cta .btn { font-size: 14px; padding: 12px; }
   .intro h1 { font-size: 5.9vw; }
@@ -233,3 +227,36 @@ main::before { background: radial-gradient(ellipse 42% 360px at 74% 350px,#20222
 .thread { grid-area: 2 / 1; }
 .thread[hidden] { display: block; visibility: hidden; }
 .thread[hidden] p { animation: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .phone {
+    transform: perspective(1100px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg));
+    transition: transform .65s cubic-bezier(.2,.75,.25,1);
+  }
+  .phone.in-view { animation: phone-arrive .95s ease-out backwards; }
+  .in-view .thread:not([hidden]) p {
+    transform-origin: bottom left;
+    animation: message-arrive .64s cubic-bezier(.18,.8,.25,1) .25s backwards;
+  }
+  .in-view .thread:not([hidden]) .outgoing { transform-origin: bottom right; }
+  .in-view .thread:not([hidden]) p:nth-child(2) { animation-delay: .95s; }
+  .in-view .thread:not([hidden]) p:nth-child(3) { animation-delay: 1.85s; }
+  .in-view .thread:not([hidden]) p:nth-child(4) { animation-delay: 2.6s; }
+  .scenarios button { transition: background .32s, color .32s, transform .25s; }
+  .in-view .scenarios button {
+    animation: key-arrive .6s cubic-bezier(.2,.8,.25,1) .38s backwards;
+  }
+  .in-view .scenarios button:nth-child(2) { animation-delay: .55s; }
+  .in-view .scenarios button:nth-child(3) { animation-delay: .72s; }
+  .in-view .scenarios button:focus { animation: none; }
+  .scenarios button:active { transform: scale(.95); }
+}
+@keyframes phone-arrive {
+  from { opacity: .2; translate: 0 34px; scale: .96; }
+}
+@keyframes message-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.88); }
+}
+@keyframes key-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+}
