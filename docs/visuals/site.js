@@ -52,3 +52,40 @@ document.querySelectorAll('#features .card, #install li, #club .card').forEach(c
   card.style.setProperty('--delay', (index % 3) * 165 + 'ms');
   reveal.observe(card);
 });
+const phone = document.querySelector('.phone');
+const showcase = phone.closest('.showcase');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+
+const phoneObserver = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio >= .25) {
+    phone.classList.add('in-view');
+  } else if (!entry.isIntersecting) {
+    phone.classList.remove('in-view');
+  }
+}, { threshold: [0, .25] });
+phoneObserver.observe(phone);
+
+showcase.addEventListener('pointermove', event => {
+  if (!motion.matches || !finePointer.matches || event.pointerType === 'touch') return;
+  const bounds = showcase.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - .5;
+  const y = (event.clientY - bounds.top) / bounds.height - .5;
+  phone.style.setProperty('--yaw', (x * 10) + 'deg');
+  phone.style.setProperty('--pitch', (-y * 7) + 'deg');
+});
+showcase.addEventListener('pointerleave', () => {
+  phone.style.removeProperty('--yaw');
+  phone.style.removeProperty('--pitch');
+});
+
+const scenarios = document.querySelectorAll('.scenarios button');
+for (const button of scenarios) {
+  button.addEventListener('click', () => {
+    for (const option of scenarios) {
+      const active = option === button;
+      option.setAttribute('aria-pressed', String(active));
+      document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
+    }
+  });
+}

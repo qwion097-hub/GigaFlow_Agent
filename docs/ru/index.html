@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GigaFlow · ИИ-помощник в Telegram</title>
-<meta name="description" content="GigaFlow прочитает статью по ссылке и пришлёт конспект. Из голосового составит список задач, а в договоре найдёт сроки и штрафы.">
+<meta name="description" content="GigaFlow прочитает статью по ссылке, составит список задач из голосового и найдёт в договоре сроки и штрафы.">
 <meta property="og:title" content="GigaFlow">
-<meta property="og:description" content="GigaFlow прочитает статью по ссылке и пришлёт конспект. Из голосового составит список задач, а в договоре найдёт сроки и штрафы.">
+<meta property="og:description" content="GigaFlow прочитает статью по ссылке, составит список задач из голосового и найдёт в договоре сроки и штрафы.">
 <meta property="og:image" content="https://timurthenix-glitch.github.io/GigaFlow_Agent/brand/og-dark.png">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -117,12 +117,11 @@ h2{font-size:clamp(32px,4.4vw,52px);font-weight:600;letter-spacing:-.015em;margi
 .ink-av:hover{transform:scale(1.15)}
 .ink-presence{animation:ink-pulse 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .ink-tool{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1);transform-box:fill-box;transform-origin:center}
-.ink-tool:hover,.ink-tool.is-on{transform:translateY(-2px)}
+.ink-tool:focus { outline: none; }
+.ink-tool:focus-visible .ink-node { stroke: var(--ink-ink); stroke-width: 2; }
 .ink-tool rect{transition:stroke .3s}
 .ink-tool.is-on rect.ink-node{stroke:var(--ink-ink)}
 .ink-status{font-family:var(--ink-mono);font-size:14px;color:var(--ink-faint)}
-.ink-tool-label{opacity:0;transition:opacity .25s}
-.ink-tool.is-on .ink-tool-label{opacity:0}
 .ink-chart{cursor:crosshair}
 .ink-cursor{opacity:0;transition:opacity .2s}
 .ink-chart:hover .ink-cursor{opacity:1}
@@ -215,15 +214,49 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 <body>
 <header class="nav"><div class="wrap nav-in">
   <a class="brand" href="../ru/index.html" aria-label="GigaFlow"><svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#gm)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#a5bdd6"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><span>GIGAFLOW</span></a>
-  <nav class="nav-links"><div class="links"><a href="#features">Возможности</a><a href="#memory">Память</a><a href="#how">Как устроено</a><a href="#club">Клуб</a><a href="#models">Модели</a><a href="#install">Установка</a></div><a class="lang keep" href="../en/index.html" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
+  <nav class="nav-links"><div class="links"><a href="#features">Возможности</a><a href="#memory">Память</a><a href="#how">Как устроено</a><a href="#club">Клуб</a><a href="#models">Модели</a><a href="#install">Установка</a></div><a class="lang keep" href="../en/index.html" onclick="try{localStorage.setItem('gf-lang','en')}catch(e){}">EN</a><a class="nav-gh keep" aria-label="GitHub" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></nav>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap hero-in">
-  <canvas class="sculpture" width="1000" height="1000" aria-hidden="true"></canvas>
-  <h1>ИИ-помощник<br>в Telegram</h1>
-  <p class="sub">GigaFlow прочитает статью по ссылке и пришлёт конспект. Из голосового составит список задач, а в договоре найдёт сроки и штрафы.</p>
+  <div class="intro">
+  <h1>ИИ-помощник<br><span>в Telegram</span></h1>
+  <p class="sub">GigaFlow прочитает статью по ссылке, составит список задач из голосового и найдёт в договоре сроки и штрафы.</p>
   <div class="cta"><a class="btn primary" href="https://t.me/djsdfleslvdvldfbot"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.1 18.8 20c-.2 1.1-.9 1.3-1.8.7l-6.2-4.6c-.9-.6-.6-1.1.1-1.8l6.6-6c.5-.5.2-.8-.4-.4L8 13.6c-.6.4-1.2.5-2 .2l-4.1-1.3c-1.1-.4-1.1-1 .3-1.6L20 3.5q2.1-.9 1.9.6"/></svg>Открыть в Telegram</a><a class="btn" href="https://github.com/timurthenix-glitch/GigaFlow_Agent" target="_blank" rel="noopener"><svg class="gh-ic" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>Код на GitHub</a></div>
+  </div>
+  <div class="showcase" role="group" aria-label="Примеры переписки">
+      <canvas class="sculpture" width="1000" height="1000" aria-hidden="true"></canvas>
+    <div class="phone">
+      <div class="statusbar" aria-hidden="true">9:41<i></i><svg aria-hidden="true" class="lucide lucide-wifi" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /> </svg> <svg aria-hidden="true" class="lucide lucide-battery-full" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 10v4" /> <path d="M14 10v4" /> <path d="M22 14v-4" /> <path d="M6 10v4" /> <rect x="2" y="6" width="16" height="12" rx="2" /> </svg> </div>
+      <div class="profile"><svg aria-hidden="true" class="lucide lucide-chevron-left" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m15 18-6-6 6-6" /> </svg> <svg class="mark" viewBox="0 0 96 96" width="26" height="26" aria-hidden="true"><defs><linearGradient id="phone-logo" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><path d="M22 72 L42 26 h15 L37 72 Z" fill="url(#phone-logo)"/><path d="M60 72 L74 40 h15 L75 72 Z" fill="#a5bdd6"/><circle cx="76" cy="26" r="7" fill="#21D4FD"/></svg><div>GigaFlow<small>бот</small></div><svg aria-hidden="true" class="lucide lucide-ellipsis" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="1" /> <circle cx="19" cy="12" r="1" /> <circle cx="5" cy="12" r="1" /> </svg> </div>
+      <div class="conversation" aria-live="polite">
+        <span>Пример чата</span>
+        <div class="thread" id="demo-link">
+          <p class="outgoing attachment"><svg aria-hidden="true" class="lucide lucide-link" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /> </svg> Как провести интервью с клиентом</p>
+          <p><b>Конспект статьи</b>Спроси о последней покупке. Что искали? Какие варианты сравнивали? Почему выбрали именно этот?</p>
+          <p class="outgoing">Что взять для пилота?</p>
+          <p>Поговори с пятью клиентами. Начни с вопроса «Как вы решали эту задачу в прошлый раз?»</p>
+        </div>
+        <div class="thread" id="demo-mic" hidden>
+          <p class="outgoing attachment"><svg aria-hidden="true" class="lucide lucide-mic" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /> </svg> «Во вторник позвонить Антону. Такси до офиса — 350 рублей».</p>
+          <p><b>Задача и расход</b>Позвонить Антону во вторник.
+Такси · 350 ₽</p>
+          <p class="outgoing">Что обещал Антон?</p>
+          <p>Два варианта макета к пятнице. Лена ждёт их в четверг.</p>
+        </div>
+        <div class="thread" id="demo-file-text" hidden>
+          <p class="outgoing attachment"><svg aria-hidden="true" class="lucide lucide-file-text" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /> </svg> Договор.pdf</p>
+          <p><b>Условия оплаты</b>Сумма — 10 000 ₽. Оплатить до 15 января. В пункте 2 указана пеня 5% за каждый день просрочки.</p>
+          <p class="outgoing">А продление?</p>
+          <p>По пункту 3 договор продлевается автоматически.</p>
+        </div>
+      </div>
+      <div class="scenarios"><button type="button" aria-pressed="true" aria-controls="demo-link">Статья</button>
+<button type="button" aria-pressed="false" aria-controls="demo-mic">Голосовое</button>
+<button type="button" aria-pressed="false" aria-controls="demo-file-text">Договор</button>
+</div>
+    </div>
+  </div>
 </div></section>
 
 <section id="features"><div class="wrap">
@@ -375,7 +408,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
   <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
 </svg></span>
       <h3>Итоги переписки</h3>
-      <p>В групповом чате отправь /recap. Бот соберёт темы обсуждения, решения и открытые вопросы.</p>
+      <p>После включения сводок администратором отправь /recap 20. Бот соберёт темы обсуждения, решения и открытые вопросы.</p>
       <details>
         <summary>Пример</summary>
         <p>Обсуждение запуска → когда стартуем, кто готовит макет и что осталось согласовать.</p>
@@ -391,7 +424,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 </div></section>
 
 <section id="how"><div class="wrap">
-<h2>Как работает бот</h2><p class="lead">GigaFlow получает сообщения из Telegram и хранит заметки и напоминания на твоём сервере. Домен для этого не нужен.</p>
+<h2>Как работает бот на своём сервере</h2><p class="lead">Схема показывает, как серверная версия распределяет сообщения между участниками и хранит записи.</p>
   <div class="ink">
   <div class="ink-sec">
     <div class="ink-bento">
@@ -401,7 +434,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
           <svg class="ink-diagram" viewBox="20 12 592 182" role="img" aria-label="Клуб в Telegram">
             <defs>
               <radialGradient id="inkGlow" cx="320" cy="103" r="200" gradientUnits="userSpaceOnUse">
-                <stop offset="0" stop-color="#1e1e1e"/><stop offset="1" stop-color="#1e1e1e" stop-opacity="0"/>
+                <stop offset="0" stop-color="#171717"/><stop offset="1" stop-color="#171717" stop-opacity="0"/>
               </radialGradient>
             </defs>
             <rect x="20" y="12" width="592" height="182" fill="url(#inkGlow)"/>
@@ -592,25 +625,21 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
               <rect width="34" height="34" rx="7" class="ink-node" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))"/>
               <g transform="translate(7,7)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcghub" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcghub)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></g>
             </g>
-            <g class="ink-tool" tabindex="0" data-label="2-Pro">
+            <g class="ink-tool" tabindex="0" aria-label="2-Pro" data-label="2-Pro">
                 <rect x="51" y="31" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(66,46) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"/></g></g>
-                <text class="ink-tool-label" x="66" y="22" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">2-Pro</text>
-              </g><g class="ink-tool" tabindex="0" data-label="2-Max">
+              </g><g class="ink-tool" tabindex="0" aria-label="2-Max" data-label="2-Max">
                 <rect x="51" y="101" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(66,116) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -2 L0 -6 L6 -2 L0 2 Z"/><path d="M-6 2 L0 6 L6 2"/></g></g>
-                <text class="ink-tool-label" x="66" y="154" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">2-Max</text>
-              </g><g class="ink-tool" tabindex="0" data-label="3-Lightning">
+              </g><g class="ink-tool" tabindex="0" aria-label="3-Lightning" data-label="3-Lightning">
                 <rect x="219" y="31" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(234,46) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 -7 L-5 2 H-1 L-2 7 L5 -2 H1 Z"/></g></g>
-                <text class="ink-tool-label" x="234" y="22" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">3-Lightning</text>
-              </g><g class="ink-tool" tabindex="0" data-label="3-Ultra">
+              </g><g class="ink-tool" tabindex="0" aria-label="3-Ultra" data-label="3-Ultra">
                 <rect x="219" y="101" width="30" height="30" rx="6" class="ink-node"/>
                 <g transform="translate(234,116) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -4 H6 L2 5 H-2 Z"/><path d="M-6 -4 L-2 0 L0 5 L2 0 L6 -4"/></g></g>
-                <text class="ink-tool-label" x="234" y="154" text-anchor="middle" font-size="17" fill="var(--ink-soft)" font-family="var(--ink-mono)">3-Ultra</text>
               </g>
           </svg>
-          <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcgc3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcgc3)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></span><span>Модели GigaChat</span></h3><p>Команда /model открывает список доступных моделей.</p></div>
+          <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcgc3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcgc3)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></span><span>Модели GigaChat</span></h3><p>Варианты моделей для своей установки.</p></div>
         </div>
       </div>
 
@@ -640,7 +669,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
               </g>
             </g>
           </svg>
-          <div><h3>Дневные лимиты</h3><p>По умолчанию у каждого участника 100 сообщений в день.</p></div>
+          <div><h3>Дневные лимиты</h3><p>В этом примере участник может отправить до 100 сообщений в день.</p></div>
         </div>
       </div>
     </div>
@@ -654,7 +683,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 </div></section>
 
 <section id="models"><div class="wrap">
-<h2>Модели GigaChat</h2><p class="lead">Чтобы сменить модель, отправь /model в Telegram и выбери одну из доступных.</p>
+<h2>Модели GigaChat</h2><p class="lead">Для своей установки выбери модель под задачу. Доступные варианты зависят от ключа GigaChat.</p>
   <div class="table-scroll" tabindex="0"><table class="tbl"><thead><tr><th>Модель</th><th>Для чего подходит</th><th>Контекст</th><th>Форматы</th></tr></thead>
   <tbody><tr><td>GigaChat-3-Lightning</td><td>короткие вопросы</td><td>128k</td><td>текст</td></tr><tr><td>GigaChat-2-Pro</td><td>инструкции и код</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-2-Max</td><td>творческие задачи</td><td>128k</td><td>текст · фото · аудио</td></tr><tr><td>GigaChat-3-Ultra</td><td>работа с текстом</td><td>128k</td><td>текст</td></tr></tbody></table></div>
 </div></section>
@@ -669,7 +698,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 </div></section>
 
 <section id="security"><div class="wrap">
-<h2>Доступ к боту</h2><p class="lead" style="margin-bottom:0">Бот принимает запросы только от пользователей из списка доступа и проверяет ответы на наличие ключей и паролей. <a href="./security.md" style="color:var(--cyan)">Подробнее →</a></p>
+<h2>Данные в тестовом боте</h2><p class="lead">Сервисы Сбера обрабатывают сообщения, файлы и связанные заметки. Для проверки используй вымышленные данные. Команда /demo откроет пример профиля.</p>
 </div></section>
 </main>
 
@@ -696,13 +725,25 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
     var sync = card.getAttribute("data-status") || "";
     var cur = 0, timer = null;
     function act(i){
+      if (i >= 0) cur = i;
       tools.forEach(function(t, k){ t.classList.toggle("is-on", k === i); });
       if(status) status.textContent = i < 0 ? idle : sync + (tools[i].getAttribute("data-label") || "");
     }
     function start(){ if(rm) return; clearInterval(timer); timer = setInterval(function(){ act((cur + 1) % tools.length); }, 1700); }
     tools.forEach(function(t, i){
-      t.addEventListener("mouseenter", function(){ clearInterval(timer); act(i); });
-      t.addEventListener("mouseleave", function(){ act(-1); start(); });
+      function highlight() {
+        clearInterval(timer);
+        act(i);
+      }
+      function resume() {
+        const selected = tools.findIndex(tool => tool.matches(":hover, :focus-visible"));
+        act(selected);
+        if (selected < 0) start();
+      }
+      t.addEventListener("mouseenter", highlight);
+      t.addEventListener("focus", highlight);
+      t.addEventListener("mouseleave", resume);
+      t.addEventListener("blur", resume);
     });
     if(rm){ act(-1); } else { act(0); start(); }
   });
