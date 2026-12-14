@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>:root{
   color-scheme:dark;
   --bg:#09090b;--card:#101013;--card2:#141418;
@@ -209,6 +209,25 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
   .code-inline{font-size:14px;padding:0}
 }
 @media(max-width:360px){.nav-gh svg{display:none}}
+
+body{font-family:'Golos Text',system-ui,sans-serif}
+h1,h2,h3,.row b,.f-note{font-family:'Golos Text',system-ui,sans-serif}
+h1{letter-spacing:-.045em}
+.hero{isolation:isolate;border-bottom:1px solid var(--border)}
+.hero::before{display:block;inset:0;height:auto;z-index:-1;background:radial-gradient(ellipse at 66% 0%,#31445888,transparent 67%),linear-gradient(114deg,transparent 35%,#94a9c019 48%,transparent 60%);background-size:100% 100%,220% 100%;animation:hero-light 12s ease-in-out infinite alternate}
+@keyframes hero-light{from{background-position:center,0 0}to{background-position:center,100% 0}}
+.hero-in{padding-bottom:52px}
+#features{padding-top:40px}
+main>section:not(.hero){position:relative;isolation:isolate}
+main>section:not(.hero)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--light-x,50%) var(--light-y,28%),#6696bd20,transparent 95%);opacity:var(--light-on,0);transition:opacity .25s}
+#features .g3{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#features .card{position:relative;overflow:hidden;display:grid;grid-template-columns:48px minmax(0,1fr);align-content:start;column-gap:16px;padding:24px;background:linear-gradient(145deg,#1e252ec7,#101217)}
+#features .ic{grid-row:span 2;width:48px;height:48px;justify-content:center;border:1px solid #a3bdcf38;border-radius:11px;background:#91afd013}
+#features .ic svg{stroke:#a9dded;transition:transform .22s ease,stroke .22s ease}
+#features h3{margin:0 0 7px}
+#features .card:hover .ic svg{transform:translateY(-3px) scale(1.1);stroke:#e9fcff}
+@media(max-width:650px){#features .g3{grid-template-columns:1fr}#features .card{padding:18px;column-gap:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero::before{animation:none}#features .ic svg{transition:none}main>section:not(.hero)::before{display:none}}
 </style>
 </head>
 <body>
@@ -226,7 +245,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 
 <section id="features"><div class="wrap">
 <h2>Возможности GigaFlow</h2><p class="lead">В чате можно поставить задачу, найти старую запись или попросить напомнить о встрече.</p>
-  <div class="grid g3"><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5M5 8v8m14-8v8"/></svg></span><h3>Заметки в Obsidian</h3><p>Открой переписку за день или посмотри короткую сводку.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v10m0 0a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v4a3 3 0 0 0 3 3Zm6-3a9 9 0 0 1-18 0m9 9v3"/></svg></span><h3>Голосовые и фото</h3><p>GigaChat расшифрует запись и ответит на вопросы по фотографии.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 20v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1m16-1v-1a4 4 0 0 0-2-3.46M15 4a4 4 0 0 1 0 8m2 8h4v-1a4 4 0 0 0-2-3.46"/></svg></span><h3>Общий бот</h3><p>Пригласи друзей или коллег. У каждого будет своя история переписки.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 15l4-4 4 4m2-2 3-3 3 3M9 9.5a1 1 0 1 0 0-.01"/></svg></span><h3>Изображения</h3><p>Опиши, что нарисовать. Бот пришлёт картинку в чат.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span><h3>Напоминания</h3><p>Укажи, о чём и когда напомнить. Для регулярных дел задай повтор.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3Zm-3 9 2.2 2.2L15.5 10"/></svg></span><h3>Свой сервер</h3><p>Ты выбираешь, где хранить записи и кому разрешить доступ к боту.</p></div></div>
+  <div class="grid g3"><div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 6h8m-8 4h5"/></svg></span><h3>Заметки в Obsidian</h3><p>Открой переписку за день или посмотри короткую сводку.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></svg></span><h3>Голосовые и фото</h3><p>GigaChat расшифрует запись и ответит на вопросы по фотографии.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M16 3.13a4 4 0 0 1 0 7.75M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2m6 0v-2a4 4 0 0 0-3-3.87"/></svg></span><h3>Общий бот</h3><p>Пригласи друзей или коллег. У каждого будет своя история переписки.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></span><h3>Изображения</h3><p>Опиши, что нарисовать. Бот пришлёт картинку в чат.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></span><h3>Напоминания</h3><p>Укажи, о чём и когда напомнить. Для регулярных дел задай повтор.</p></div><div class="card"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><path d="M6 7h.01M6 17h.01"/></svg></span><h3>Свой сервер</h3><p>Ты выбираешь, где хранить записи и кому разрешить доступ к боту.</p></div></div>
 </div></section>
 
 <section id="memory"><div class="wrap">
@@ -570,6 +589,20 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
     if(!rm) svg.addEventListener("pointermove", move);
   });
 })();
+</script>
+
+<script>
+if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  for (const section of document.querySelectorAll('main > section:not(.hero)')) {
+    section.addEventListener('pointermove', event => {
+      const bounds = section.getBoundingClientRect();
+      section.style.setProperty('--light-x', (event.clientX - bounds.left) + 'px');
+      section.style.setProperty('--light-y', (event.clientY - bounds.top) + 'px');
+      section.style.setProperty('--light-on', '1');
+    });
+    section.addEventListener('pointerleave', () => section.style.removeProperty('--light-on'));
+  }
+}
 </script>
 </body>
 </html>
