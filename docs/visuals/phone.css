@@ -38,11 +38,8 @@
 .v7-field svg { width: calc(21*var(--vp)); height: calc(21*var(--vp)); stroke: currentcolor; stroke-width: 1.6px; }
 .v7-composer > [aria-hidden="true"] { pointer-events: none; }
 @keyframes v7-phone-rise {
-  0% { opacity: .65; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); transform: translateY(34%) rotate(-3deg); }
-  12% { opacity: 1; }
-  52% { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); transform: translateY(-1.8%) rotate(0.7deg); }
-  76% { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); transform: translateY(0.5%) rotate(-0.25deg); }
-  100% { opacity: 1; transform: none; }
+  from { opacity:.68; transform:translateY(18px) }
+  to { opacity:1; transform:none }
 }
 .v7-device { width: 100%; container-type: inline-size; }
 .v7-arrival { flex-shrink: 0; grid-template-rows: 1fr; display: grid; }
@@ -61,7 +58,7 @@
 
 @media(max-width:760px){ .demo-device { max-width:290px } }
 @media(prefers-reduced-motion:no-preference){
-  .v7-device.play { animation:v7-phone-rise 1.35s both }
+  .v7-device.play { animation:v7-phone-rise 1.6s cubic-bezier(.22,.61,.36,1) both }
 }
 
 .v7-status-icons svg { height:calc(12*var(--vp)); width:auto }
@@ -120,3 +117,32 @@
 .widget-line { display:flex; align-items:baseline; gap:8px; padding:5px 0; font-size: .95em }
 .widget-line strong { color:#9ad1ff; font-size:.92em; min-width:3.4em; font-weight:500 }
 .widget-line + .widget-line { border-top:1px solid #ffffff14 }
+.v7-card.preview {
+  display:grid; grid-template-columns:40px minmax(0,1fr); gap:4px 10px;
+  align-items:center; padding:10px 12px 6px; background:#304765;
+}
+.v7-card.preview > svg {
+  width:40px; height:40px; padding:9px; border-radius:12px;
+  background:#487fc1; color:white; margin:0;
+}
+.v7-card.pdf > svg { background:#bf5160 }
+.v7-card.pdf { min-width:71% }
+.preview .file-title { padding:0; font-weight:550; line-height:1.25 }
+.preview .file-title small { margin-top:3px; font-weight:400; color:#c1d3ea }
+.preview time { grid-column:2; justify-self:end; margin:0; color:#d1daea }
+.agenda .widget-line strong { border-right:2px solid #699fee }
+.checklist .widget-line { align-items:center; cursor:pointer; gap:10px; padding:9px 0 }
+.checklist input { width:17px; height:17px; margin:0; accent-color:#85bcff }
+.checklist input:checked + span { color:#a6b0be; text-decoration:line-through }
+.expenses .widget-line { position:relative; padding:8px 0 11px; border:none }
+.expenses .widget-line::after {
+  content:""; position:absolute; inset:auto 0 3px; height:5px; border-radius:5px;
+  background:linear-gradient(90deg,var(--bar,#76baff) var(--part),#404454 var(--part));
+}
+.expenses .widget-line:nth-child(2) { --bar:#b39aff }
+.expenses .widget-line:nth-child(3) { --bar:#ffc28a }
+.contract details { color:#ffc195; font-size:.94em; margin-top:6px; padding:7px 10px; background:#3b3134; border-radius:9px }
+.contract summary { cursor:pointer; font-weight:550; padding:3px 0 }
+.contract details div { margin-top:6px; color:#fff }
+.chat-replay { align-self:center; font:500 13px/1.4 "Chat Roboto",sans-serif; cursor:pointer; color:#c5ddff; background:#253552; border:1px solid #455c80; padding:9px 16px; border-radius:24px; margin:12px 0 4px }
+.chat-replay:hover { background:#374e72 }
