@@ -25,7 +25,10 @@ h2{letter-spacing:-.045em;font-weight:700}
 #features h3{font-weight:700;letter-spacing:-.025em}
 #features .card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#dbeaff17,transparent 70%);transform:translateX(-110%);transition:transform 1.55s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.card.enter,.steps li.enter{animation:rise 1.15s ease-out backwards;animation-delay:var(--delay)}
+@media (prefers-reduced-motion:no-preference){
+  #club .card.enter > :is(h3,p) { animation:rise 1.15s ease-out var(--delay,0ms) backwards }
+}
+.steps li.enter{animation:rise 1.15s ease-out backwards;animation-delay:var(--delay)}
 
 @media(max-width:1080px){
  .nav-in{height:auto;min-height:96px;padding-block:12px 46px;position:relative}
