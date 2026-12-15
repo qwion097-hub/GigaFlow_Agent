@@ -91,10 +91,83 @@ updateClock();
 const feed = device.querySelector('.v7-feed');
 const dateLabel = feed.querySelector('.v7-date');
 const originals = [...feed.querySelectorAll('.v7-arrival')];
+const ru = document.documentElement.lang.startsWith('ru');
+const widgets = ru ? [
+  ['План на день', ['Сегодня','Завтра'],
+    [['10:00','Интервью с клиентом'],['14:00','Макеты от Антона'],['17:30','Обсудить пилот']],
+    [['11:00','Созвон с Леной'],['15:00','Проверить договор'],['18:00','Отчёт по расходам']]],
+  ['Интервью с клиентом', ['Вопросы','Подготовка'],
+    [['01','Как вы выбирали продукт?'],['02','Что повлияло на решение?']],
+    [['01','Найти пять клиентов'],['02','Согласовать время встреч']]],
+  ['Расходы', ['Сегодня','Неделя'],
+    [['350 ₽','Такси до офиса'],['240 ₽','Кофе']],
+    [['900 ₽','Транспорт'],['720 ₽','Кофейни'],['890 ₽','Домен']]],
+  ['Договор.pdf', ['Оплата','Условия'],
+    [['Сумма','10 000 ₽'],['Срок','15 января']],
+    [['П. 2','Пеня 5% в день'],['П. 3','Автопродление']]]
+] : [
+  ['Daily plan', ['Today','Tomorrow'],
+    [['10:00','Customer interview'],['14:00','Designs from Anton'],['17:30','Pilot review']],
+    [['11:00','Call Lena'],['15:00','Review contract'],['18:00','Expense report']]],
+  ['Customer interview', ['Questions','Preparation'],
+    [['01','How did you choose a product?'],['02','What helped you decide?']],
+    [['01','Find five customers'],['02','Schedule interviews']]],
+  ['Expenses', ['Today','Week'],
+    [['₽350','Taxi to work'],['₽240','Coffee']],
+    [['₽900','Transport'],['₽720','Coffee shops'],['₽890','Domain']]],
+  ['Contract.pdf', ['Payment','Terms'],
+    [['Total','₽10,000'],['Due','January 15']],
+    [['§ 2','5% daily penalty'],['§ 3','Automatic renewal']]]
+];
+
+function buildWidget(index) {
+  const row = originals[1].cloneNode(true);
+  const card = row.querySelector('.v7-card');
+  card.classList.add('widget');
+  const [title, labels, ...pages] = widgets[index];
+  const heading = document.createElement('b');
+  heading.textContent = title;
+  const controls = document.createElement('div');
+  controls.className = 'widget-switch';
+  const content = document.createElement('div');
+  function select(page) {
+    [...controls.children].forEach((button,i) => button.setAttribute('aria-pressed', String(i === page)));
+    content.replaceChildren(...pages[page].map(([key,value]) => {
+      const line = document.createElement('div');
+      line.className = 'widget-line';
+      const label = document.createElement('strong');
+      label.textContent = key;
+      line.append(label,value);
+      return line;
+    }));
+  }
+  labels.forEach((label,i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.onclick = () => {
+      select(i);
+      if (!reduced.matches && visible) {
+        clearTimeout(timer);
+        timer = setTimeout(() => addMessage(true), 4500);
+      }
+    };
+    controls.append(button);
+  });
+  select(0);
+  card.replaceChildren(heading,controls,content,card.querySelector('time'));
+  return row;
+}
+const sequence = [() => buildWidget(0)];
+originals.forEach((row,i) => {
+  sequence.push(() => row.cloneNode(true));
+  if (i === 3 || i === 5 || i === 11) sequence.push(() => buildWidget(i === 3 ? 1 : i === 5 ? 2 : 3));
+});
+
 let next = 0, timer, frame, visible = false;
 function addMessage(animate) {
-  const row = originals[next].cloneNode(true);
-  next = (next + 1) % originals.length;
+  const row = sequence[next]();
+  next = (next + 1) % sequence.length;
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   const body = row.querySelector('.v7-arrival-body');
@@ -105,7 +178,7 @@ function addMessage(animate) {
 
   const start = performance.now();
   function draw(now) {
-    const t = (now - start)/1000;
+    const t = (now - start)/800;
     const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
     row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
     body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
@@ -116,7 +189,7 @@ function addMessage(animate) {
     if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  timer = setTimeout(() => addMessage(true), Math.min(5400, 2200 + body.textContent.trim().length*23));
+  timer = setTimeout(() => addMessage(true), Math.min(2900, 1220 + body.textContent.trim().length*13));
 }
 function resetChat() {
   clearTimeout(timer);
@@ -124,7 +197,7 @@ function resetChat() {
   feed.replaceChildren(dateLabel);
   next = 0;
   if (reduced.matches) {
-    originals.forEach(() => addMessage(false));
+    sequence.forEach(() => addMessage(false));
     viewport.scrollTop = 0;
   } else if (visible) {
     device.classList.add('play');

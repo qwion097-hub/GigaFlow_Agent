@@ -57,10 +57,10 @@ h2{letter-spacing:-.045em;font-weight:700}
 
 /* Cool studio lighting */
 :root { --green: #bbcfe7; }
-.sculpture { animation: drift 14s ease-in-out infinite alternate; }
+.sculpture { animation: drift 4s ease-in-out infinite alternate; }
 @keyframes drift {
-  from { rotate: -4deg; }
-  to { rotate: 5deg; }
+  from { rotate: -13deg; }
+  to { rotate: 13deg; }
 }
 #how .ink {
   --ink-card: #151b23;
@@ -130,7 +130,7 @@ h2{letter-spacing:-.045em;font-weight:700}
 }
 #features summary::-webkit-details-marker { display: none; }
 #features summary::after { content: '+'; font-size: 19px; }
-#features details[open] summary::after { content: 'Р В Р’В Р вЂ™Р’В Р В Р’В Р Р†Р вЂљР’В Р В Р’В Р В РІР‚В Р В Р вЂ Р В РІР‚С™Р РЋРІвЂћСћР В РІР‚в„ўР вЂ™Р’В¬Р В Р’В Р В РІР‚В Р В Р’В Р Р†Р вЂљРЎв„ўР В Р вЂ Р Р†Р вЂљРЎвЂєР РЋРЎвЂє'; }
+#features details[open] summary::after { content: "−"; }
 #features details p {
   margin: 12px 0 0;
   padding-left: 14px;
@@ -571,4 +571,33 @@ footer,.f-note { color: var(--muted); }
 @media (min-width: 951px) {
   .showcase { right: 8%; }
   .showcase .sculpture { width: 162%; }
+}
+
+.showcase .sculpture { filter:grayscale(1) blur(3px); opacity:.55 }
+.showcase::before {
+  content:""; position:absolute; inset:0 -16%; z-index:-2;
+  background:radial-gradient(ellipse closest-side,#30354299,transparent);
+  pointer-events:none;
+}
+#features .grid, #club .grid { gap:1px; background:var(--border); border-block:1px solid var(--border) }
+#features, #club, #memory { --cell-pad:clamp(16px,2vw,32px) }
+#features .card, #club .grid .card {
+  background:var(--bg); border:0; padding:28px var(--cell-pad); min-width:0;
+  grid-column:auto; text-align:left;
+}
+#club .grid .card p { max-width:none; margin:0 }
+#memory .rows { border-color:var(--border) }
+#memory .row { padding-inline:var(--cell-pad) }
+@media(max-width:1080px) {
+  #club .grid { grid-template-columns: minmax(0,1fr) }
+}
+#features .card > p { flex:none }
+#features details { margin-top:16px }
+#features summary { min-height:36px; line-height:1.3 }
+#features summary .collapse-label, #features details[open] .expand-label { display:none }
+#features details[open] .collapse-label { display:inline }
+#features summary::after { width:16px; text-align:center }
+@media(max-width:760px){
+  #features .card, #club .grid .card { padding:20px var(--cell-pad) }
+  #features details { margin-top:0 }
 }
