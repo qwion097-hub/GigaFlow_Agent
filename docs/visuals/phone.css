@@ -1,8 +1,8 @@
-.v7-phone { --vp: calc(100cqw/434); width: 100%; height: calc(890*var(--vp)); border-radius: calc(73.3*var(--vp)); box-shadow: inset 0 0 0 .5px #ffffff29,inset 0 1px 1.3px #ffffff38,0 calc(15*var(--vp)) calc(37*var(--vp)) #09221c4d,0 calc(2.7*var(--vp)) calc(8*var(--vp)) #09221c2e; background: linear-gradient(90deg, rgb(125, 149, 139) 0%, rgb(58, 76, 69) 1.6%, rgb(34, 48, 43) 4%, rgb(46, 62, 56) 30%, rgb(52, 70, 63) 50%, rgb(46, 62, 56) 70%, rgb(34, 48, 43) 96%, rgb(58, 76, 69) 98.4%, rgb(125, 149, 139) 100%); position: relative; }
-.v7-side { left: calc(-2.3*var(--vp)); top: calc(var(--top)*var(--vp)); width: calc(3.3*var(--vp)); height: calc(var(--h)*var(--vp)); border-radius: calc(1.3*var(--vp)); background: linear-gradient(90deg, rgb(34, 48, 43), rgb(75, 95, 87) 50%, rgb(34, 48, 43)); position: absolute; }
+.v7-phone { --vp: calc(100cqw/434); width: 100%; height: calc(890*var(--vp)); border-radius: calc(73.3*var(--vp)); box-shadow: inset 0 0 0 .5px #ffffff29,inset 0 1px 1.3px #ffffff38,0 calc(15*var(--vp)) calc(37*var(--vp)) #0000004d,0 calc(2.7*var(--vp)) calc(8*var(--vp)) #0000002e; background: linear-gradient(90deg, rgb(137, 137, 137) 0%, rgb(67, 67, 67) 1.6%, rgb(41, 41, 41) 4%, rgb(54, 54, 54) 30%, rgb(61, 61, 61) 50%, rgb(54, 54, 54) 70%, rgb(41, 41, 41) 96%, rgb(67, 67, 67) 98.4%, rgb(137, 137, 137) 100%); position: relative; }
+.v7-side { left: calc(-2.3*var(--vp)); top: calc(var(--top)*var(--vp)); width: calc(3.3*var(--vp)); height: calc(var(--h)*var(--vp)); border-radius: calc(1.3*var(--vp)); background: linear-gradient(90deg, rgb(41, 41, 41), rgb(85, 85, 85) 50%, rgb(41, 41, 41)); position: absolute; }
 .v7-side.is-right { left: auto; right: calc(-2.3*var(--vp)); }
 .v7-body-clip { border-radius: inherit; clip-path: inset(0 round calc(73.3*var(--vp))); isolation: isolate; position: absolute; inset: 0px; overflow: hidden; transform: translateZ(0px); mask-image: -webkit-radial-gradient(center, rgb(255, 255, 255), rgb(0, 0, 0)); }
-.v7-rim { inset: calc(4.67*var(--vp)); border-radius: calc(68.7*var(--vp)); background: rgb(5, 7, 6); position: absolute; overflow: hidden; box-shadow: rgba(255, 255, 255, 0.07) 0px 0px 0px 1px inset; }
+.v7-rim { inset: calc(4.67*var(--vp)); border-radius: calc(68.7*var(--vp)); background: rgb(6, 6, 6); position: absolute; overflow: hidden; box-shadow: rgba(255, 255, 255, 0.07) 0px 0px 0px 1px inset; }
 .v7-phone-screen { left: calc(11.33*var(--vp)); top: calc(11.33*var(--vp)); width: calc(402*var(--vp)); height: calc(858*var(--vp)); border-radius: calc(57.3*var(--vp)); clip-path: inset(0 round calc(57.3*var(--vp))); isolation: isolate; color: #f5f6fa; background: #10121a; font-family: -apple-system, BlinkMacSystemFont, "Chat Roboto", sans-serif; position: absolute; overflow: hidden; transform: translateZ(0px); mask-image: -webkit-radial-gradient(center, rgb(255, 255, 255), rgb(0, 0, 0)); }
 .v7-status { height: calc(54*var(--vp)); z-index: 6; pointer-events: none; position: absolute; inset: 0px 0px auto; }
 .v7-clock { left: calc(60*var(--vp)); top: calc(33*var(--vp)); font-weight: 600; font-size: calc(18*var(--vp)); letter-spacing: calc(-.2*var(--vp)); font-variant-numeric: tabular-nums; position: absolute; transform: translate(-50%, -52%); }
@@ -12,12 +12,12 @@
 .v7-home { z-index: 8; bottom: calc(8*var(--vp)); width: calc(134*var(--vp)); height: calc(5*var(--vp)); margin-left: calc(-67*var(--vp)); border-radius: calc(3*var(--vp)); pointer-events: none; background: #f5f6fa; position: absolute; left: 50%; }
 .v7-screen { font-size: max(14px,calc(17*var(--vp))); line-height: max(18.5px,calc(22.5*var(--vp))); letter-spacing: calc(-.15*var(--vp)); position: absolute; inset: 0px; overflow: hidden; }
 .v7-wall { object-fit: fill; pointer-events: none; width: 100%; height: 100%; position: absolute; inset: 0px; }
-.v7-viewport { inset: calc(116*var(--vp))0 calc(104*var(--vp)); scrollbar-width: none; scroll-behavior: auto; outline-offset: calc(-3*var(--vp)); position: absolute; overflow: auto; }
+.v7-viewport { inset: calc(116*var(--vp))0 calc(88*var(--vp)); scrollbar-width: none; scroll-behavior: auto; outline-offset: calc(-3*var(--vp)); position: absolute; overflow: auto; }
 .v7-viewport::-webkit-scrollbar { display: none; }
 .v7-feed { min-height: 100%; padding: 0 0 calc(2*var(--vp)); flex-direction: column; justify-content: flex-end; display: flex; }
 .v7-date { color: rgb(255, 255, 255); padding: calc(3*var(--vp)) calc(10*var(--vp)); border-radius: calc(12*var(--vp)); font-size: calc(14*var(--vp)); line-height: calc(18*var(--vp)); margin: calc(4*var(--vp))0 calc(10*var(--vp)); background: rgba(23, 50, 42, 0.66); align-self: center; font-weight: 600; }
 .v7-edge-top { height: calc(122*var(--vp)); backdrop-filter: blur(calc(22*var(--vp))) saturate(1.2); box-shadow: 0 calc(.6*var(--vp))0#1e321e1f; pointer-events: none; background: #1b1d26f5; position: absolute; inset: 0px 0px auto; }
-.v7-edge-bottom { bottom: 0px; left: 0px; right: 0px; top: calc(758*var(--vp)); backdrop-filter: blur(calc(22*var(--vp))) saturate(1.2); box-shadow: 0 calc(-.6*var(--vp))0#1e321e1f; pointer-events: none; background: #1b1d26f5; position: absolute; }
+.v7-edge-bottom { bottom: 0px; left: 0px; right: 0px; top: calc(770*var(--vp)); backdrop-filter: blur(calc(22*var(--vp))) saturate(1.2); box-shadow: 0 calc(-.6*var(--vp))0#1e321e1f; pointer-events: none; background: #1b1d26f5; position: absolute; }
 .v7-glass { border-radius:calc(20*var(--vp)); background:#2b2e39; box-shadow:inset 0 0 0 1px #ffffff0a; justify-content: center; align-items: center; display: flex; }
 .v7-header > span { top: calc(66*var(--vp)); height: calc(40*var(--vp)); position: absolute; }
 .v7-back { left: calc(15*var(--vp)); width: calc(54*var(--vp)); gap: calc(3*var(--vp)); }
@@ -29,7 +29,7 @@
 .v7-avatar { left: calc(347*var(--vp)); width: calc(40*var(--vp)); padding: calc(2*var(--vp)); }
 .v7-avatar > span { border-radius: 50%; place-items: center; width: 100%; height: 100%; display: grid; overflow: hidden; }
 .v7-avatar img { object-fit: contain; width: 77%; height: 77%; }
-.v7-composer > :is(span, button) { top: calc(768*var(--vp)); height: calc(36*var(--vp)); justify-content: center; align-items: center; display: flex; position: absolute; }
+.v7-composer > :is(span, button) { top: calc(780*var(--vp)); height: calc(40*var(--vp)); justify-content: center; align-items: center; display: flex; position: absolute; }
 .v7-composer svg { fill: none; stroke: #f5f6fa; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
 .v7-clip { left: calc(10*var(--vp)); width: calc(36*var(--vp)); }
 .v7-mic { left: calc(358*var(--vp)); width: calc(36*var(--vp)); }
@@ -58,7 +58,7 @@
 .v7-card small,.v7-card .wave,.v7-card svg { color:#a6dcff }
 .v7-card svg { width:20px; height:20px; float:left; margin-right:6px }
 .v7-card time { float:right; margin-left:6px; font-size:11px; color:#b8c3d2 }
-.v7-card time span { letter-spacing:-3px; margin:0 3px; color:#9fdaff }
+
 @media(max-width:760px){ .demo-device { max-width:290px } }
 @media(prefers-reduced-motion:no-preference){
   .v7-device.play { animation:v7-phone-rise 1.35s both }
@@ -106,3 +106,17 @@
 .v7-card .wave { height:27px }
 .v7-card time:empty { display:none }
 .v7-card time { font-variant-numeric:tabular-nums }
+
+.v7-card time { white-space:nowrap }
+.v7-card time svg { width:17px; height:11px; margin:0 0 0 3px; float:none; display:inline; vertical-align:-1px; color:#a6ddff }
+.v7-card.widget { width:89%; padding:11px 12px 8px; white-space:normal }
+.widget-switch { display:flex; padding:3px; gap:3px; margin:8px 0; background:#171a24; border-radius:10px }
+.widget-switch button {
+  flex:1; color:#c4cada; border:none; background:transparent; border-radius:8px;
+  font-weight:500; font-family:inherit; font-size:13px; min-height:32px; cursor:pointer;
+}
+.widget-switch button[aria-pressed=true] { background:#414a61; color:#fff }
+.widget-switch button:focus-visible { outline:2px solid #93ccff }
+.widget-line { display:flex; align-items:baseline; gap:8px; padding:5px 0; font-size: .95em }
+.widget-line strong { color:#9ad1ff; font-size:.92em; min-width:3.4em; font-weight:500 }
+.widget-line + .widget-line { border-top:1px solid #ffffff14 }
