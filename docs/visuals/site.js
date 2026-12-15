@@ -160,6 +160,7 @@ function buildWidget(index) {
     return row;
   }
   if (index === 3) {
+    heading.textContent = ru ? 'Условия оплаты' : 'Payment terms';
     select(0);
     const terms = document.createElement('details');
     const summary = document.createElement('summary');
