@@ -76,17 +76,50 @@ function bindCalendar(root) {
     });
 }
 
-let next = 0, timer, frame, visible = false;
+let next = 0, timer, visible = false;
+const panel = device.querySelector('.demo-preview');
+const triggers = [...device.querySelectorAll('[data-preview]')];
+function showPreview(active) {
+  clearTimeout(timer);
+  panel.hidden = !active;
+  triggers.forEach(button => button.setAttribute('aria-expanded', String(button === active)));
+  if (active) {
+    panel.querySelectorAll('section').forEach(section => section.hidden = section.id !== active.dataset.preview);
+  } else schedule(1800);
+}
+triggers.forEach(button => button.onclick = () => showPreview(button.getAttribute('aria-expanded') === 'true' ? null : button));
+panel.querySelector('button').onclick = () => showPreview(null);
+device.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !panel.hidden) {
+    triggers.find(b => b.getAttribute('aria-expanded') === 'true')?.focus();
+    showPreview(null);
+  }
+});
+
+// Measure the previous bubble once, then animate the whole feed on the compositor.
+function appendBubble(node, animate) {
+  const anchor = thinking.isConnected ? thinking.previousElementSibling : feed.lastElementChild;
+  const before = anchor.getBoundingClientRect().bottom;
+  feed.getAnimations().forEach(animation => animation.cancel());
+  thinking.remove();
+  feed.append(node);
+  if (!animate) return;
+  viewport.scrollTop = viewport.scrollHeight;
+  const offset = before - anchor.getBoundingClientRect().bottom;
+  const duration = node === thinking ? 370 : Math.min(900, 480 + Math.abs(offset)*1.5);
+  feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
+    {duration, easing:'cubic-bezier(.32,0,.18,1)'});
+  if (node !== thinking) node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
+}
 const thinking = document.createElement('div');
 thinking.className = 'v7-thinking';
 thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
 function schedule(delay) {
   clearTimeout(timer);
-  if (visible && !reduced.matches && next < originals.length) {
+  if (visible && panel.hidden && !reduced.matches && next < originals.length) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
-        feed.append(thinking);
-        viewport.scrollTo({top:viewport.scrollHeight, behavior:"smooth"});
+        appendBubble(thinking, true);
         schedule(delay - 800);
       }, 800);
     } else {
@@ -102,31 +135,13 @@ function addMessage(animate) {
   if (row.querySelector('.v7w-day')) bindCalendar(row);
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
-  const body = row.querySelector('.v7-arrival-body');
-
-
-  const reserved = thinking.isConnected ? thinking.offsetHeight + parseFloat(getComputedStyle(thinking).marginTop) : 0;
-  thinking.remove();
-  feed.append(row);
+  appendBubble(row, animate);
   if (!animate) return;
-
-  // Reserve the thinking bubble's space and ease to the final height once.
-  const height = row.getBoundingClientRect().height;
-  const start = performance.now();
-  function draw(now) {
-    const progress = Math.min(1, (now - start) / 760);
-    const eased = progress * progress * (3 - 2 * progress);
-    row.style.height = progress === 1 ? '' : (reserved + (height - reserved) * eased) + 'px';
-    body.style.opacity = progress === 1 ? '' : eased;
-    viewport.scrollTop = viewport.scrollHeight;
-    if (progress < 1) frame = requestAnimationFrame(draw);
-  }
-  draw(start);
   schedule(row.querySelector(".widget") ? 2450 : 1650);
 }
 function resetChat() {
   clearTimeout(timer);
-  cancelAnimationFrame(frame);
+  feed.getAnimations().forEach(animation => animation.cancel());
   feed.replaceChildren(dateLabel);
   next = 0;
   if (reduced.matches) {
