@@ -52,43 +52,75 @@ document.querySelectorAll('#features .card, #install li, #club .card').forEach(c
   card.style.setProperty('--delay', (index % 3) * 165 + 'ms');
   reveal.observe(card);
 });
-const phone = document.querySelector('.phone');
-const showcase = phone.closest('.showcase');
-const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+const device = document.querySelector('.v7-device');
+const viewport = device.querySelector('.v7-viewport');
+const tabs = [...document.querySelectorAll('.demo-tabs button')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let frame, selected = 0;
 
-const phoneObserver = new IntersectionObserver(([entry]) => {
-  if (entry.intersectionRatio >= .25) {
-    phone.classList.add('in-view');
-  } else if (!entry.isIntersecting) {
-    phone.classList.remove('in-view');
-  }
-}, { threshold: [0, .25] });
-phoneObserver.observe(phone);
-
-showcase.addEventListener('pointermove', event => {
-  if (!motion.matches || !finePointer.matches || event.pointerType === 'touch') return;
-  const bounds = showcase.getBoundingClientRect();
-  const x = (event.clientX - bounds.left) / bounds.width - .5;
-  const y = (event.clientY - bounds.top) / bounds.height - .5;
-  phone.style.setProperty('--yaw', (x * 10) + 'deg');
-  phone.style.setProperty('--pitch', (-y * 7) + 'deg');
-});
-showcase.addEventListener('pointerleave', () => {
-  phone.style.removeProperty('--yaw');
-  phone.style.removeProperty('--pitch');
-});
-
-const scenarios = document.querySelectorAll('.scenarios button');
-for (const button of scenarios) {
-  button.addEventListener('click', () => {
-    for (const option of scenarios) {
-      const active = option === button;
-      option.setAttribute('aria-pressed', String(active));
-      document.getElementById(option.getAttribute('aria-controls')).hidden = !active;
-    }
-  });
+function spring(t, damping, stiffness) {
+  const d = damping / 2;
+  const w = Math.sqrt(stiffness - d*d);
+  return 1 - Math.exp(-d*t)*(Math.cos(w*t) + d/w*Math.sin(w*t));
 }
+
+function splitWords(card) {
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (!node.parentElement.closest('time,svg,.wave')) nodes.push(node);
+  }
+  for (const node of nodes) {
+    node.replaceWith(...node.data.split(/(\s+)/).map(part => {
+      if (!part.trim()) return part;
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.textContent = part;
+      return span;
+    }));
+  }
+}
+device.querySelectorAll('.v7-card:not(.sent)').forEach(splitWords);
+
+function play(index, delay = 0) {
+  cancelAnimationFrame(frame);
+  selected = index;
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('aria-pressed', String(i === index));
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
+  });
+  const messages = [...device.querySelectorAll('.demo-thread:not([hidden]) .v7-arrival')].map(row => ({
+    row, body: row.querySelector('.v7-arrival-body'), words: [...row.querySelectorAll('.word')]
+  }));
+  const start = performance.now() + delay;
+  function draw(now) {
+    const elapsed = reduced.matches ? Infinity : (now - start)/1000;
+    messages.forEach(({row, body, words}, i) => {
+      const t = Math.max(0, elapsed - i*1.55);
+      const done = t >= 1.4;
+      const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
+      row.style.gridTemplateRows = done ? '' : spring(t,17,170)+'fr';
+      body.style.transform = done ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
+      body.style.opacity = done ? '' : 1-fade;
+      body.style.filter = fade ? 'blur(calc('+4*fade+' * var(--vp)))' : '';
+      words.forEach((word,j) => word.style.opacity = done ? '' : Math.min(1,Math.max(0,((t-.1)*25-j)/3)));
+    });
+    viewport.scrollTop = viewport.scrollHeight;
+    if (elapsed < (messages.length-1)*1.55+1.4) frame = requestAnimationFrame(draw);
+  }
+  draw(performance.now());
+}
+const entrance = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  entrance.disconnect();
+  device.classList.add('play');
+  play(selected, 420);
+});
+entrance.observe(device);
+tabs.forEach((tab, i) => tab.addEventListener('click', () => play(i)));
+device.querySelector('.v7-menu').addEventListener('click', () => play((selected+1)%tabs.length));
+reduced.addEventListener('change', () => play(selected));
 
 const navigation = document.querySelector('.nav-links');
 const menuToggle = navigation.querySelector('.menu-toggle');
