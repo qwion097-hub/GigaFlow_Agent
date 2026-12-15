@@ -125,7 +125,6 @@
   width:40px; height:40px; padding:9px; border-radius:12px;
   background:#487fc1; color:white; margin:0;
 }
-.v7-card.pdf > svg { background:#bf5160 }
 .v7-card.pdf { min-width:71% }
 .preview .file-title { padding:0; font-weight:550; line-height:1.25 }
 .preview .file-title small { margin-top:3px; font-weight:400; color:#c1d3ea }
@@ -139,8 +138,8 @@
   content:""; position:absolute; inset:auto 0 3px; height:5px; border-radius:5px;
   background:linear-gradient(90deg,var(--bar,#76baff) var(--part),#404454 var(--part));
 }
-.expenses .widget-line:nth-child(2) { --bar:#b39aff }
-.expenses .widget-line:nth-child(3) { --bar:#ffc28a }
-.contract details { color:#ffc195; font-size:.94em; margin-top:6px; padding:7px 10px; background:#3b3134; border-radius:9px }
+.expenses .widget-line:nth-child(2) { --bar:#5899dc }
+.expenses .widget-line:nth-child(3) { --bar:#487fc1 }
+.contract details { color:#a6d4ff; font-size:.94em; margin-top:6px; padding:7px 10px; background:#253852; border-radius:9px }
 .contract summary { cursor:pointer; font-weight:550; padding:3px 0 }
 .contract details div { margin-top:6px; color:#fff }
