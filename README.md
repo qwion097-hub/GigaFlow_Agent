@@ -17,6 +17,8 @@
 
 [Site](https://timurthenix-glitch.github.io/GigaFlow_Agent) · [Use cases](#why-people-run-iva) · [Features](#features) · [Install](#install) · [Memory](#the-memory-tree) · [What's new](#whats-new) · [Docs](#documentation)
 
+[GigaFlow · Ubuntu setup, models and limits](./GIGAFLOW.md#english)
+
 </div>
 
 ---
@@ -34,7 +36,7 @@ Install Giga for me, instructions: https://timurthenix-glitch.github.io/GigaFlow
 Or run the installer yourself:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash
 ```
 
 ## Why people run Iva
@@ -124,7 +126,7 @@ Or run the installer yourself.
 One command on any Ubuntu/Debian box — a fresh VPS or your own machine:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh | bash
 ```
 
 1. Get a bot token from [@BotFather](https://t.me/BotFather).
@@ -133,14 +135,14 @@ curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/m
 
 Brand-new VPS, still logged in as root? Run `bash <(curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/bootstrap.sh)` first: it creates your sudo user (with lingering enabled), updates the box, and turns on a firewall, fail2ban and SSH hardening. It asks three things — a login, its password, and the timezone — and no SSH key. Then log in as that user with that password and run the installer above. Details: [docs/install.md](docs/install.md).
 
-Install as a normal user, not as root — Iva's shell tool runs as whoever installed it. Headless installs take `--skip-setup` or `--non-interactive`. Prefer to read before you run? Fetch it with `curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/main/install.sh -o install.sh`, read it, then `bash install.sh`. Wizard walkthrough and an SSH primer for first-time VPS owners: [docs/install.md](docs/install.md).
+Install as a normal user, not as root — Iva's shell tool runs as whoever installed it. Headless installs take `--skip-setup` or `--non-interactive`. Prefer to read before you run? Fetch it with `curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/install.sh -o install.sh`, read it, then `bash install.sh`. Wizard walkthrough and an SSH primer for first-time VPS owners: [docs/install.md](docs/install.md).
 
 ### Updates
 
 - `iva update` installs releases only (`vX.Y.Z` tags) — the default.
 - `main` holds releases only; every accepted change lands in the `beta` branch first.
 - `iva beta` turns on beta updates: the tip of the `beta` branch; `iva stable` turns them off and goes back to `main` (nothing is rolled back — the next release catches up). Then run `iva update`.
-- A new installation on beta: `curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/main/beta/install.sh | IVA_BETA=1 bash`.
+- A new installation on beta: `curl -fsSL https://raw.githubusercontent.com/timurthenix-glitch/GigaFlow_Agent/beta/install.sh | IVA_BETA=1 bash`.
 - The same switch is in Telegram: `/menu` → 🛠 Maintenance → 🧪 Updates. `iva version` shows which one is on.
 
 ### The first minute
