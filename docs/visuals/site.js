@@ -47,7 +47,7 @@ const reveal = new IntersectionObserver(entries => {
     reveal.unobserve(entry.target);
   }
 }, {threshold: .12});
-document.querySelectorAll('#features .card, #install li, #club .card').forEach(card => {
+document.querySelectorAll('#install li, #club .card').forEach(card => {
   const index = Array.from(card.parentElement.children).indexOf(card);
   card.style.setProperty('--delay', (index % 3) * 165 + 'ms');
   reveal.observe(card);
