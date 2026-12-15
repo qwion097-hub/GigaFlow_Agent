@@ -164,3 +164,16 @@
 .contract details { color:#a6d4ff; font-size:.94em; margin:0; padding:7px 10px; background:#253852; border-radius:9px }
 .contract summary { cursor:pointer; font-weight:550; padding:3px 0 }
 .contract details div { margin-top:6px; color:#fff }
+
+.v7-thinking {
+  align-self:flex-start;
+  margin:calc(10*var(--vp)) 0 0 calc(12*var(--vp));
+  padding:calc(6*var(--vp)) calc(12*var(--vp));
+  border-radius:calc(12*var(--vp));
+  color:#d0d5e0;
+  background:#2b2e39;
+  font-size:max(14px,calc(16*var(--vp)));
+  line-height:max(18.5px,calc(21*var(--vp)));
+  animation:thinking-in .18s ease-out;
+}
+@keyframes thinking-in { from { opacity:0; transform:translateY(3px) } }
