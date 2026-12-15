@@ -119,3 +119,44 @@
 .iva-card .v7w-wx-tiles b { white-space:nowrap }
 .iva-card .v7w-row em { max-width:45%; white-space:normal }
 .iva-card .v7w-wd.is-today small { color:white }
+.v7-card.widget,.v7-card:not(.sent) {
+  background:#101115; color:#f4f5fa; color-scheme:dark;
+  box-shadow:inset 0 0 0 1px #ffffff13;
+  padding:11px 12px 8px;
+}
+.v7-card.widget { width:90%; max-width:90% }
+.iva-card .v7w small,.iva-card time,.v7w-hint,.v7w-ahead b { color:#aab3c3 }
+.iva-card .v7w-wx-tiles small,.iva-card .v7w-game small { color:#c1d2e5 }
+.v7w-tabs { background:#22242c }
+.v7w-tabs button { color:#bbc2cf }
+.v7w-tabs button[aria-pressed="true"] { background:#3b4457; color:#fff }
+.v7w-tabs button:not([aria-pressed="true"]):hover { background:#303541; color:#fff }
+.v7w-ev:not(:last-child)::before,.v7w-bar { background:#374052 }
+.v7w-ev i { background:#101115; border-color:#68778d }
+.v7w-ev.is-now b,.v7w-ev.is-now span { color:#80bcff }
+.v7w-wx-top,.v7w-wx-hours div,.v7w-wx-note { color:#eef5ff }
+.iva-card .v7w-weather { background:#101115; padding:12px 12px 31px }
+.iva-card .v7w-wx-tiles div { background:#202735; text-align:center }
+.iva-card .v7w-wx-advice { color:#a7ceff }
+.iva-card:has(.v7w-weather) time { right:12px; bottom:8px; color:#aab3c3 }
+.v7w-row { border-color:#ffffff19 }
+.v7w-row em { color:#b9c7db }
+.v7w-row.is-late em { color:#ff9999 }
+.v7w-row.is-stuck em { color:#ffd08a }
+.v7w-row.is-yours em { color:#89c3ff }
+.v7w-map svg { filter:invert(.9) hue-rotate(180deg) }
+.v7w-tag { background:#252f40; color:#fff }
+.v7w-game-hint { right:calc(12*var(--vp)); text-align:center }
+.v7w-order progress { accent-color:#74b4fb }
+.iva-card .v7w svg { animation:none }
+.v7-card.widget > time { display:block; float:none; text-align:right; margin:7px 0 0 }
+.v7-card.contract > time,.v7-card:has(.v7w-weather) > time { margin:0 }
+.iva-card .v7w-wx-hours { margin-inline:0 }
+.iva-card .v7w-wx-hours span { white-space:nowrap }
+.iva-card .v7w-wx-tiles { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.iva-card .v7w-wx-sun { margin-right:0 }
+.iva-card .v7w-ev:not(.is-now) i { background:#78869c; box-shadow:none }
+.iva-card .v7w-ev:not(:last-child)::before { transform:translateX(-50%) }
+.iva-card .v7w-map svg { filter:invert(.9) hue-rotate(180deg) grayscale(.7) }
+.v7-card.iva-card:has(.v7w-weather) { padding:0 }
+.v7-card.iva-card:has(.v7w-weather) time { position:absolute; bottom:8px; right:12px }

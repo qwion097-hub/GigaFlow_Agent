@@ -55,31 +55,6 @@ document.querySelectorAll('#install li, #club .card').forEach(card => {
 const device = document.querySelector('.v7-device');
 const viewport = device.querySelector('.v7-viewport');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-function spring(t, damping, stiffness) {
-  const d = damping / 2;
-  const w = Math.sqrt(stiffness - d*d);
-  return 1 - Math.exp(-d*t)*(Math.cos(w*t) + d/w*Math.sin(w*t));
-}
-
-function splitWords(card) {
-  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
-    if (!node.parentElement.closest('time,svg,.wave')) nodes.push(node);
-  }
-  for (const node of nodes) {
-    node.replaceWith(...node.data.split(/(\s+)/).map(part => {
-      if (!part.trim()) return part;
-      const span = document.createElement('span');
-      span.className = 'word';
-      span.textContent = part;
-      return span;
-    }));
-  }
-}
-device.querySelectorAll('.v7-card:not(.sent)').forEach(splitWords);
-
 const clock = device.querySelector('.v7-clock');
 const formatTime = new Intl.DateTimeFormat('ru-RU', {hour:'2-digit', minute:'2-digit'});
 function updateClock() {
@@ -260,51 +235,6 @@ function demoWidget(index) {
   return row;
 }
 
-// The source timeline uses 60 frames per second.
-function widgetMotion(root) {
-  const all = attr => [...root.querySelectorAll('[data-'+attr+']')];
-  const tracks = [];
-  const ease = (t,a,b) => 1-(1-Math.min(1,Math.max(0,(t-a)/(b-a))))**3;
-  for(const el of all('in')) {
-    const a = +el.dataset.in*4;
-    tracks.push(t=>{
-      el.style.opacity = ease(t,a,a+14);
-      el.style.transform = 'translateY(calc('+8*(1-ease(t,a,a+20))+' * var(--vp)))';
-    });
-  }
-  for(const el of all('fade')) {
-    const a = +el.dataset.fade;
-    tracks.push(t=>el.style.opacity= ease(t,a,a+16));
-  }
-  for(const el of all('grow')) {
-    const a = +el.dataset.grow;
-    tracks.push(t=>el.style.transform='scaleX('+ease(t,a,a+26)+')');
-  }
-  for(const el of all('draw')) {
-    const [a,b] = el.dataset.draw.split(',').map(Number);
-    const car = root.querySelector('[data-car]');
-    const length = el.getTotalLength();
-    tracks.push(t=>{
-      const u = Math.min(1,Math.max(0,(t-a)/(b-a)));
-      const f = u<.5 ? 4*u**3 : 1-4*(1-u)**3;
-      el.style.strokeDashoffset = 1-f;
-      if(car) {
-        const pt = el.getPointAtLength(f*length);
-        car.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
-        root.querySelector('[data-eta-bar]').style.transform='scaleX('+f+')';
-      }
-    });
-    for(const dot of all('pop')) {
-      const x = +dot.dataset.pop;
-      const at = a+(x<.5?Math.cbrt(x/4):1-Math.cbrt((1-x)/4))*(b-a)-2;
-      tracks.push(t=>{
-        dot.style.opacity=ease(t,at,at+8);
-        dot.style.transform='scale('+(.5+.5*spring(Math.max(0,t-at)/60,12,210))+')';
-      });
-    }
-  }
-  return t=>tracks.forEach(fn=>fn(t));
-}
 const message = i => () => originals[i].cloneNode(true);
 const sequence = [
   () => demoWidget(0), () => demoWidget(1), () => demoWidget(2), message(0), message(1), () => buildWidget(1),
@@ -320,46 +250,42 @@ function schedule(delay) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
         feed.append(thinking);
-        viewport.scrollTop = viewport.scrollHeight;
-        schedule(delay - 340);
-      }, 340);
+        viewport.scrollTo({top:viewport.scrollHeight, behavior:"smooth"});
+        schedule(delay - 800);
+      }, 800);
     } else {
       timer = setTimeout(() => addMessage(true), delay);
     }
   }
 }
 feed.addEventListener('click', event => {
-  if (event.target.closest('.widget')) schedule(2200);
+  if (event.target.closest('.widget')) schedule(3500);
 });
 function addMessage(animate) {
   const row = sequence[next++]();
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   const body = row.querySelector('.v7-arrival-body');
-  const words = [...row.querySelectorAll('.word')];
+
 
   const reserved = thinking.isConnected ? thinking.offsetHeight + parseFloat(getComputedStyle(thinking).marginTop) : 0;
   thinking.remove();
   feed.append(row);
   if (!animate) return;
 
-  const motion = widgetMotion(row);
+  // Reserve the thinking bubble's space and ease to the final height once.
+  const height = row.getBoundingClientRect().height;
   const start = performance.now();
   function draw(now) {
-    const t = (now - start)/1000;
-    motion(t*60);
-    if (reserved) row.style.minHeight = t < 0.5 ? reserved + "px" : "";
-    const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
-    row.style.gridTemplateRows = t >= 1 ? '' : spring(t,17,170)+'fr';
-    body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
-    body.style.opacity = 1-fade;
-    body.style.filter = fade ? 'blur(calc('+4*fade+' * var(--vp)))' : '';
-    words.forEach((word,j) => word.style.opacity = Math.min(1,Math.max(0,((t-.1)*25-j)/3)));
-    if (feed.lastElementChild === row) viewport.scrollTop = viewport.scrollHeight;
-    if (t < Math.max(1.48,words.length/25+.3) && row.isConnected) frame = requestAnimationFrame(draw);
+    const progress = Math.min(1, (now - start) / 760);
+    const eased = progress * progress * (3 - 2 * progress);
+    row.style.height = progress === 1 ? '' : (reserved + (height - reserved) * eased) + 'px';
+    body.style.opacity = progress === 1 ? '' : eased;
+    viewport.scrollTop = viewport.scrollHeight;
+    if (progress < 1) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  schedule(row.querySelector(".v7w-game") ? 3600 : row.querySelector(".widget") ? 1950 : 1150);
+  schedule(row.querySelector(".v7w-game") ? 3600 : row.querySelector(".widget") ? 2450 : 1650);
 }
 function resetChat() {
   clearTimeout(timer);
@@ -380,7 +306,7 @@ const entrance = new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   if (!visible) clearTimeout(timer);
   else if (!next) resetChat();
-  else schedule(1150);
+  else schedule(1650);
 });
 entrance.observe(device);
 reduced.addEventListener('change', resetChat);
