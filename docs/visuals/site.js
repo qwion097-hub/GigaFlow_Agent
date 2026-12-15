@@ -171,6 +171,11 @@ function buildWidget(index) {
       item.textContent = key+' · '+value;
       terms.append(item);
     }
+    terms.addEventListener('toggle', () => {
+      const bottom = viewport.getBoundingClientRect().bottom;
+      const overflow = card.getBoundingClientRect().bottom - bottom + 6;
+      if (overflow > 0) viewport.scrollTop += Math.ceil(overflow);
+    });
     card.replaceChildren(heading,content,terms,card.querySelector('time'));
     return row;
   }
@@ -191,10 +196,21 @@ const sequence = [
   message(4), message(5), () => buildWidget(2), message(8), () => buildWidget(3)
 ];
 let next = 0, timer, frame, visible = false;
+const thinking = document.createElement('div');
+thinking.className = 'v7-thinking';
+thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
 function schedule(delay) {
   clearTimeout(timer);
   if (visible && !reduced.matches && next < sequence.length) {
-    timer = setTimeout(() => addMessage(true), delay);
+    if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
+      timer = setTimeout(() => {
+        feed.append(thinking);
+        viewport.scrollTop = viewport.scrollHeight;
+        schedule(delay - 340);
+      }, 340);
+    } else {
+      timer = setTimeout(() => addMessage(true), delay);
+    }
   }
 }
 feed.addEventListener('click', event => {
@@ -207,12 +223,15 @@ function addMessage(animate) {
   const body = row.querySelector('.v7-arrival-body');
   const words = [...row.querySelectorAll('.word')];
 
+  const reserved = thinking.isConnected ? thinking.offsetHeight + parseFloat(getComputedStyle(thinking).marginTop) : 0;
+  thinking.remove();
   feed.append(row);
   if (!animate) return;
 
   const start = performance.now();
   function draw(now) {
     const t = (now - start)/530;
+    if (reserved) row.style.minHeight = t < 0.5 ? reserved + "px" : "";
     const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
     row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
     body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';

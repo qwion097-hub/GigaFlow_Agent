@@ -25,7 +25,10 @@ h2{letter-spacing:-.045em;font-weight:700}
 #features h3{font-weight:700;letter-spacing:-.025em}
 #features .card::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,#dbeaff17,transparent 70%);transform:translateX(-110%);transition:transform 1.55s}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-.card.enter,.steps li.enter{animation:rise 1.15s ease-out backwards;animation-delay:var(--delay)}
+@media (prefers-reduced-motion:no-preference){
+  #club .card.enter > :is(h3,p) { animation:rise 1.15s ease-out var(--delay,0ms) backwards }
+}
+.steps li.enter{animation:rise 1.15s ease-out backwards;animation-delay:var(--delay)}
 
 @media(max-width:1080px){
  .nav-in{height:auto;min-height:96px;padding-block:12px 46px;position:relative}
@@ -600,4 +603,21 @@ footer,.f-note { color: var(--muted); }
 @media(max-width:760px){
   #features .card, #club .grid .card { padding:20px var(--cell-pad) }
   #features details { margin-top:0 }
+}
+#features .grid { border:0; background:transparent; overflow:hidden }
+#features .card { box-shadow:1px 1px 0 var(--border) }
+@media(min-width:761px) {
+  #features .card { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0 }
+}
+@media(min-width:1081px) {
+  #features .grid { grid-template-columns:1fr calc((100% + 2 * var(--cell-pad)) / 3) 1fr }
+  #features .card:nth-child(3n+1) { padding-left:0 }
+  #features .card:nth-child(3n) { padding-right:0 }
+}
+@media(min-width:761px) and (max-width:1080px) {
+  #features .card:nth-child(odd) { padding-left:0 }
+  #features .card:nth-child(even) { padding-right:0 }
+}
+@media(max-width:760px) {
+  #features .card { padding-inline:0 }
 }
