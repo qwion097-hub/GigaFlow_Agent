@@ -171,6 +171,11 @@ function buildWidget(index) {
       item.textContent = key+' · '+value;
       terms.append(item);
     }
+    terms.addEventListener('toggle', () => {
+      const bottom = viewport.getBoundingClientRect().bottom;
+      const overflow = card.getBoundingClientRect().bottom - bottom + 6;
+      if (overflow > 0) viewport.scrollTop += Math.ceil(overflow);
+    });
     card.replaceChildren(heading,content,terms,card.querySelector('time'));
     return row;
   }
