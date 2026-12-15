@@ -144,5 +144,3 @@
 .contract details { color:#ffc195; font-size:.94em; margin-top:6px; padding:7px 10px; background:#3b3134; border-radius:9px }
 .contract summary { cursor:pointer; font-weight:550; padding:3px 0 }
 .contract details div { margin-top:6px; color:#fff }
-.chat-replay { align-self:center; font:500 13px/1.4 "Chat Roboto",sans-serif; cursor:pointer; color:#c5ddff; background:#253552; border:1px solid #455c80; padding:9px 16px; border-radius:24px; margin:12px 0 4px }
-.chat-replay:hover { background:#374e72 }
