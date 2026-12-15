@@ -51,7 +51,7 @@
   24%, 100% { opacity: 0; transform: scale(2); }
 }
 @keyframes v7-phone-rise {
-  0% { opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); transform: translateY(34%) rotate(-3deg); }
+  0% { opacity: .65; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); transform: translateY(34%) rotate(-3deg); }
   12% { opacity: 1; }
   52% { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); transform: translateY(-1.8%) rotate(0.7deg); }
   76% { animation-timing-function: cubic-bezier(0.45, 0, 0.55, 1); transform: translateY(0.5%) rotate(-0.25deg); }
@@ -78,7 +78,6 @@
 @media(max-width:760px){ .demo-device { max-width:290px } }
 @media(prefers-reduced-motion:no-preference){
   .v7-device.play { animation:v7-phone-rise 1.35s both }
-  .v7-device:not(.play) { opacity:0 }
 }
 @media(prefers-reduced-motion:reduce){
   .v7-menu,.v7-menu::before,.v7-menu::after { animation:none }
@@ -86,3 +85,15 @@
 .v7-status-icons svg { height:calc(12*var(--vp)); width:auto }
 .v7-card .file-title { display:block; padding-left:26px }
 .v7-card time { line-height:15px; margin-top:3px }
+
+.sub .brand-name {
+  font-weight: 750;
+  color: #55d8ef;
+}
+@supports (background-clip: text) {
+  .sub .brand-name {
+    background: linear-gradient(100deg,#42db83,#24ccec 53%,#9481ff);
+    background-clip: text;
+    color: transparent;
+  }
+}
