@@ -55,31 +55,6 @@ document.querySelectorAll('#install li, #club .card').forEach(card => {
 const device = document.querySelector('.v7-device');
 const viewport = device.querySelector('.v7-viewport');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-function spring(t, damping, stiffness) {
-  const d = damping / 2;
-  const w = Math.sqrt(stiffness - d*d);
-  return 1 - Math.exp(-d*t)*(Math.cos(w*t) + d/w*Math.sin(w*t));
-}
-
-function splitWords(card) {
-  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
-  const nodes = [];
-  while (walker.nextNode()) {
-    const node = walker.currentNode;
-    if (!node.parentElement.closest('time,svg,.wave')) nodes.push(node);
-  }
-  for (const node of nodes) {
-    node.replaceWith(...node.data.split(/(\s+)/).map(part => {
-      if (!part.trim()) return part;
-      const span = document.createElement('span');
-      span.className = 'word';
-      span.textContent = part;
-      return span;
-    }));
-  }
-}
-device.querySelectorAll('.v7-card:not(.sent)').forEach(splitWords);
-
 const clock = device.querySelector('.v7-clock');
 const formatTime = new Intl.DateTimeFormat('ru-RU', {hour:'2-digit', minute:'2-digit'});
 function updateClock() {
@@ -92,157 +67,62 @@ const feed = device.querySelector('.v7-feed');
 const dateLabel = feed.querySelector('.v7-date');
 const originals = [...feed.querySelectorAll('.v7-arrival')];
 const ru = document.documentElement.lang.startsWith('ru');
-const widgets = ru ? [
-  ['План на день', ['Сегодня','Завтра'],
-    [['10:00','Интервью с клиентом'],['14:00','Макеты от Антона'],['17:30','Обсудить пилот']],
-    [['11:00','Созвон с Леной'],['15:00','Проверить договор'],['18:00','Отчёт по расходам']]],
-  ['Интервью с клиентом', ['Вопросы','Подготовка'],
-    [['01','Как вы выбирали продукт?'],['02','Что повлияло на решение?']],
-    [['01','Найти пять клиентов'],['02','Согласовать время встреч']]],
-  ['Расходы', ['Сегодня','Неделя'],
-    [['350 ₽','Такси до офиса'],['240 ₽','Кофе']],
-    [['900 ₽','Транспорт'],['720 ₽','Кофейни'],['890 ₽','Домен']]],
-  ['Договор.pdf', ['Оплата','Условия'],
-    [['Сумма','10 000 ₽'],['Срок','15 января']],
-    [['П. 2','Пеня 5% в день'],['П. 3','Автопродление']]]
-] : [
-  ['Daily plan', ['Today','Tomorrow'],
-    [['10:00','Customer interview'],['14:00','Designs from Anton'],['17:30','Pilot review']],
-    [['11:00','Call Lena'],['15:00','Review contract'],['18:00','Expense report']]],
-  ['Customer interview', ['Questions','Preparation'],
-    [['01','How did you choose a product?'],['02','What helped you decide?']],
-    [['01','Find five customers'],['02','Schedule interviews']]],
-  ['Expenses', ['Today','Week'],
-    [['₽350','Taxi to work'],['₽240','Coffee']],
-    [['₽900','Transport'],['₽720','Coffee shops'],['₽890','Domain']]],
-  ['Contract.pdf', ['Payment','Terms'],
-    [['Total','₽10,000'],['Due','January 15']],
-    [['§ 2','5% daily penalty'],['§ 3','Automatic renewal']]]
-];
-
-function buildWidget(index) {
-  const row = originals[1].cloneNode(true);
-  const card = row.querySelector('.v7-card');
-  card.classList.add('widget', ['agenda','checklist','expenses','contract'][index]);
-  const [title, labels, ...pages] = widgets[index];
-  const heading = document.createElement('b');
-  heading.textContent = title;
-  const controls = document.createElement('div');
-  controls.className = 'widget-switch';
-  const content = document.createElement('div');
-  function select(page) {
-    [...controls.children].forEach((button,i) => button.setAttribute('aria-pressed', String(i === page)));
-    const entries = pages[page];
-    const total = entries.reduce((n,[key]) => n + Number(key.replace(/\D/g,'')), 0);
-    content.replaceChildren(...entries.map(([key,value]) => {
-      const line = document.createElement(index === 1 ? 'label' : 'div');
-      line.className = 'widget-line';
-      const label = document.createElement('strong');
-      label.textContent = key;
-      if (index === 1) {
-        const check = document.createElement('input');
-        check.type = 'checkbox';
-        const text = document.createElement('span');
-        text.textContent = value;
-        line.append(check,text);
-      } else {
-        line.append(label,value);
-      }
-      if (index === 2) line.style.setProperty('--part', 100*Number(key.replace(/\D/g,''))/total+'%');
-      return line;
-    }));
-    if (index === 2) heading.textContent = title+' · '+total.toLocaleString(ru ? 'ru-RU' : 'en-US')+' ₽';
-  }
-  if (index === 1) {
-    heading.textContent = ru ? 'Подготовка к интервью' : 'Interview checklist';
-    select(1);
-    card.replaceChildren(heading,content,card.querySelector('time'));
-    return row;
-  }
-  if (index === 3) {
-    heading.textContent = ru ? 'Условия оплаты' : 'Payment terms';
-    select(0);
-    const terms = document.createElement('details');
-    const summary = document.createElement('summary');
-    summary.textContent = ru ? 'Что проверить' : 'Review terms';
-    terms.append(summary);
-    for (const [key,value] of pages[1]) {
-      const item = document.createElement('div');
-      item.textContent = key+' · '+value;
-      terms.append(item);
-    }
-    terms.addEventListener('toggle', () => {
-      const bottom = viewport.getBoundingClientRect().bottom;
-      const overflow = card.getBoundingClientRect().bottom - bottom + 6;
-      if (overflow > 0) viewport.scrollTop += Math.ceil(overflow);
+function bindCalendar(root) {
+    root.querySelectorAll('[data-tab]').forEach(button => {
+      button.onclick = () => {
+        root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        root.querySelectorAll('[data-pane]').forEach(p=>p.toggleAttribute('data-off',p.dataset.pane!==button.dataset.tab));
+      };
     });
-    card.replaceChildren(heading,content,terms,card.querySelector('time'));
-    return row;
-  }
-  labels.forEach((label,i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = label;
-    button.onclick = () => select(i);
-    controls.append(button);
-  });
-  select(0);
-  card.replaceChildren(heading,controls,content,card.querySelector('time'));
-  return row;
 }
-const message = i => () => originals[i].cloneNode(true);
-const sequence = [
-  () => buildWidget(0), message(0), message(1), () => buildWidget(1),
-  message(4), message(5), () => buildWidget(2), message(8), () => buildWidget(3)
-];
+
 let next = 0, timer, frame, visible = false;
 const thinking = document.createElement('div');
 thinking.className = 'v7-thinking';
 thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
 function schedule(delay) {
   clearTimeout(timer);
-  if (visible && !reduced.matches && next < sequence.length) {
+  if (visible && !reduced.matches && next < originals.length) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
         feed.append(thinking);
-        viewport.scrollTop = viewport.scrollHeight;
-        schedule(delay - 340);
-      }, 340);
+        viewport.scrollTo({top:viewport.scrollHeight, behavior:"smooth"});
+        schedule(delay - 800);
+      }, 800);
     } else {
       timer = setTimeout(() => addMessage(true), delay);
     }
   }
 }
 feed.addEventListener('click', event => {
-  if (event.target.closest('.widget')) schedule(2200);
+  if (event.target.closest('.widget')) schedule(3500);
 });
 function addMessage(animate) {
-  const row = sequence[next++]();
+  const row = originals[next++].cloneNode(true);
+  if (row.querySelector('.v7w-day')) bindCalendar(row);
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   const body = row.querySelector('.v7-arrival-body');
-  const words = [...row.querySelectorAll('.word')];
+
 
   const reserved = thinking.isConnected ? thinking.offsetHeight + parseFloat(getComputedStyle(thinking).marginTop) : 0;
   thinking.remove();
   feed.append(row);
   if (!animate) return;
 
+  // Reserve the thinking bubble's space and ease to the final height once.
+  const height = row.getBoundingClientRect().height;
   const start = performance.now();
   function draw(now) {
-    const t = (now - start)/530;
-    if (reserved) row.style.minHeight = t < 0.5 ? reserved + "px" : "";
-    const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
-    row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
-    body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
-    body.style.opacity = 1-fade;
-    body.style.filter = fade ? 'blur(calc('+4*fade+' * var(--vp)))' : '';
-    words.forEach((word,j) => word.style.opacity = Math.min(1,Math.max(0,((t-.1)*25-j)/3)));
+    const progress = Math.min(1, (now - start) / 760);
+    const eased = progress * progress * (3 - 2 * progress);
+    row.style.height = progress === 1 ? '' : (reserved + (height - reserved) * eased) + 'px';
+    body.style.opacity = progress === 1 ? '' : eased;
     viewport.scrollTop = viewport.scrollHeight;
-    if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
+    if (progress < 1) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  schedule(row.querySelector(".widget") ? 1650 : 1150);
+  schedule(row.querySelector(".widget") ? 2450 : 1650);
 }
 function resetChat() {
   clearTimeout(timer);
@@ -250,7 +130,7 @@ function resetChat() {
   feed.replaceChildren(dateLabel);
   next = 0;
   if (reduced.matches) {
-    sequence.forEach(() => addMessage(false));
+    originals.forEach(() => addMessage(false));
     viewport.scrollTop = 0;
   } else if (visible) {
     device.classList.add('play');
@@ -262,7 +142,7 @@ const entrance = new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   if (!visible) clearTimeout(timer);
   else if (!next) resetChat();
-  else schedule(1150);
+  else schedule(1650);
 });
 entrance.observe(device);
 reduced.addEventListener('change', resetChat);
