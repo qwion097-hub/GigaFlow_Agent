@@ -202,7 +202,7 @@ function schedule(delay) {
   }
 }
 feed.addEventListener('click', event => {
-  if (event.target.closest('.widget')) schedule(4500);
+  if (event.target.closest('.widget')) schedule(2200);
 });
 function addMessage(animate) {
   const row = sequence[next++]();
@@ -218,7 +218,7 @@ function addMessage(animate) {
 
   const start = performance.now();
   function draw(now) {
-    const t = (now - start)/630;
+    const t = (now - start)/430;
     const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
     row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
     body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
@@ -229,7 +229,7 @@ function addMessage(animate) {
     if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  schedule(row.querySelector(".widget") ? 2150 : 1550);
+  schedule(row.querySelector(".widget") ? 1150 : 760);
 }
 function resetChat() {
   clearTimeout(timer);
@@ -249,7 +249,7 @@ const entrance = new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   if (!visible) clearTimeout(timer);
   else if (!next) resetChat();
-  else schedule(1700);
+  else schedule(850);
 });
 entrance.observe(device);
 reduced.addEventListener('change', resetChat);
