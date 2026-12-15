@@ -125,8 +125,19 @@
   width:40px; height:40px; padding:9px; border-radius:12px;
   background:#487fc1; color:white; margin:0;
 }
-.v7-card.pdf > svg { background:#bf5160 }
-.v7-card.pdf { min-width:71% }
+.v7-card.preview.pdf {
+  width:84%; grid-template-columns:38px minmax(0,1fr); gap:2px 11px;
+  padding:10px 12px; background:linear-gradient(115deg,#364f70,#2d4462);
+}
+.pdf .paper { grid-row:1/3; width:38px; height:49px; display:block }
+.pdf .paper svg { width:100%; height:100%; margin:0; float:none; display:block }
+.pdf .file-title { align-self:end; font-weight:600; overflow-wrap:anywhere }
+.pdf .file-title small { font-size:12px; font-weight:400; color:#bdd2eb }
+.pdf time { justify-self:end; align-self:end }
+.contract .widget-line { justify-content:space-between; align-items:center; padding:7px 0 }
+.contract .widget-line strong { color:#b5bdce; font-weight:400 }
+.contract details { border-radius:9px }
+
 .preview .file-title { padding:0; font-weight:550; line-height:1.25 }
 .preview .file-title small { margin-top:3px; font-weight:400; color:#c1d3ea }
 .preview time { grid-column:2; justify-self:end; margin:0; color:#d1daea }
@@ -139,10 +150,8 @@
   content:""; position:absolute; inset:auto 0 3px; height:5px; border-radius:5px;
   background:linear-gradient(90deg,var(--bar,#76baff) var(--part),#404454 var(--part));
 }
-.expenses .widget-line:nth-child(2) { --bar:#b39aff }
-.expenses .widget-line:nth-child(3) { --bar:#ffc28a }
-.contract details { color:#ffc195; font-size:.94em; margin-top:6px; padding:7px 10px; background:#3b3134; border-radius:9px }
+.expenses .widget-line:nth-child(2) { --bar:#5899dc }
+.expenses .widget-line:nth-child(3) { --bar:#487fc1 }
+.contract details { color:#a6d4ff; font-size:.94em; margin-top:6px; padding:7px 10px; background:#253852; border-radius:9px }
 .contract summary { cursor:pointer; font-weight:550; padding:3px 0 }
 .contract details div { margin-top:6px; color:#fff }
-.chat-replay { align-self:center; font:500 13px/1.4 "Chat Roboto",sans-serif; cursor:pointer; color:#c5ddff; background:#253552; border:1px solid #455c80; padding:9px 16px; border-radius:24px; margin:12px 0 4px }
-.chat-replay:hover { background:#374e72 }

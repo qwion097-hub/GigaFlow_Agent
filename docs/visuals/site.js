@@ -160,6 +160,7 @@ function buildWidget(index) {
     return row;
   }
   if (index === 3) {
+    heading.textContent = ru ? 'Условия оплаты' : 'Payment terms';
     select(0);
     const terms = document.createElement('details');
     const summary = document.createElement('summary');
@@ -189,11 +190,6 @@ const sequence = [
   () => buildWidget(0), message(0), message(1), () => buildWidget(1),
   message(4), message(5), () => buildWidget(2), message(8), () => buildWidget(3)
 ];
-const replay = document.createElement('button');
-replay.type = 'button';
-replay.className = 'chat-replay';
-replay.textContent = ru ? '↻  Посмотреть ещё раз' : '↻  Replay demo';
-replay.onclick = resetChat;
 let next = 0, timer, frame, visible = false;
 function schedule(delay) {
   clearTimeout(timer);
@@ -202,12 +198,10 @@ function schedule(delay) {
   }
 }
 feed.addEventListener('click', event => {
-  if (event.target.closest('.widget')) schedule(4500);
+  if (event.target.closest('.widget')) schedule(2200);
 });
 function addMessage(animate) {
   const row = sequence[next++]();
-  const last = next === sequence.length;
-  if (last && animate) row.querySelector('.v7-arrival-body').append(replay);
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   const body = row.querySelector('.v7-arrival-body');
@@ -218,7 +212,7 @@ function addMessage(animate) {
 
   const start = performance.now();
   function draw(now) {
-    const t = (now - start)/630;
+    const t = (now - start)/530;
     const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
     row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
     body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
@@ -229,7 +223,7 @@ function addMessage(animate) {
     if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  schedule(row.querySelector(".widget") ? 2150 : 1550);
+  schedule(row.querySelector(".widget") ? 1650 : 1150);
 }
 function resetChat() {
   clearTimeout(timer);
@@ -249,7 +243,7 @@ const entrance = new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   if (!visible) clearTimeout(timer);
   else if (!next) resetChat();
-  else schedule(1700);
+  else schedule(1150);
 });
 entrance.observe(device);
 reduced.addEventListener('change', resetChat);
