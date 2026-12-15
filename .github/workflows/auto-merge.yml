@@ -19,11 +19,21 @@ jobs:
       GH_TOKEN: ${{ github.token }}
 
     steps:
-      - name: Enable merge queue for matching pull requests
+      - name: Wait for checks and merge pull requests
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
         run: |
           set -e
+
+          merge_pull_request() {
+            local url="$1"
+
+            echo "Waiting for checks on $url"
+            gh pr checks "$url" --repo "$GITHUB_REPOSITORY" --watch --fail-fast --interval 10
+
+            echo "Merging $url"
+            gh pr merge "$url" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+          }
 
           if [ "${{ github.event_name }}" = "pull_request_target" ]; then
             if [ "${{ github.event.pull_request.draft }}" = "true" ]; then
@@ -31,12 +41,11 @@ jobs:
               exit 0
             fi
 
-            gh pr merge "$PR_URL" --repo "$GITHUB_REPOSITORY" --squash --auto
+            merge_pull_request "$PR_URL"
             exit 0
           fi
 
           gh pr list --repo "$GITHUB_REPOSITORY" --state open --json url,isDraft --jq '.[] | select(.isDraft == false) | .url' |
           while IFS= read -r url; do
-            echo "Enabling auto merge for $url"
-            gh pr merge "$url" --repo "$GITHUB_REPOSITORY" --squash --auto
+            merge_pull_request "$url"
           done
