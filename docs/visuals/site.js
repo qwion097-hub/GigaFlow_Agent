@@ -123,7 +123,7 @@ const widgets = ru ? [
 function buildWidget(index) {
   const row = originals[1].cloneNode(true);
   const card = row.querySelector('.v7-card');
-  card.classList.add('widget');
+  card.classList.add('widget', ['agenda','checklist','expenses','contract'][index]);
   const [title, labels, ...pages] = widgets[index];
   const heading = document.createElement('b');
   heading.textContent = title;
@@ -132,47 +132,87 @@ function buildWidget(index) {
   const content = document.createElement('div');
   function select(page) {
     [...controls.children].forEach((button,i) => button.setAttribute('aria-pressed', String(i === page)));
-    content.replaceChildren(...pages[page].map(([key,value]) => {
-      const line = document.createElement('div');
+    const entries = pages[page];
+    const total = entries.reduce((n,[key]) => n + Number(key.replace(/\D/g,'')), 0);
+    content.replaceChildren(...entries.map(([key,value]) => {
+      const line = document.createElement(index === 1 ? 'label' : 'div');
       line.className = 'widget-line';
       const label = document.createElement('strong');
       label.textContent = key;
-      line.append(label,value);
+      if (index === 1) {
+        const check = document.createElement('input');
+        check.type = 'checkbox';
+        const text = document.createElement('span');
+        text.textContent = value;
+        line.append(check,text);
+      } else {
+        line.append(label,value);
+      }
+      if (index === 2) line.style.setProperty('--part', 100*Number(key.replace(/\D/g,''))/total+'%');
       return line;
     }));
+    if (index === 2) heading.textContent = title+' · '+total.toLocaleString(ru ? 'ru-RU' : 'en-US')+' ₽';
+  }
+  if (index === 1) {
+    heading.textContent = ru ? 'Подготовка к интервью' : 'Interview checklist';
+    select(1);
+    card.replaceChildren(heading,content,card.querySelector('time'));
+    return row;
+  }
+  if (index === 3) {
+    select(0);
+    const terms = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = ru ? 'Что проверить' : 'Review terms';
+    terms.append(summary);
+    for (const [key,value] of pages[1]) {
+      const item = document.createElement('div');
+      item.textContent = key+' · '+value;
+      terms.append(item);
+    }
+    card.replaceChildren(heading,content,terms,card.querySelector('time'));
+    return row;
   }
   labels.forEach((label,i) => {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
-    button.onclick = () => {
-      select(i);
-      if (!reduced.matches && visible) {
-        clearTimeout(timer);
-        timer = setTimeout(() => addMessage(true), 3200);
-      }
-    };
+    button.onclick = () => select(i);
     controls.append(button);
   });
   select(0);
   card.replaceChildren(heading,controls,content,card.querySelector('time'));
   return row;
 }
-const sequence = [() => buildWidget(0)];
-originals.forEach((row,i) => {
-  sequence.push(() => row.cloneNode(true));
-  if (i === 1 || i === 5 || i === 9) sequence.push(() => buildWidget(i === 1 ? 1 : i === 5 ? 2 : 3));
-});
-
+const message = i => () => originals[i].cloneNode(true);
+const sequence = [
+  () => buildWidget(0), message(0), message(1), () => buildWidget(1),
+  message(4), message(5), () => buildWidget(2), message(8), () => buildWidget(3)
+];
+const replay = document.createElement('button');
+replay.type = 'button';
+replay.className = 'chat-replay';
+replay.textContent = ru ? '↻  Посмотреть ещё раз' : '↻  Replay demo';
+replay.onclick = resetChat;
 let next = 0, timer, frame, visible = false;
+function schedule(delay) {
+  clearTimeout(timer);
+  if (visible && !reduced.matches && next < sequence.length) {
+    timer = setTimeout(() => addMessage(true), delay);
+  }
+}
+feed.addEventListener('click', event => {
+  if (event.target.closest('.widget')) schedule(4500);
+});
 function addMessage(animate) {
-  const row = sequence[next]();
-  next = (next + 1) % sequence.length;
+  const row = sequence[next++]();
+  const last = next === sequence.length;
+  if (last && animate) row.querySelector('.v7-arrival-body').append(replay);
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   const body = row.querySelector('.v7-arrival-body');
   const words = [...row.querySelectorAll('.word')];
-  if (animate && feed.childElementCount > 8) feed.firstElementChild.remove();
+
   feed.append(row);
   if (!animate) return;
 
@@ -189,7 +229,7 @@ function addMessage(animate) {
     if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  timer = setTimeout(() => addMessage(true), row.querySelector(".widget") ? 1850 : Math.min(1900, 680 + body.textContent.trim().length*11));
+  schedule(row.querySelector(".widget") ? 2150 : 1550);
 }
 function resetChat() {
   clearTimeout(timer);
@@ -207,7 +247,9 @@ function resetChat() {
 const entrance = new IntersectionObserver(([entry]) => {
   if (visible === entry.isIntersecting) return;
   visible = entry.isIntersecting;
-  resetChat();
+  if (!visible) clearTimeout(timer);
+  else if (!next) resetChat();
+  else schedule(1700);
 });
 entrance.observe(device);
 reduced.addEventListener('change', resetChat);
