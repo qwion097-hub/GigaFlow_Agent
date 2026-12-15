@@ -47,17 +47,14 @@ const reveal = new IntersectionObserver(entries => {
     reveal.unobserve(entry.target);
   }
 }, {threshold: .12});
-document.querySelectorAll('#features .card, #install li, #club .card').forEach(card => {
+document.querySelectorAll('#install li, #club .card').forEach(card => {
   const index = Array.from(card.parentElement.children).indexOf(card);
   card.style.setProperty('--delay', (index % 3) * 165 + 'ms');
   reveal.observe(card);
 });
 const device = document.querySelector('.v7-device');
 const viewport = device.querySelector('.v7-viewport');
-const tabs = [...document.querySelectorAll('.demo-tabs button')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let frame, selected = 0;
-
 function spring(t, damping, stiffness) {
   const d = damping / 2;
   const w = Math.sqrt(stiffness - d*d);
@@ -83,44 +80,64 @@ function splitWords(card) {
 }
 device.querySelectorAll('.v7-card:not(.sent)').forEach(splitWords);
 
-function play(index, delay = 0) {
-  cancelAnimationFrame(frame);
-  selected = index;
-  tabs.forEach((tab, i) => {
-    tab.setAttribute('aria-pressed', String(i === index));
-    document.getElementById(tab.getAttribute('aria-controls')).hidden = i !== index;
-  });
-  const messages = [...device.querySelectorAll('.demo-thread:not([hidden]) .v7-arrival')].map(row => ({
-    row, body: row.querySelector('.v7-arrival-body'), words: [...row.querySelectorAll('.word')]
-  }));
-  const start = performance.now() + delay;
+const clock = device.querySelector('.v7-clock');
+const formatTime = new Intl.DateTimeFormat('ru-RU', {hour:'2-digit', minute:'2-digit'});
+function updateClock() {
+  clock.textContent = formatTime.format(new Date());
+  setTimeout(updateClock, 60000 - Date.now() % 60000);
+}
+updateClock();
+
+const feed = device.querySelector('.v7-feed');
+const dateLabel = feed.querySelector('.v7-date');
+const originals = [...feed.querySelectorAll('.v7-arrival')];
+let next = 0, timer, frame, visible = false;
+function addMessage(animate) {
+  const row = originals[next].cloneNode(true);
+  next = (next + 1) % originals.length;
+  const time = row.querySelector('time');
+  time.prepend(formatTime.format(new Date()));
+  const body = row.querySelector('.v7-arrival-body');
+  const words = [...row.querySelectorAll('.word')];
+  if (animate && feed.childElementCount > 8) feed.firstElementChild.remove();
+  feed.append(row);
+  if (!animate) return;
+
+  const start = performance.now();
   function draw(now) {
-    const elapsed = reduced.matches ? Infinity : (now - start)/1000;
-    messages.forEach(({row, body, words}, i) => {
-      const t = Math.max(0, elapsed - i*1.55);
-      const done = t >= 1.4;
-      const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
-      row.style.gridTemplateRows = done ? '' : spring(t,17,170)+'fr';
-      body.style.transform = done ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
-      body.style.opacity = done ? '' : 1-fade;
-      body.style.filter = fade ? 'blur(calc('+4*fade+' * var(--vp)))' : '';
-      words.forEach((word,j) => word.style.opacity = done ? '' : Math.min(1,Math.max(0,((t-.1)*25-j)/3)));
-    });
+    const t = (now - start)/1000;
+    const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
+    row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
+    body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
+    body.style.opacity = 1-fade;
+    body.style.filter = fade ? 'blur(calc('+4*fade+' * var(--vp)))' : '';
+    words.forEach((word,j) => word.style.opacity = Math.min(1,Math.max(0,((t-.1)*25-j)/3)));
     viewport.scrollTop = viewport.scrollHeight;
-    if (elapsed < (messages.length-1)*1.55+1.4) frame = requestAnimationFrame(draw);
+    if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
   }
-  draw(performance.now());
+  draw(start);
+  timer = setTimeout(() => addMessage(true), Math.min(5400, 2200 + body.textContent.trim().length*23));
+}
+function resetChat() {
+  clearTimeout(timer);
+  cancelAnimationFrame(frame);
+  feed.replaceChildren(dateLabel);
+  next = 0;
+  if (reduced.matches) {
+    originals.forEach(() => addMessage(false));
+    viewport.scrollTop = 0;
+  } else if (visible) {
+    device.classList.add('play');
+    addMessage(true);
+  }
 }
 const entrance = new IntersectionObserver(([entry]) => {
-  if (!entry.isIntersecting) return;
-  entrance.disconnect();
-  device.classList.add('play');
-  play(selected, 420);
+  if (visible === entry.isIntersecting) return;
+  visible = entry.isIntersecting;
+  resetChat();
 });
 entrance.observe(device);
-tabs.forEach((tab, i) => tab.addEventListener('click', () => play(i)));
-device.querySelector('.v7-menu').addEventListener('click', () => play((selected+1)%tabs.length));
-reduced.addEventListener('change', () => play(selected));
+reduced.addEventListener('change', resetChat);
 
 const navigation = document.querySelector('.nav-links');
 const menuToggle = navigation.querySelector('.menu-toggle');
