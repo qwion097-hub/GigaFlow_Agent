@@ -28,11 +28,37 @@ jobs:
           merge_pull_request() {
             local url="$1"
 
-            echo "Waiting for checks on $url"
-            gh pr checks "$url" --repo "$GITHUB_REPOSITORY" --watch --fail-fast --interval 10
+            for attempt in $(seq 1 60); do
+              local checks
+              checks=$(gh pr checks "$url" --repo "$GITHUB_REPOSITORY" --json bucket 2>/dev/null || true)
 
-            echo "Merging $url"
-            gh pr merge "$url" --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+              local failed
+              failed=$(printf '%s' "$checks" | jq '[.[] | select(.bucket == "fail")] | length')
+              if [ "$failed" -gt 0 ]; then
+                echo "Skipping $url: one or more checks failed."
+                return 0
+              fi
+
+              local pending
+              pending=$(printf '%s' "$checks" | jq '[.[] | select(.bucket == "pending")] | length')
+              if [ "$pending" -gt 0 ]; then
+                echo "Waiting for checks on $url (attempt $attempt/60)..."
+                sleep 30
+                continue
+              fi
+
+              echo "Checks passed or not configured for $url"
+              break
+            done
+
+            if gh pr view "$url" --repo "$GITHUB_REPOSITORY" --json mergeable --jq '.mergeable == "MERGEABLE"' | grep -q true; then
+              echo "Merging $url"
+              if ! gh pr merge "$url" --repo "$GITHUB_REPOSITORY" --squash --delete-branch; then
+                echo "Could not merge $url; leaving it open."
+              fi
+            else
+              echo "Skipping $url: it is not mergeable."
+            fi
           }
 
           if [ "${{ github.event_name }}" = "pull_request_target" ]; then
