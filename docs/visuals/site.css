@@ -601,3 +601,20 @@ footer,.f-note { color: var(--muted); }
   #features .card, #club .grid .card { padding:20px var(--cell-pad) }
   #features details { margin-top:0 }
 }
+#features .grid { border:0; background:transparent; overflow:hidden }
+#features .card { box-shadow:1px 1px 0 var(--border) }
+@media(min-width:761px) {
+  #features .card { display:grid; grid-row:span 4; grid-template-rows:subgrid; row-gap:0 }
+}
+@media(min-width:1081px) {
+  #features .grid { grid-template-columns:1fr calc((100% + 2 * var(--cell-pad)) / 3) 1fr }
+  #features .card:nth-child(3n+1) { padding-left:0 }
+  #features .card:nth-child(3n) { padding-right:0 }
+}
+@media(min-width:761px) and (max-width:1080px) {
+  #features .card:nth-child(odd) { padding-left:0 }
+  #features .card:nth-child(even) { padding-right:0 }
+}
+@media(max-width:760px) {
+  #features .card { padding-inline:0 }
+}
