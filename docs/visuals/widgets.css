@@ -160,3 +160,24 @@
 .iva-card .v7w-map svg { filter:invert(.9) hue-rotate(180deg) grayscale(.7) }
 .v7-card.iva-card:has(.v7w-weather) { padding:0 }
 .v7-card.iva-card:has(.v7w-weather) time { position:absolute; bottom:8px; right:12px }
+.v7-card.widget { width:94%; max-width:94%; margin-inline:3% }
+.iva-card .v7w-wx-tiles { margin-top:12px; padding-top:10px; border-top:1px solid #ffffff20; gap:0 }
+.iva-card .v7w-wx-tiles div { background:none; padding:0 2px; border-radius:0 }
+.iva-card .v7w-wx-tiles div + div { border-left:1px solid #ffffff20 }
+.iva-card .v7w-wx-tiles small { font-size:12px; text-transform:none; letter-spacing:0 }
+.iva-card .v7w-wx-tiles b { margin-top:4px; font-weight:500 }
+.iva-card .v7w-wx-tiles span { display:none }
+.iva-card .v7w-wx-note { font-size:12px; line-height:1.4 }
+.iva-card .v7w-wx-curve { margin-top:10px }
+.v7-composer button,.demo-preview button { cursor:pointer; border:0; padding:0; color:white }
+.v7-composer button:hover,.v7-composer button[aria-expanded=true],.demo-preview button:hover { background:#385678 }
+.v7-composer button:focus-visible,.demo-preview button:focus-visible { outline:2px solid #91caff }
+.demo-preview { position:absolute; inset:calc(121*var(--vp)) 0 calc(78*var(--vp)); background:#06080dbf; backdrop-filter:blur(5px); display:flex; align-items:flex-end; padding:10px }
+.demo-preview[hidden],.demo-preview section[hidden] { display:none }
+.demo-preview section { padding:16px; margin:0; width:100%; border:1px solid #ffffff1c; border-radius:16px; background:#1b1d26; text-align:left }
+.demo-preview button { position:absolute; top:10px; right:10px; width:32px; height:32px; border-radius:50%; background:#333743; font-size:21px }
+.demo-preview b,.demo-preview small { display:block; color:#9ad1ff; font-size:13px }
+.demo-preview div { display:flex; justify-content:space-between; margin-top:12px }
+.demo-preview div:last-child { border-top:1px dashed #ffffff44; padding-top:12px }
+.demo-preview p { font:inherit; margin:14px 0; color:#d8dde6 }
+.demo-preview small { margin-top:4px }
