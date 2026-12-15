@@ -190,10 +190,125 @@ function buildWidget(index) {
   card.replaceChildren(heading,controls,content,card.querySelector('time'));
   return row;
 }
+const templates = document.querySelector('#chat-widgets').content;
+const titles = ru ? ['☀️ Доброе утро!', '', '📋 Задачи команды', '✈️ Маршрут до аэропорта', '🌱 Вырасти иву', '📦 Доставка']
+  : ['☀️ Good morning!', '', '📋 Team brief', '✈️ Route to the airport', '🌱 Grow a willow', '📦 Delivery'];
+
+function growWillow(root) {
+  const canvas = root.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const score = root.querySelector('[data-game-score]');
+  let height = 0, x = 58, start = performance.now(), animation;
+  function paint(now) {
+    cancelAnimationFrame(animation);
+    if (!root.isConnected || root.getBoundingClientRect().bottom < viewport.getBoundingClientRect().top) return;
+    x = reduced.matches ? 58 : Math.round(58 + 44*Math.sin((now-start)/460));
+    ctx.fillStyle = '#142e47';
+    ctx.fillRect(0,0,116,72);
+    ctx.fillStyle = '#244761';
+    for(let i=0;i<116;i++) ctx.fillRect(i,45+Math.sin(i/11)*5,1,28);
+    ctx.fillStyle = '#386b59';
+    ctx.fillRect(0,60,116,12);
+    ctx.fillStyle = '#91cef9';
+    ctx.fillRect(x,13,3,5);
+    ctx.fillRect(x-1,16,5,3);
+    const top = 52-height*4;
+    ctx.fillStyle = '#ab805e';
+    ctx.fillRect(57,top,3,9+height*4);
+    for(let j=0;j<3+height;j++) {
+      ctx.fillStyle = j%2 ? '#65ae76' : '#a2d272';
+      const dx = 56+(j%2?1:-1)*j*2;
+      ctx.fillRect(dx,top+j,6,4+j);
+    }
+    score.textContent = height;
+    if (!reduced.matches && height<8) animation = requestAnimationFrame(paint);
+  }
+  root.querySelector('button').onclick = () => {
+    const hit = Math.abs(x-58)<15;
+    if(height===8) { height=0; animation = requestAnimationFrame(paint); }
+    else if(hit) height++;
+    root.querySelector('[data-game-hint]').textContent = height===8
+      ? (ru?'Ива выросла! Ещё раз?':'Fully grown! Play again?')
+      : hit ? (ru?'Попадание!':'Nice!') : (ru?'Попробуй ещё раз':'Try again');
+    if(reduced.matches) paint(performance.now());
+  };
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!root.isConnected) return observer.disconnect();
+    if (entry.isIntersecting) animation = requestAnimationFrame(paint);
+  }, {root:viewport});
+  observer.observe(root);
+  root.dispose = () => { observer.disconnect(); cancelAnimationFrame(animation); };
+}
+
+function demoWidget(index) {
+  const row = originals[1].cloneNode(true);
+  const card = row.querySelector('.v7-card');
+  const root = templates.children[index].cloneNode(true);
+  card.className = 'v7-card widget iva-card';
+  const title = document.createElement('strong');
+  title.textContent = titles[index];
+  card.replaceChildren(title,root,card.querySelector('time'));
+  if(index===0) {
+    root.querySelectorAll('[data-tab]').forEach(button => {
+      button.onclick = () => {
+        root.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+        root.querySelectorAll('[data-pane]').forEach(p=>p.toggleAttribute('data-off',p.dataset.pane!==button.dataset.tab));
+      };
+    });
+  }
+  if(index===4) growWillow(root);
+  return row;
+}
+
+// The source timeline uses 60 frames per second.
+function widgetMotion(root) {
+  const all = attr => [...root.querySelectorAll('[data-'+attr+']')];
+  const tracks = [];
+  const ease = (t,a,b) => 1-(1-Math.min(1,Math.max(0,(t-a)/(b-a))))**3;
+  for(const el of all('in')) {
+    const a = +el.dataset.in*4;
+    tracks.push(t=>{
+      el.style.opacity = ease(t,a,a+14);
+      el.style.transform = 'translateY(calc('+8*(1-ease(t,a,a+20))+' * var(--vp)))';
+    });
+  }
+  for(const el of all('fade')) {
+    const a = +el.dataset.fade;
+    tracks.push(t=>el.style.opacity= ease(t,a,a+16));
+  }
+  for(const el of all('grow')) {
+    const a = +el.dataset.grow;
+    tracks.push(t=>el.style.transform='scaleX('+ease(t,a,a+26)+')');
+  }
+  for(const el of all('draw')) {
+    const [a,b] = el.dataset.draw.split(',').map(Number);
+    const car = root.querySelector('[data-car]');
+    const length = el.getTotalLength();
+    tracks.push(t=>{
+      const u = Math.min(1,Math.max(0,(t-a)/(b-a)));
+      const f = u<.5 ? 4*u**3 : 1-4*(1-u)**3;
+      el.style.strokeDashoffset = 1-f;
+      if(car) {
+        const pt = el.getPointAtLength(f*length);
+        car.setAttribute('transform','translate('+pt.x+' '+pt.y+')');
+        root.querySelector('[data-eta-bar]').style.transform='scaleX('+f+')';
+      }
+    });
+    for(const dot of all('pop')) {
+      const x = +dot.dataset.pop;
+      const at = a+(x<.5?Math.cbrt(x/4):1-Math.cbrt((1-x)/4))*(b-a)-2;
+      tracks.push(t=>{
+        dot.style.opacity=ease(t,at,at+8);
+        dot.style.transform='scale('+(.5+.5*spring(Math.max(0,t-at)/60,12,210))+')';
+      });
+    }
+  }
+  return t=>tracks.forEach(fn=>fn(t));
+}
 const message = i => () => originals[i].cloneNode(true);
 const sequence = [
-  () => buildWidget(0), message(0), message(1), () => buildWidget(1),
-  message(4), message(5), () => buildWidget(2), message(8), () => buildWidget(3)
+  () => demoWidget(0), () => demoWidget(1), () => demoWidget(2), message(0), message(1), () => buildWidget(1),
+  () => demoWidget(3), () => demoWidget(4), () => demoWidget(5), message(4), message(5), () => buildWidget(2), message(8), () => buildWidget(3)
 ];
 let next = 0, timer, frame, visible = false;
 const thinking = document.createElement('div');
@@ -228,25 +343,28 @@ function addMessage(animate) {
   feed.append(row);
   if (!animate) return;
 
+  const motion = widgetMotion(row);
   const start = performance.now();
   function draw(now) {
-    const t = (now - start)/530;
+    const t = (now - start)/1000;
+    motion(t*60);
     if (reserved) row.style.minHeight = t < 0.5 ? reserved + "px" : "";
     const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
-    row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
+    row.style.gridTemplateRows = t >= 1 ? '' : spring(t,17,170)+'fr';
     body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
     body.style.opacity = 1-fade;
     body.style.filter = fade ? 'blur(calc('+4*fade+' * var(--vp)))' : '';
     words.forEach((word,j) => word.style.opacity = Math.min(1,Math.max(0,((t-.1)*25-j)/3)));
-    viewport.scrollTop = viewport.scrollHeight;
-    if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
+    if (feed.lastElementChild === row) viewport.scrollTop = viewport.scrollHeight;
+    if (t < Math.max(1.48,words.length/25+.3) && row.isConnected) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  schedule(row.querySelector(".widget") ? 1650 : 1150);
+  schedule(row.querySelector(".v7w-game") ? 3600 : row.querySelector(".widget") ? 1950 : 1150);
 }
 function resetChat() {
   clearTimeout(timer);
   cancelAnimationFrame(frame);
+  feed.querySelector('.v7w-game')?.dispose?.();
   feed.replaceChildren(dateLabel);
   next = 0;
   if (reduced.matches) {
