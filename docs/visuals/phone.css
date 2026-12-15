@@ -12,12 +12,12 @@
 .v7-home { z-index: 8; bottom: calc(8*var(--vp)); width: calc(134*var(--vp)); height: calc(5*var(--vp)); margin-left: calc(-67*var(--vp)); border-radius: calc(3*var(--vp)); pointer-events: none; background: #f5f6fa; position: absolute; left: 50%; }
 .v7-screen { font-size: max(14px,calc(17*var(--vp))); line-height: max(18.5px,calc(22.5*var(--vp))); letter-spacing: calc(-.15*var(--vp)); position: absolute; inset: 0px; overflow: hidden; }
 .v7-wall { object-fit: fill; pointer-events: none; width: 100%; height: 100%; position: absolute; inset: 0px; }
-.v7-viewport { inset: calc(116*var(--vp))0 calc(88*var(--vp)); scrollbar-width: none; scroll-behavior: auto; outline-offset: calc(-3*var(--vp)); position: absolute; overflow: auto; }
+.v7-viewport { inset: calc(116*var(--vp))0 calc(79*var(--vp)); scrollbar-width: none; scroll-behavior: auto; outline-offset: calc(-3*var(--vp)); position: absolute; overflow: auto; }
 .v7-viewport::-webkit-scrollbar { display: none; }
 .v7-feed { min-height: 100%; padding: 0 0 calc(2*var(--vp)); flex-direction: column; justify-content: flex-end; display: flex; }
 .v7-date { color: rgb(255, 255, 255); padding: calc(3*var(--vp)) calc(10*var(--vp)); border-radius: calc(12*var(--vp)); font-size: calc(14*var(--vp)); line-height: calc(18*var(--vp)); margin: calc(4*var(--vp))0 calc(10*var(--vp)); background: rgba(23, 50, 42, 0.66); align-self: center; font-weight: 600; }
-.v7-edge-top { height: calc(122*var(--vp)); backdrop-filter: blur(calc(22*var(--vp))) saturate(1.2); box-shadow: 0 calc(.6*var(--vp))0#1e321e1f; pointer-events: none; background: #1b1d26f5; position: absolute; inset: 0px 0px auto; }
-.v7-edge-bottom { bottom: 0px; left: 0px; right: 0px; top: calc(770*var(--vp)); backdrop-filter: blur(calc(22*var(--vp))) saturate(1.2); box-shadow: 0 calc(-.6*var(--vp))0#1e321e1f; pointer-events: none; background: #1b1d26f5; position: absolute; }
+.v7-edge-top { height: calc(122*var(--vp)); backdrop-filter: blur(calc(22*var(--vp))) saturate(1.2); box-shadow: 0 calc(.6*var(--vp))0#00000026; pointer-events: none; background: #1b1d26f5; position: absolute; inset: 0px 0px auto; }
+.v7-edge-bottom { bottom: 0px; left: 0px; right: 0px; top: calc(779*var(--vp)); backdrop-filter: blur(calc(22*var(--vp))) saturate(1.2); box-shadow: 0 calc(-.6*var(--vp))0#00000026; pointer-events: none; background: #1b1d26f5; position: absolute; }
 .v7-glass { border-radius:calc(20*var(--vp)); background:#2b2e39; box-shadow:inset 0 0 0 1px #ffffff0a; justify-content: center; align-items: center; display: flex; }
 .v7-header > span { top: calc(66*var(--vp)); height: calc(40*var(--vp)); position: absolute; }
 .v7-back { left: calc(15*var(--vp)); width: calc(54*var(--vp)); gap: calc(3*var(--vp)); }
@@ -29,7 +29,7 @@
 .v7-avatar { left: calc(347*var(--vp)); width: calc(40*var(--vp)); padding: calc(2*var(--vp)); }
 .v7-avatar > span { border-radius: 50%; place-items: center; width: 100%; height: 100%; display: grid; overflow: hidden; }
 .v7-avatar img { object-fit: contain; width: 77%; height: 77%; }
-.v7-composer > :is(span, button) { top: calc(780*var(--vp)); height: calc(40*var(--vp)); justify-content: center; align-items: center; display: flex; position: absolute; }
+.v7-composer > :is(span, button) { top: calc(789*var(--vp)); height: calc(40*var(--vp)); justify-content: center; align-items: center; display: flex; position: absolute; }
 .v7-composer svg { fill: none; stroke: #f5f6fa; stroke-width: 1.7px; stroke-linecap: round; stroke-linejoin: round; }
 .v7-clip { left: calc(10*var(--vp)); width: calc(36*var(--vp)); }
 .v7-mic { left: calc(358*var(--vp)); width: calc(36*var(--vp)); }
@@ -108,7 +108,7 @@
 .v7-card time { font-variant-numeric:tabular-nums }
 
 .v7-card time { white-space:nowrap }
-.v7-card time svg { width:17px; height:11px; margin:0 0 0 3px; float:none; display:inline; vertical-align:-1px; color:#a6ddff }
+.v7-card time svg { width:18px; height:12px; margin:0 0 0 4px; float:none; display:inline; vertical-align:-2px; color:#a6ddff }
 .v7-card.widget { width:89%; padding:11px 12px 8px; white-space:normal }
 .widget-switch { display:flex; padding:3px; gap:3px; margin:8px 0; background:#171a24; border-radius:10px }
 .widget-switch button {

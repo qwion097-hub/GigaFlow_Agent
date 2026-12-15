@@ -149,7 +149,7 @@ function buildWidget(index) {
       select(i);
       if (!reduced.matches && visible) {
         clearTimeout(timer);
-        timer = setTimeout(() => addMessage(true), 4500);
+        timer = setTimeout(() => addMessage(true), 3200);
       }
     };
     controls.append(button);
@@ -161,7 +161,7 @@ function buildWidget(index) {
 const sequence = [() => buildWidget(0)];
 originals.forEach((row,i) => {
   sequence.push(() => row.cloneNode(true));
-  if (i === 3 || i === 5 || i === 11) sequence.push(() => buildWidget(i === 3 ? 1 : i === 5 ? 2 : 3));
+  if (i === 1 || i === 5 || i === 9) sequence.push(() => buildWidget(i === 1 ? 1 : i === 5 ? 2 : 3));
 });
 
 let next = 0, timer, frame, visible = false;
@@ -178,7 +178,7 @@ function addMessage(animate) {
 
   const start = performance.now();
   function draw(now) {
-    const t = (now - start)/800;
+    const t = (now - start)/630;
     const fade = Math.max(0, 1 - Math.max(0,t-2/60)*60/14)**3;
     row.style.gridTemplateRows = t >= 1 ? '' : Math.min(1,spring(t,22,170))+'fr';
     body.style.transform = t >= 1.4 ? '' : 'translateY(calc('+18*(1-spring(Math.max(0,t-2/60),12,210))+' * var(--vp)))';
@@ -189,7 +189,7 @@ function addMessage(animate) {
     if (t < Math.max(1.4,words.length/25+.3)) frame = requestAnimationFrame(draw);
   }
   draw(start);
-  timer = setTimeout(() => addMessage(true), Math.min(2900, 1220 + body.textContent.trim().length*13));
+  timer = setTimeout(() => addMessage(true), row.querySelector(".widget") ? 1850 : Math.min(1900, 680 + body.textContent.trim().length*11));
 }
 function resetChat() {
   clearTimeout(timer);
