@@ -558,15 +558,80 @@ document.querySelectorAll('.spending').forEach(chart=>{
   const original=[total.textContent,label.textContent];
   const days=ru ? ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье']
                 : ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  buttons.forEach((button,index)=>{
-    const value=button.firstElementChild.textContent;
-    const amount=ru ? value+' ₽' : '₽'+value;
-    button.setAttribute('aria-label',days[index]+', '+amount);
-    button.onclick=()=>{
-      const selected=button.getAttribute('aria-pressed')!=='true';
-      buttons.forEach(b=>b.setAttribute('aria-pressed',String(selected && b===button)));
-      total.textContent=selected ? amount : original[0];
-      label.textContent=selected ? days[index] : original[1];
+  const bars=chart.querySelector('.bars');
+  const values=buttons.map(b=>Number(b.firstElementChild.textContent));
+  const money=n=>ru ? n+' ₽' : '₽'+n;
+  const marker=document.createElement('div');
+  marker.className='playhead';
+  marker.setAttribute('aria-hidden','true');
+  bars.append(marker);
+  const change=document.createElement('small');
+  const pause=document.createElement('button');
+  pause.className='chart-pause';
+  pause.type='button';
+  label.parentElement.append(change,pause);
+  let day=-1, playing=true, onScreen=false, task, drag=null;
+  const phase=n=>((n+.5)*100/7)+'%';
+  function show(n){
+    day=n;
+    const delta=n>0 ? values[n]-values[n-1] : 0;
+    total.textContent=n<0 ? original[0] : money(values[n]);
+    label.textContent=n<0 ? original[1] : days[n];
+    change.textContent=delta ? (delta>0?'+':'−')+money(Math.abs(delta)) : '';
+    change.title=ru?'Изменение ко вчерашнему дню':'Change from previous day';
+    change.dataset.down=delta<0;
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+    marker.style.left=phase(Math.max(0,n));
+    marker.style.setProperty('--level',values[Math.max(0,n)]/100);
+    marker.classList.toggle('overview',n<0);
+  }
+  function scheduleDay(){
+    clearTimeout(task);
+    pause.hidden=reduced.matches;
+    pause.textContent=playing?'Ⅱ':'▶';
+    pause.setAttribute('aria-label',playing?(ru?'Приостановить график':'Pause chart'):(ru?'Продолжить показ':'Play chart'));
+    if(!onScreen || !playing || reduced.matches || document.hidden) return;
+    task=setTimeout(()=>{
+      show(day===6?-1:day+1);
+      scheduleDay();
+    },day<0?2400:1750);
+  }
+  function choose(n){
+    playing=false;
+    show(n);
+    scheduleDay();
+  }
+  buttons.forEach((button,i)=>{
+    button.style.setProperty('--order',i);
+    button.setAttribute('aria-label',days[i]+', '+money(values[i]));
+    button.onclick=event=>{
+      if(event.detail && drag?.moved) return;
+      choose(!playing && day===i ? -1 : i);
     };
   });
+  pause.onclick=()=>{playing=!playing;scheduleDay()};
+  bars.onpointerdown=e=>{
+    if(e.button!==0) return;
+    drag={id:e.pointerId,x:e.clientX,moved:false};
+  };
+  bars.onpointermove=e=>{
+    if(drag?.id!==e.pointerId || !(e.buttons&1)) return;
+    if(!drag.moved && Math.abs(e.clientX-drag.x)<4) return;
+    drag.moved=true;
+    bars.setPointerCapture(e.pointerId);
+    const r=bars.getBoundingClientRect();
+    const n=Math.max(0,Math.min(6,Math.floor((e.clientX-r.left)*7/r.width)));
+    chart.classList.add('scrubbing');
+    if(day!==n || playing) choose(n);
+  };
+  bars.onlostpointercapture=bars.onpointercancel=()=>chart.classList.remove('scrubbing');
+  chart.classList.add('staged');
+  show(-1);
+  new IntersectionObserver(([entry])=>{
+    onScreen=entry.intersectionRatio>=.35;
+    if(onScreen) chart.classList.add('revealed');
+    scheduleDay();
+  },{threshold:[0,.35]}).observe(chart);
+  document.addEventListener('visibilitychange',scheduleDay);
+  reduced.addEventListener('change',scheduleDay);
 });
