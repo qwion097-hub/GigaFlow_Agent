@@ -578,8 +578,23 @@ document.querySelectorAll('.spending').forEach(chart=>{
   bars.style.setProperty('--average',average/100);
   let day=-1, playing=true, onScreen=false, task, drag=null;
   const phase=n=>((n+.5)*100/7)+'%';
+  let revision=0;
   function show(n){
     day=n;
+    const request=++revision;
+    marker.style.left=phase(Math.max(0,n));
+    marker.style.setProperty('--level',values[Math.max(0,n)]/100);
+    marker.classList.toggle('overview',n<0);
+    function arrive(){
+      if(request!==revision) return;
+      if(n>=0) buttons.slice(0,n+1).forEach(b=>b.classList.add('reached'));
+      updateReadout(n);
+    }
+    const travel=marker.getAnimations().find(a=>a.transitionProperty==='left');
+    if(travel && !reduced.matches) travel.finished.then(arrive,()=>{});
+    else arrive();
+  }
+  function updateReadout(n){
     const delta=n>=0 ? values[n]-Math.round(average) : 0;
     total.textContent=n<0 ? original[0] : money(values[n]);
     label.textContent=n<0 ? original[1] : days[n];
@@ -587,9 +602,6 @@ document.querySelectorAll('.spending').forEach(chart=>{
     change.title=ru?'Отклонение от среднего за день':'Difference from daily average';
     change.dataset.down=delta<0;
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
-    marker.style.left=phase(Math.max(0,n));
-    marker.style.setProperty('--level',values[Math.max(0,n)]/100);
-    marker.classList.toggle('overview',n<0);
   }
   function scheduleDay(){
     clearTimeout(task);
@@ -600,7 +612,7 @@ document.querySelectorAll('.spending').forEach(chart=>{
     task=setTimeout(()=>{
       show(day===6?-1:day+1);
       scheduleDay();
-    },day<0?3100:1750);
+    },day<0?(buttons[0].classList.contains('reached')?1750:550):1750);
   }
   function choose(n){
     playing=false;
@@ -609,7 +621,7 @@ document.querySelectorAll('.spending').forEach(chart=>{
   }
   buttons.forEach((button,i)=>{
     button.dataset.level=values[i]>average?'over':values[i]<average?'under':'equal';
-    button.style.setProperty('--order',i);
+
     button.setAttribute('aria-label',days[i]+', '+money(values[i]));
     button.onclick=event=>{
       if(event.detail && drag?.moved) return;
@@ -638,11 +650,12 @@ document.querySelectorAll('.spending').forEach(chart=>{
     onScreen=entry.intersectionRatio>=.65;
     if(!entry.isIntersecting && playing){
       chart.classList.remove('revealed');
+      buttons.forEach(b=>b.classList.remove('reached'));
       show(-1);
     }
     if(onScreen) chart.classList.add('revealed');
     scheduleDay();
   },{threshold:[0,.65]}).observe(chart);
   document.addEventListener('visibilitychange',scheduleDay);
-  reduced.addEventListener('change',scheduleDay);
+  reduced.addEventListener('change',()=>{show(day);scheduleDay()});
 });

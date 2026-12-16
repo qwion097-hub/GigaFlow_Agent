@@ -261,8 +261,9 @@ code.command { font: .9em/1.5 ui-monospace,Consolas,monospace; background:var(--
  .staged:not(.revealed):not(:focus-within) .bars { visibility:hidden }
  .revealed .bars::after { animation:day-in .5s ease-out .45s backwards }
  .revealed .playhead { animation:marker-in .5s cubic-bezier(.2,.85,.35,1.2) both }
- .revealed .bars button { animation:day-in .45s ease-out calc(.6s + var(--order)*.24s) backwards }
- .revealed .bars i { animation:bar-in .7s cubic-bezier(.22,.8,.32,1) calc(.6s + var(--order)*.24s) backwards }
+ .staged .bars button:not(.reached):not(:focus-visible) { opacity:0 }
+ .revealed .bars button.reached { animation:day-in .45s ease-out backwards }
+ .revealed .bars .reached i { animation:bar-in .7s cubic-bezier(.22,.8,.32,1) backwards }
 }
 @keyframes marker-in { from { transform:scaleY(0); opacity:0 } }
 @keyframes day-in { from { opacity:0 } }
