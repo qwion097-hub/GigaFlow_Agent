@@ -134,7 +134,7 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
 .pipe-log { font-size:16px }
 .pipe-log button { border:1px solid var(--border2); border-radius:10px; padding:8px 14px; font-size:14px; transition:border-color .3s,background .3s }
 .pipe-log button:hover { border-color:var(--signal); background:var(--card2) }
-.pipe-log li { padding-block:6px; animation-duration:.55s }
+.pipe-log li { padding-block:6px; animation-duration:.48s }
 .pipe-log ol { min-height:96px }
 @media(max-width:600px){
   .pipe-log { font-size:14px }
@@ -166,4 +166,12 @@ code.command { font: .9em/1.5 ui-monospace,Consolas,monospace; background:var(--
 }
 @media(max-width:600px){
   .pipe-map { grid-template-columns:1fr 5% 1fr 5% 1fr }
+}
+
+@media(prefers-reduced-motion:no-preference){
+  #club .card.enter > :is(h3,p), #features details[open] p, .pipe-log li {
+    animation-name:rise;
+    animation-duration:.48s;
+    animation-timing-function:cubic-bezier(.22,.61,.36,1);
+  }
 }

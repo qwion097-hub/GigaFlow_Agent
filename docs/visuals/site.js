@@ -107,16 +107,23 @@ function appendBubble(node, animate) {
   if (!animate) return;
   viewport.scrollTop = viewport.scrollHeight;
   const offset = before - anchor.getBoundingClientRect().bottom;
-  const duration = node === thinking ? 310 : Math.min(1050, 550 + Math.abs(offset)*1.8);
+  const duration = 480;
+  const easing = 'cubic-bezier(.22,.61,.36,1)';
   feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
-    {duration, easing:'cubic-bezier(.4,0,.3,1)'});
-  node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
+    {duration, easing});
+  node.animate([{opacity:0},{opacity:1}], {duration,easing});
 }
 const thinking = document.createElement('div');
 thinking.className = 'v7-thinking';
 thinking.setAttribute('role','status');
 const statusLabel = device.querySelector('.v7-sub');
 const idleLabel = statusLabel.textContent;
+function showStatus(label) {
+  const dots = document.createElement('span');
+  dots.textContent = '…';
+  thinking.replaceChildren(label,dots);
+  dots.animate([{opacity:.35},{opacity:1},{opacity:.35}], {duration:600, easing:'ease-in-out'});
+}
 function setTyping(active) {
   if (!active) thinking.remove();
   statusLabel.textContent = active ? (ru ? 'печатает…' : 'typing…') : idleLabel;
@@ -127,21 +134,14 @@ function schedule(delay) {
   if (visible && panel.hidden && !reduced.matches && next < originals.length) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
-        thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
+        showStatus(ru ? 'Думаю' : 'Thinking');
         appendBubble(thinking, true);
         timer = setTimeout(() => {
           setTyping(true);
-          thinking.textContent = ru ? 'Печатает' : 'Typing';
-          for (let i = 0; i < 3; i++) {
-            const dot = document.createElement('span');
-            dot.textContent = '.';
-            dot.animate([{opacity:.35}, {opacity:1}, {opacity:.35}],
-              {duration:600, delay:100*i, iterations:1});
-            thinking.append(dot);
-          }
+          showStatus(ru ? 'Печатает' : 'Typing');
           timer = setTimeout(() => addMessage(true), 630);
-        }, 540);
-      }, 790);
+        }, 630);
+      }, 650);
       return;
     }
     timer = setTimeout(() => addMessage(true), delay);
@@ -183,6 +183,7 @@ function addMessage(animate) {
 function resetChat() {
   clearTimeout(timer);
   feed.getAnimations().forEach(animation => animation.cancel());
+  setTyping(false);
   feed.replaceChildren(dateLabel);
   next = 0;
   if (reduced.matches) {
@@ -313,12 +314,12 @@ window.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse') hi
 
 const pipeline = document.querySelector('.pipeline');
 const scenarios = ru ? [
-  ['Задача','Напоминание','Голосовое из Telegram','В заметках найден проект Марка','«Отправить макеты Марку» · завтра в 10:00'],
-  ['Сумма','Категория','Фото чека из Telegram','В чеке две позиции · 250 ₽ и 320 ₽','Кафе · 570 ₽ к подтверждению'],
-  ['Срок','Риски','Файл «Договор.pdf»','Оплата 10 000 ₽ до 15 января','Пеня 5% в день и автопродление']
+  ['Задача','Напоминание','Голосовое сообщение из Telegram','В заметках есть проект Марка','«Отправить макеты Марку» · завтра в 10:00'],
+  ['Сумма','Категория','Фото чека из Telegram','Кофе за 250 ₽ и сэндвич за 320 ₽','Подтверди расход в кафе на сумму 570 ₽'],
+  ['Срок','Риски','Файл «Договор.pdf»','Нужно заплатить 10 000 ₽ до 15 января','Пеня за просрочку — 5% в день. Договор продлевается автоматически.']
 ] : [
-  ['Task','Reminder','Voice note from Telegram','Found Mark’s project in notes','Send Mark the designs tomorrow at 10'],
-  ['Total','Category','Receipt photo from Telegram','Two items · ₽250 and ₽320','Café · ₽570 pending confirmation'],
+  ['Task','Reminder','Voice note from Telegram','Found Mark’s project in notes','Send Mark the designs tomorrow at 10:00'],
+  ['Total','Category','Receipt photo from Telegram','Coffee for ₽250 and a sandwich for ₽320','Café · ₽570 pending confirmation'],
   ['Deadline','Risks','Contract.pdf','Payment of ₽10,000 by January 15','5% daily penalty and automatic renewal']
 ];
 const choices = [...pipeline.querySelectorAll('.pipe-options button')];
