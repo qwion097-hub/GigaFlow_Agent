@@ -268,7 +268,7 @@ function installRefraction() {
   const map = ctx.createImageData(104,104);
   for(let i=0;i<104*104;i++) {
     const x=i%104-51.5, y=Math.floor(i/104)-51.5;
-    const strength=.29*Math.max(0,1-((x*x+y*y)/2704)**3);
+    const strength=.16*Math.max(0,1-((x*x+y*y)/2704)**3);
     map.data.set([128-x*strength*8,128-y*strength*8,0,255],i*4);
   }
   ctx.putImageData(map,0,0);
@@ -281,10 +281,30 @@ function installRefraction() {
 }
 document.body.append(lens);
 if(matchMedia('(hover:hover)').matches) installRefraction();
-function hideLens() { lens.classList.remove('visible'); }
+let lensFrame=0, lensTime=0, x=0, y=0, targetX=0, targetY=0;
+function followPointer(now) {
+  const blend=1-Math.exp(-Math.max(1,now-lensTime)/75);
+  lensTime=now;
+  x+=(targetX-x)*blend;
+  y+=(targetY-y)*blend;
+  lens.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+  lensFrame=Math.hypot(targetX-x,targetY-y)>.15 ? requestAnimationFrame(followPointer) : 0;
+}
+function hideLens() {
+  cancelAnimationFrame(lensFrame);
+  lensFrame=0;
+  lens.classList.remove('visible');
+}
+reduced.addEventListener('change',hideLens);
 window.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || reduced.matches) return hideLens();
-  lens.style.transform = 'translate3d('+event.clientX+'px,'+event.clientY+'px,0) translate(-50%,-50%)';
+  targetX=event.clientX;
+  targetY=event.clientY;
+  if(!lens.classList.contains('visible')) { x=targetX; y=targetY; }
+  if(!lensFrame) {
+    lensTime=performance.now();
+    lensFrame=requestAnimationFrame(followPointer);
+  }
   lens.classList.add('visible');
 }, {passive:true});
 document.documentElement.addEventListener('pointerleave', hideLens);
@@ -308,14 +328,24 @@ const pauseButton = pipeline.querySelector('.play-toggle');
 const rails = [...pipeline.querySelectorAll('.pipe-map>i')];
 const fork = pipeline.querySelector('.branches');
 const compact = matchMedia('(max-width:600px)');
-const routes = [
-  ['M0 90H18C60 90 40 12 82 12H100','M0 90H100','M0 90H18C60 90 40 168 82 168H100'],
-  ['M86 0V36Q86 85 76 85H26Q16 85 16 135V180','M86 0V36Q86 85 76 85H60Q50 85 50 135V180','M86 0C86 90 84 90 84 180']
-];
+// Render in CSS pixels so the reveal and the path use the same distance.
 function layoutFork() {
-  const paths = routes[+compact.matches].map(d=>{
+  const {width:w,height:h}=fork.getBoundingClientRect();
+  if(!w || !h) return;
+  fork.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const box=fork.getBoundingClientRect();
+  const paths=steps.slice(3).map(step=>{
+    const end=step.getBoundingClientRect();
     const path=document.createElementNS(fork.namespaceURI,'path');
-    path.setAttribute('d',d);
+    const cy=end.top-box.top+end.height/2;
+    const cx=end.left-box.left+end.width/2;
+    if(compact.matches) {
+      const start=steps[2].getBoundingClientRect();
+      const sx=start.left-box.left+start.width/2;
+      path.setAttribute('d',`M${sx} 0 C${sx} ${h*.85} ${cx} ${h*.15} ${cx} ${h}`);
+    } else {
+      path.setAttribute('d',`M0 ${h/2} H${w*.14} C${w*.55} ${h/2} ${w*.45} ${cy} ${w*.86} ${cy} H${w}`);
+    }
     path.setAttribute('pathLength','1');
     return path;
   });
@@ -325,8 +355,7 @@ function layoutFork() {
     return trace;
   }));
 }
-layoutFork();
-compact.addEventListener('change',layoutFork);
+new ResizeObserver(layoutFork).observe(fork);
 const symbols = [
   ['M4 5h16v15H4zM8 12l3 3 5-6','M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20h4'],
   ['M8 21V4h6a5 5 0 0 1 0 10H5M5 17h10','M3 3h9l10 10-9 9L3 12zM8 7v2'],
@@ -366,7 +395,9 @@ function paint(t) {
     rail.style.setProperty('--position',progress*100+'%');
     rail.style.setProperty('--dot',Math.min(1,progress*12,(1-progress)*12));
   });
-  fork.style.setProperty('--remaining',1-clamp((t-2350)/1150));
+  const travel=clamp((t-2350)/1150);
+  fork.style.setProperty('--remaining',1-travel);
+  fork.classList.toggle('receiving',travel>0);
 }
 function tick(now) {
   const delta=last?Math.min(64,now-last):0;

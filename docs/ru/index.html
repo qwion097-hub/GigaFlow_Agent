@@ -215,8 +215,8 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 <link rel="stylesheet" href="../visuals/site.css?v=23">
 <link rel="stylesheet" href="../visuals/phone.css?v=23">
 <link rel="stylesheet" href="../visuals/widgets.css?v=23">
-<link rel="stylesheet" href="../visuals/theme.css?v=4">
-<script defer src="../visuals/site.js?v=27"></script>
+<link rel="stylesheet" href="../visuals/theme.css?v=5">
+<script defer src="../visuals/site.js?v=28"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
@@ -422,7 +422,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
   <path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3" />
 </svg></span>
       <h3>Итоги переписки</h3>
-      <p>После включения сводок администратором отправь /recap 20. Бот соберёт темы обсуждения, решения и открытые вопросы.</p>
+      <p>После включения сводок администратором отправь <code class="command">/recap 20</code>. Бот соберёт темы обсуждения, решения и открытые вопросы.</p>
       <details>
         <summary><span class="expand-label">Пример</span><span class="collapse-label">Свернуть</span></summary>
         <p>Обсуждение запуска → когда стартуем, кто готовит макет и что осталось согласовать.</p>
@@ -454,7 +454,6 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
       <div class="ink-frame" data-tools data-status="" data-idle="4 формата">
         <span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>
         <div class="ink-card">
-          <span class="ink-status">4 формата</span>
           <svg class="ink-diagram" viewBox="0 0 300 176" role="img" aria-label="4 формата">
             <path d="M133,75 H108 V46 H81" class="ink-flow" data-side="tool"/><path d="M133,75 H108 V116 H81" class="ink-flow" data-side="tool"/><path d="M167,75 H192 V46 H219" class="ink-flow" data-side="tool"/><path d="M167,75 H192 V116 H219" class="ink-flow" data-side="tool"/>
             <g transform="translate(133,58)">
@@ -462,20 +461,12 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
               <g transform="translate(7,7)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcghub" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcghub)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></g>
             </g>
             <g class="ink-tool" tabindex="0" aria-label="Текст" data-label="Текст">
-                <rect x="51" y="31" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(66,46) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -7 L1.9 -1.9 L7 0 L1.9 1.9 L0 7 L-1.9 1.9 L-7 0 L-1.9 -1.9 Z"/></g></g>
-              </g><g class="ink-tool" tabindex="0" aria-label="Файл" data-label="Файл">
-                <rect x="51" y="101" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(66,116) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -2 L0 -6 L6 -2 L0 2 Z"/><path d="M-6 2 L0 6 L6 2"/></g></g>
-              </g><g class="ink-tool" tabindex="0" aria-label="Фото" data-label="Фото">
-                <rect x="219" y="31" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(234,46) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M1 -7 L-5 2 H-1 L-2 7 L5 -2 H1 Z"/></g></g>
-              </g><g class="ink-tool" tabindex="0" aria-label="Голос" data-label="Голос">
-                <rect x="219" y="101" width="30" height="30" rx="6" class="ink-node"/>
-                <g transform="translate(234,116) scale(1.12)" style="color:var(--ink-ink)"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -4 H6 L2 5 H-2 Z"/><path d="M-6 -4 L-2 0 L0 5 L2 0 L6 -4"/></g></g>
-              </g>
+                <rect x="51" y="31" width="30" height="30" rx="6" class="ink-node"/><path transform="translate(58,38) scale(.667)" d="M4 5h16M4 10h16M4 15h11M4 20h7" stroke="var(--ink-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="66" y="73" text-anchor="middle">Текст</text></g><g class="ink-tool" tabindex="0" aria-label="Файл" data-label="Файл">
+                <rect x="51" y="101" width="30" height="30" rx="6" class="ink-node"/><path transform="translate(58,108) scale(.667)" d="M6 2h8l5 5v15H6zM14 2v6h5M9 12h7M9 16h5" stroke="var(--ink-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="66" y="143" text-anchor="middle">Файл</text></g><g class="ink-tool" tabindex="0" aria-label="Фото" data-label="Фото">
+                <rect x="219" y="31" width="30" height="30" rx="6" class="ink-node"/><path transform="translate(226,38) scale(.667)" d="M3 4h18v16H3zM3 17l5-5 4 4 5-6 4 5M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0" stroke="var(--ink-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="234" y="73" text-anchor="middle">Фото</text></g><g class="ink-tool" tabindex="0" aria-label="Голос" data-label="Голос">
+                <rect x="219" y="101" width="30" height="30" rx="6" class="ink-node"/><path transform="translate(226,108) scale(.667)" d="M2 10v4M6 6v12M10 3v18M14 7v10M18 5v14M22 10v4" stroke="var(--ink-ink)" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" fill="none"/><text x="234" y="143" text-anchor="middle">Голос</text></g>
           </svg>
-          <div><h3><span class="ink-brand"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><defs><linearGradient id="gcgc3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#a5bdd6"/><stop offset=".55" stop-color="#21D4FD"/><stop offset="1" stop-color="#6A5CFF"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#gcgc3)"/><text x="12" y="16.8" text-anchor="middle" font-size="14" font-weight="600" font-family="Geologica,system-ui,sans-serif" fill="#fff">G</text></svg></span><span>Что можно отправить</span></h3><p>GigaFlow работает с голосовыми, текстом, фото и файлами.</p></div>
+          <div><h3><span>Что можно отправить</span></h3><p>Надиктуй задачу, отправь фото чека или приложи договор.</p></div>
         </div>
       </div>
 
@@ -505,7 +496,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
               </g>
             </g>
           </svg>
-          <div><h3>Расходы за неделю</h3><p>Пример трат по дням. Свои расходы смотри в мини-приложении по команде /app.</p></div>
+          <div><h3>Расходы за неделю</h3><p>Пример трат по дням. Свои расходы смотри в мини-приложении по команде <code class="command">/app</code>.</p></div>
         </div>
       </div>
     </div>
@@ -514,11 +505,11 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 </div></section>
 
 <section id="club"><div class="wrap">
-<h2>Итоги группового чата</h2><p class="lead">Добавь GigaFlow в группу. Администратор может включить сводки командой /recap_on.</p>
+<h2>Итоги группового чата</h2><p class="lead">Администратор группы может включить сводки командой <code class="command">/recap_on</code>.</p>
   <div class="grid g3">
-    <div class="card"><h3>Обсуждение</h3><p>/recap 20 соберёт главное из последних 20 сообщений.</p></div>
-    <div class="card"><h3>Задачи</h3><p>/tasks покажет, кто и что обещал сделать.</p></div>
-    <div class="card"><h3>Управление</h3><p>/recap_off отключит сводки и очистит историю бота в группе.</p></div>
+    <div class="card"><h3>Обсуждение</h3><p><code class="command">/recap 20</code> соберёт главное из последних 20 сообщений.</p></div>
+    <div class="card"><h3>Задачи</h3><p><code class="command">/tasks</code> покажет, кто и что обещал сделать.</p></div>
+    <div class="card"><h3>Управление</h3><p><code class="command">/recap_off</code> отключит сводки и очистит историю бота в группе.</p></div>
   </div>
 </div>
 </section>
