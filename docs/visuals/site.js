@@ -240,3 +240,75 @@ function highlightLink(event) {
 }
 links.addEventListener('pointerover', highlightLink);
 links.addEventListener('focusin', highlightLink);
+
+const themeSwitch = document.querySelector('.theme-switch');
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const label = dark ? (ru ? 'Светлая тема' : 'Light mode') : (ru ? 'Тёмная тема' : 'Dark mode');
+  themeSwitch.title = label;
+  themeSwitch.setAttribute('aria-label', label);
+}
+themeSwitch.onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('gf-theme', root.dataset.theme); } catch {}
+  updateThemeButton();
+};
+updateThemeButton();
+
+const showcase = document.querySelector('.showcase');
+const lens = document.createElement('div');
+lens.className = 'glass-lens';
+showcase.append(lens);
+showcase.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return;
+  const box = showcase.getBoundingClientRect();
+  lens.style.transform = 'translate('+(event.clientX-box.left-58)+'px,'+(event.clientY-box.top-58)+'px)';
+});
+
+const pipeline = document.querySelector('.pipeline');
+const scenarios = ru ? [
+  ['Задача','Напоминание','Голосовое из Telegram','В заметках найден проект Марка','«Отправить макеты Марку» · завтра в 10:00'],
+  ['Сумма','Категория','Фото чека из Telegram','В чеке две позиции · 250 ₽ и 320 ₽','Кафе · 570 ₽ к подтверждению'],
+  ['Срок','Риски','Файл «Договор.pdf»','Оплата 10 000 ₽ до 15 января','Пеня 5% в день и автопродление']
+] : [
+  ['Task','Reminder','Voice note from Telegram','Found Mark’s project in notes','Send Mark the designs tomorrow at 10'],
+  ['Total','Category','Receipt photo from Telegram','Two items · ₽250 and ₽320','Café · ₽570 pending confirmation'],
+  ['Deadline','Risks','Contract.pdf','Payment of ₽10,000 by January 15','5% daily penalty and automatic renewal']
+];
+const choices = [...pipeline.querySelectorAll('.pipe-options button')];
+const steps = [...pipeline.querySelectorAll('.pipe-step')];
+const logList = pipeline.querySelector('ol');
+let scenario = 0, pipelineTimer;
+function runPipeline(index) {
+  clearTimeout(pipelineTimer);
+  scenario = index;
+  const data = scenarios[index];
+  choices.forEach((button,i) => button.setAttribute('aria-pressed',String(i===index)));
+  steps[3].querySelector('span').textContent = data[0];
+  steps[4].querySelector('span').textContent = data[1];
+  logList.replaceChildren();
+  function advance(stage) {
+    steps.forEach((step,i) => step.classList.toggle('active',stage===3 ? i>=3 : i===stage));
+    if(stage !== 1) {
+      const line = document.createElement('li');
+      line.textContent = data[stage===0 ? 2 : stage+1];
+      logList.append(line);
+    }
+    if(stage<3) {
+      if(reduced.matches) advance(stage+1);
+      else pipelineTimer = setTimeout(()=>advance(stage+1),950);
+    }
+  }
+  advance(0);
+}
+choices.forEach((button,i)=>button.onclick=()=>runPipeline(i));
+pipeline.querySelector('.rerun').onclick=()=>runPipeline(scenario);
+const pipelineObserver = new IntersectionObserver(([entry])=>{
+  if (!entry.isIntersecting) return;
+  pipelineObserver.disconnect();
+  runPipeline(scenario);
+});
+pipelineObserver.observe(pipeline);
+steps[3].querySelector('span').textContent = scenarios[0][0];
+steps[4].querySelector('span').textContent = scenarios[0][1];
