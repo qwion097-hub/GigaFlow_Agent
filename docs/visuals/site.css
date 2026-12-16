@@ -650,3 +650,7 @@ main section[id] { scroll-margin-top:90px }
   .nav .nav-links .links a:first-child { border-top:0 }
 }
 @media(prefers-reduced-motion:reduce){ .nav-in::before,.nav .links::before { transition:none } }
+@media(min-width:1081px){
+  .nav-in .nav-links { margin-left:32px }
+  .nav-in .links { margin:0 auto 0 0; gap:24px }
+}

@@ -107,9 +107,9 @@ function appendBubble(node, animate) {
   if (!animate) return;
   viewport.scrollTop = viewport.scrollHeight;
   const offset = before - anchor.getBoundingClientRect().bottom;
-  const duration = node === thinking ? 310 : Math.min(900, 480 + Math.abs(offset)*1.5);
+  const duration = node === thinking ? 310 : Math.min(1050, 550 + Math.abs(offset)*1.8);
   feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
-    {duration, easing:'cubic-bezier(.32,0,.18,1)'});
+    {duration, easing:'cubic-bezier(.4,0,.3,1)'});
   node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
 }
 const thinking = document.createElement('div');
@@ -139,9 +139,9 @@ function schedule(delay) {
               {duration:600, delay:100*i, iterations:1});
             thinking.append(dot);
           }
-          timer = setTimeout(() => addMessage(true), 800);
-        }, 700);
-      }, 320);
+          timer = setTimeout(() => addMessage(true), 630);
+        }, 540);
+      }, 790);
       return;
     }
     timer = setTimeout(() => addMessage(true), delay);
@@ -153,11 +153,27 @@ feed.addEventListener('click', event => {
 function addMessage(animate) {
   const row = originals[next++].cloneNode(true);
   if (row.querySelector('.v7w-day')) bindCalendar(row);
-  const details = row.querySelector('details');
-  if (details) details.addEventListener('toggle', () => {
-    const extra = row.getBoundingClientRect().bottom - viewport.getBoundingClientRect().bottom + 6;
-    if (extra > 0) viewport.scrollBy({top:extra, behavior: reduced.matches ? 'instant' : 'smooth'});
-  });
+  const toggle = row.querySelector('.risk-toggle');
+  if (toggle) toggle.onclick = () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    const list = row.querySelector('#risk-list');
+    toggle.setAttribute('aria-expanded', String(open));
+    list.setAttribute('aria-hidden', String(!open));
+    const start = list.getBoundingClientRect().height;
+    const end = open ? list.firstElementChild.scrollHeight : 0;
+    list.getAnimations().forEach(a => a.cancel());
+    list.style.height = end + 'px';
+    const animation = list.animate([{height:start+'px'}, {height:end+'px'}],
+      {duration:reduced.matches ? 0 : 420, easing:'ease-in-out'});
+    function follow() {
+      if (animation.playState === 'idle') return;
+      const extra = row.getBoundingClientRect().bottom - viewport.getBoundingClientRect().bottom + 6;
+      if (extra > 0) viewport.scrollTop += Math.ceil(extra);
+      if (animation.playState !== 'finished') requestAnimationFrame(follow);
+      else if (open) list.style.height = 'auto';
+    }
+    requestAnimationFrame(follow);
+  };
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   appendBubble(row, animate);

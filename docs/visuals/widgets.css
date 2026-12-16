@@ -190,3 +190,26 @@
 .v7-card.sent .chat-file small { font-size:12px; font-weight:400; margin-top:2px }
 .v7-card.with-file time { display:flex; justify-content:flex-end; align-items:center; margin:5px 0 0; float:none }
 .v7-card.with-file time svg { margin:0 0 0 4px }
+.v7-device :is(button,summary,label,input[type=checkbox],.v7w-tabs button) { cursor:pointer }
+.v7-device button:hover { color:#b8dcff }
+.v7-device .v7w-tabs button:hover { background:#354863 }
+.v7-thinking { min-width:102px; text-align:center }
+.result label span {
+  background:linear-gradient(currentColor,currentColor) left center / 0% 1px no-repeat;
+  transition:background-size .38s ease-in-out,color .38s;
+}
+.result label input:checked + span { background-size:100% 1px; color:#9faabb }
+.result .risk-toggle {
+  display:flex; gap:8px; align-items:center; padding:9px 0; width:100%; border:0;
+  background:transparent; color:#94ccff; font:inherit; font-weight:500;
+}
+.risk-toggle::before {
+  content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0;
+  transform:rotate(-45deg); transition:transform .35s ease;
+}
+.risk-toggle[aria-expanded=true]::before { transform:rotate(45deg) }
+.result #risk-list { display:block; height:0; overflow:hidden; padding:0; border:0 }
+.result #risk-list > div { line-height:1.5; padding-bottom:3px }
+@media(prefers-reduced-motion:reduce){
+  .result label span,.risk-toggle::before { transition:none }
+}

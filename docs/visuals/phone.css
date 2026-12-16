@@ -180,9 +180,9 @@
 .v7-peer .typing { color:#83c6ff }
 .v7-header .v7-peer { min-width:90px }
 .v7-card.result > div,.result label { display:flex; gap:8px; padding:7px 0; align-items:center }
-.result > div { justify-content:space-between; border-top:1px solid #ffffff1a }
+.result > div:not(#risk-list) { justify-content:space-between; border-top:1px solid #ffffff1a }
 .result input { margin:0; accent-color:#86c5ff }
 .result label,.result summary { cursor:pointer }
-.result label:has(:checked) { text-decoration:line-through; color:#acb4c1 }
+
 .result summary { color:#94ccff; padding:6px 0 }
 .result small,.v7-card.sent small { margin-top:4px; color:#b4dafa }
