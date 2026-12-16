@@ -77,13 +77,31 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
 .branches { width:14%;height:180px;fill:none;stroke:var(--border2) }
 .branches path { vector-effect:non-scaling-stroke }
 .pipe-step.active+.branches { stroke:var(--signal); stroke-dasharray:5 4; animation:pipe-split 1.2s linear }
-@keyframes pipe-split { to{stroke-dashoffset:-45} }
+@keyframes pipe-split { to{stroke-dashoffset:-44} }
 .pipe-log ol { list-style:none; padding:0; min-height:84px; margin:8px 0 0 }
 .pipe-log li { color:var(--muted); padding:4px 0; line-height:20px }
 .pipe-log li::before { content:"✓"; color:var(--signal); margin-right:12px }
 .pipe-log button { padding-right:0 }
-.glass-lens { position:absolute; width:116px; height:116px; border-radius:50%; z-index:-1; top:0; left:0; pointer-events:none; opacity:0; transition:opacity .25s; backdrop-filter:blur(1px) saturate(1.4) contrast(1.12); background:linear-gradient(135deg,#ffffff36,transparent 50%,#a2cef72e); box-shadow:inset 2px 3px 4px #fff9,inset -2px -3px 5px #ffffff8c,inset 0 0 14px #64809d52,0 7px 25px #0c2a4426 }
-@media(hover:hover) and (prefers-reduced-motion:no-preference){.showcase:hover .glass-lens {opacity:1}}
+.glass-lens {
+  position:fixed; inset:0 auto auto 0; z-index:100; pointer-events:none;
+  width:104px; height:104px; border-radius:50%; opacity:0; transition:opacity .2s;
+  backdrop-filter:saturate(1.35) contrast(1.08); -webkit-backdrop-filter:saturate(1.35) contrast(1.08);
+  background:linear-gradient(135deg,#ffffff32,transparent 39%,transparent 62%,#89b9fe21);
+  box-shadow:inset 1px 2px 3px #ffffffa0,inset -1px -2px 4px #bcd6ff70,inset 0 0 12px #729fd54a,0 4px 20px #25497826;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){ .glass-lens.visible {opacity:1} }
+.pipe-link { display:inline-flex; align-items:center; gap:9px; margin-top:20px; font-size:14px; color:var(--muted) }
+.pipe-link:hover { color:var(--text) }
+.pipe-link span { font-size:19px; color:var(--signal,currentColor) }
+.pipeline .play-toggle { margin-left:auto }
+.pipe-log>div { gap:12px }
+.running .pipe-map>i::before { animation:pipe-travel 1.9s linear infinite; box-shadow:0 0 9px var(--signal) }
+.running .pipe-map>i:nth-of-type(2)::before { animation-delay:.65s }
+.running .branches { stroke:var(--signal); stroke-dasharray:5 6; animation:pipe-split 1.6s linear infinite }
+.running .pipe-step.active { box-shadow:0 0 20px #3d9fff35; background:color-mix(in srgb,var(--signal) 8%,var(--card)) }
+.pipeline:not(.running) .pipe-map * { animation:none }
+.pipe-log li { animation:log-enter .4s ease-out }
+@keyframes log-enter { from { opacity:0; transform:translateY(4px) } }
 @media(max-width:960px){
  .pipe-step { flex-direction:column; justify-content:center; padding:6px; height:64px; gap:4px; font-size:12px; min-width:16% }
  .pipe-outs { gap:14px }
@@ -100,5 +118,7 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
  .branches path { d:path("M86 0 V38 Q86 85 76 85 H27 Q16 85 16 135 V180 M50 85 V180 M84 70 V180") }
  .pipe-step { font-size:11px;padding:4px }
  .pipe-log { font-size:12px }
+ .pipe-log button { font-size:11px; padding-inline:0 }
+ .pipe-log>div { gap:7px }
 }
 @media(prefers-reduced-motion:reduce){.pipeline *,.pipeline *::before { animation:none!important; transition:none!important }}

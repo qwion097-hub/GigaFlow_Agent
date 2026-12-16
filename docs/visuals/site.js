@@ -256,15 +256,19 @@ themeSwitch.onclick = () => {
 };
 updateThemeButton();
 
-const showcase = document.querySelector('.showcase');
 const lens = document.createElement('div');
 lens.className = 'glass-lens';
-showcase.append(lens);
-showcase.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || reduced.matches) return;
-  const box = showcase.getBoundingClientRect();
-  lens.style.transform = 'translate('+(event.clientX-box.left-58)+'px,'+(event.clientY-box.top-58)+'px)';
-});
+lens.setAttribute('aria-hidden','true');
+document.body.append(lens);
+function hideLens() { lens.classList.remove('visible'); }
+window.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return hideLens();
+  lens.style.transform = 'translate3d('+event.clientX+'px,'+event.clientY+'px,0) translate(-50%,-50%)';
+  lens.classList.add('visible');
+}, {passive:true});
+document.documentElement.addEventListener('pointerleave', hideLens);
+window.addEventListener('blur',hideLens);
+window.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse') hideLens()});
 
 const pipeline = document.querySelector('.pipeline');
 const scenarios = ru ? [
@@ -279,7 +283,19 @@ const scenarios = ru ? [
 const choices = [...pipeline.querySelectorAll('.pipe-options button')];
 const steps = [...pipeline.querySelectorAll('.pipe-step')];
 const logList = pipeline.querySelector('ol');
-let scenario = 0, pipelineTimer;
+let scenario = 0, pipelineTimer, inView = false, paused = false;
+const pauseButton = pipeline.querySelector('.play-toggle');
+function syncPipeline() {
+  clearTimeout(pipelineTimer);
+  const running = inView && !document.hidden && !paused && !reduced.matches;
+  pipeline.classList.toggle('running',running);
+  pauseButton.hidden = reduced.matches;
+  pauseButton.textContent = paused ? (ru?'Продолжить':'Resume') : (ru?'Пауза':'Pause');
+  if (running || reduced.matches) runPipeline(scenario);
+}
+pauseButton.onclick = () => { paused = !paused; syncPipeline(); };
+document.addEventListener('visibilitychange',syncPipeline);
+reduced.addEventListener('change',syncPipeline);
 function runPipeline(index) {
   clearTimeout(pipelineTimer);
   scenario = index;
@@ -296,8 +312,10 @@ function runPipeline(index) {
       logList.append(line);
     }
     if(stage<3) {
-      if(reduced.matches) advance(stage+1);
+      if(reduced.matches || paused) advance(stage+1);
       else pipelineTimer = setTimeout(()=>advance(stage+1),950);
+    } else if (pipeline.classList.contains('running')) {
+      pipelineTimer = setTimeout(()=>runPipeline((index+1)%scenarios.length),2400);
     }
   }
   advance(0);
@@ -305,9 +323,8 @@ function runPipeline(index) {
 choices.forEach((button,i)=>button.onclick=()=>runPipeline(i));
 pipeline.querySelector('.rerun').onclick=()=>runPipeline(scenario);
 const pipelineObserver = new IntersectionObserver(([entry])=>{
-  if (!entry.isIntersecting) return;
-  pipelineObserver.disconnect();
-  runPipeline(scenario);
+  inView = entry.isIntersecting;
+  syncPipeline();
 });
 pipelineObserver.observe(pipeline);
 steps[3].querySelector('span').textContent = scenarios[0][0];
