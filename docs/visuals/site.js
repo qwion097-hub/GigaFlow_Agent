@@ -570,15 +570,21 @@ document.querySelectorAll('.spending').forEach(chart=>{
   pause.className='chart-pause';
   pause.type='button';
   label.parentElement.append(change,pause);
+  const average=values.reduce((sum,value)=>sum+value,0)/values.length;
+  const baseline=document.createElement('div');
+  baseline.className='average-label';
+  baseline.textContent=(ru?'Среднее за день · ':'Daily average · ')+money(Math.round(average));
+  bars.before(baseline);
+  bars.style.setProperty('--average',average/100);
   let day=-1, playing=true, onScreen=false, task, drag=null;
   const phase=n=>((n+.5)*100/7)+'%';
   function show(n){
     day=n;
-    const delta=n>0 ? values[n]-values[n-1] : 0;
+    const delta=n>=0 ? values[n]-Math.round(average) : 0;
     total.textContent=n<0 ? original[0] : money(values[n]);
     label.textContent=n<0 ? original[1] : days[n];
     change.textContent=delta ? (delta>0?'+':'−')+money(Math.abs(delta)) : '';
-    change.title=ru?'Изменение ко вчерашнему дню':'Change from previous day';
+    change.title=ru?'Отклонение от среднего за день':'Difference from daily average';
     change.dataset.down=delta<0;
     buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
     marker.style.left=phase(Math.max(0,n));
@@ -594,7 +600,7 @@ document.querySelectorAll('.spending').forEach(chart=>{
     task=setTimeout(()=>{
       show(day===6?-1:day+1);
       scheduleDay();
-    },day<0?2400:1750);
+    },day<0?3100:1750);
   }
   function choose(n){
     playing=false;
@@ -602,6 +608,7 @@ document.querySelectorAll('.spending').forEach(chart=>{
     scheduleDay();
   }
   buttons.forEach((button,i)=>{
+    button.dataset.level=values[i]>average?'over':values[i]<average?'under':'equal';
     button.style.setProperty('--order',i);
     button.setAttribute('aria-label',days[i]+', '+money(values[i]));
     button.onclick=event=>{
@@ -628,10 +635,14 @@ document.querySelectorAll('.spending').forEach(chart=>{
   chart.classList.add('staged');
   show(-1);
   new IntersectionObserver(([entry])=>{
-    onScreen=entry.intersectionRatio>=.35;
+    onScreen=entry.intersectionRatio>=.65;
+    if(!entry.isIntersecting && playing){
+      chart.classList.remove('revealed');
+      show(-1);
+    }
     if(onScreen) chart.classList.add('revealed');
     scheduleDay();
-  },{threshold:[0,.35]}).observe(chart);
+  },{threshold:[0,.65]}).observe(chart);
   document.addEventListener('visibilitychange',scheduleDay);
   reduced.addEventListener('change',scheduleDay);
 });

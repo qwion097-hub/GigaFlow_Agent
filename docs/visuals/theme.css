@@ -197,7 +197,7 @@ code.command { font: .9em/1.5 ui-monospace,Consolas,monospace; background:var(--
   background:conic-gradient(from 180deg,transparent 80deg,white 135deg,transparent 168deg,transparent 275deg,#538bcf75 316deg,transparent 358deg);
 }
 #features details[open] p { animation:none; overflow:hidden }
-.spending { display:flex; flex-direction:column; aspect-ratio:300/176; min-height:174px; gap:12px }
+.spending { display:flex; flex-direction:column; aspect-ratio:300/176; min-height:228px; gap:12px }
 .spending-head { display:flex; align-items:baseline; gap:12px; color:var(--ink-soft); font-size:14px }
 .spending-head strong { font-size:clamp(25px,2.4vw,36px); letter-spacing:-.04em; color:var(--ink-ink); font-variant-numeric:tabular-nums }
 /* Processing diagram */
@@ -247,8 +247,8 @@ code.command { font: .9em/1.5 ui-monospace,Consolas,monospace; background:var(--
 .bars button { display:flex; flex-direction:column; justify-content:end; align-items:center; font:500 clamp(11px,1vw,14px) Geologica,sans-serif; color:var(--ink-soft); background:none; border:none; padding:0; cursor:ew-resize; position:relative }
 .bars button span:last-child { height:var(--base); display:flex; align-items:end }
 .bars button span:first-child { height:20px; font-variant-numeric:tabular-nums; position:relative; z-index:1; background:var(--ink-card); padding-inline:3px; border-radius:4px }
-.bars i { width:56%; max-width:36px; height:calc((100% - var(--base) - 20px)*var(--amount)); border-radius:6px 6px 2px 2px; background:linear-gradient(var(--bar),color-mix(in srgb,var(--bar) 45%,transparent)); position:relative; transform-origin:bottom }
-.bars i::after { content:""; position:absolute; inset:0; border-radius:inherit; background:linear-gradient(165deg,#1cdda4,#00bdf1 45%,#665df8); opacity:0; transition:opacity .4s }
+.bars i { width:56%; max-width:36px; height:calc((100% - var(--base) - 20px)*var(--amount)); border-radius:6px 6px 2px 2px; background:linear-gradient(var(--tone,var(--bar)),color-mix(in srgb,var(--tone,var(--bar)) 48%,transparent)); position:relative; transform-origin:bottom }
+.bars i::after { content:""; position:absolute; inset:0; border-radius:inherit; background:var(--tone,var(--accent)); opacity:0; transition:opacity .4s }
 .bars button:hover i::after { opacity:.48 }
 .bars button[aria-pressed=true] i::after { opacity:1 }
 .bars button[aria-pressed=true] { color:var(--accent) }
@@ -258,12 +258,33 @@ code.command { font: .9em/1.5 ui-monospace,Consolas,monospace; background:var(--
 .playhead.overview::after { opacity:0 }
 .scrubbing .playhead,.scrubbing .playhead::after {transition:none}
 @media(prefers-reduced-motion:no-preference){
- .staged:not(.revealed) .bars { opacity:0 }
+ .staged:not(.revealed):not(:focus-within) .bars { visibility:hidden }
+ .revealed .bars::after { animation:day-in .5s ease-out .45s backwards }
  .revealed .playhead { animation:marker-in .5s cubic-bezier(.2,.85,.35,1.2) both }
- .revealed .bars button { animation:day-in .45s ease-out calc(.42s + var(--order)*.09s) backwards }
- .revealed .bars i { animation:bar-in .72s cubic-bezier(.2,.76,.3,1) calc(.42s + var(--order)*.09s) backwards }
+ .revealed .bars button { animation:day-in .45s ease-out calc(.6s + var(--order)*.24s) backwards }
+ .revealed .bars i { animation:bar-in .7s cubic-bezier(.22,.8,.32,1) calc(.6s + var(--order)*.24s) backwards }
 }
 @keyframes marker-in { from { transform:scaleY(0); opacity:0 } }
 @keyframes day-in { from { opacity:0 } }
-@keyframes bar-in { from { transform:scaleY(0) } }
+@keyframes bar-in {
+  0% { transform:scale(.7,0) }
+  65% { transform:scale(1.02,1.07) }
+  84% { transform:scale(.99,.98) }
+  100% { transform:scale(1) }
+}
 @media(prefers-reduced-motion:reduce){.playhead,.playhead::after,.bars i::after{transition:none}}
+
+.spending { --under:#34d399; --over:#ff6875; gap:6px }
+[data-theme=light] .spending { --under:#00865b; --over:#cf3345 }
+.bars [data-level=under],.spending-head small[data-down=true] { --tone:var(--under) }
+.bars [data-level=over],.spending-head small[data-down=false] { --tone:var(--over) }
+.spending-head small[data-down],.bars button[aria-pressed=true] { color:var(--tone,var(--accent)) }
+.spending-head { flex-wrap:wrap; gap:6px }
+.average-label { font-size:12px; color:var(--ink-soft); margin-bottom:4px }
+.bars::after {
+  content:""; position:absolute; inset-inline:0; pointer-events:none;
+  bottom:calc(var(--base) + (100% - var(--base) - 20px)*var(--average));
+  border-top:1px dashed var(--ink-muted); opacity:.7;
+}
+.bars button span:first-child { z-index:3 }
+.playhead { z-index:2 }
