@@ -646,6 +646,7 @@ main section[id] { scroll-margin-top:90px }
 }
 @media(max-width:1080px){
   .nav-in::before { inset:5px 5px; border-radius:26px }
-  .nav .nav-links .links { left:8px; right:8px; width:auto; border-radius:20px; background:#121318f2; border:1px solid #ffffff28; backdrop-filter:blur(24px) }
+  .nav .nav-links .links { left:8px; right:8px; width:auto; border-radius:20px; background:#121318f2; border:1px solid #ffffff28; border-top:0; backdrop-filter:blur(24px) }
+  .nav .nav-links .links a:first-child { border-top:0 }
 }
 @media(prefers-reduced-motion:reduce){ .nav-in::before,.nav .links::before { transition:none } }
