@@ -66,18 +66,14 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
 .pipeline button:hover { color:var(--signal) }
 .pipeline button[aria-pressed=true] { color:var(--text); background:var(--card); box-shadow:0 1px 6px #0002 }
 .pipe-map { padding:34px 5%; background:radial-gradient(var(--border) .8px, transparent 1px) center / 15px 15px; border-block:1px solid var(--border) }
-.pipe-step { gap:10px; padding:14px 18px; height:54px; background:var(--card); color:var(--muted); border:1px solid var(--border2); border-radius:13px; font-weight:500; transition:border-color .5s,color .5s,box-shadow .5s }
+.pipe-step { gap:10px; padding:14px 18px; height:54px; background:var(--card); color:var(--muted); border:1px solid var(--border2); border-radius:13px; font-weight:500; transition:background-color .45s,border-color .5s,color .5s,box-shadow .5s }
 .pipe-step svg { width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round }
 .pipe-step.active { color:var(--signal);border-color:var(--signal);box-shadow:0 0 20px #3d9fff1c }
 .pipe-map>i { flex:1; height:1px; background:var(--border2); position:relative }
-.pipe-map>i::before { content:""; position:absolute; inset:-2px auto auto 0; width:5px; height:5px; background:var(--signal); border-radius:50%; opacity:0 }
-.pipe-step.active+i::before { animation:pipe-travel .85s ease-in-out }
-@keyframes pipe-travel { 0%{opacity:0} 20%,80%{opacity:1} 100%{left:100%;opacity:0} }
+.pipe-map>i::before { content:""; position:absolute; inset:-2px auto auto var(--position,0%);transform:translateX(-50%); width:5px; height:5px; background:var(--signal); border-radius:50%; opacity:var(--dot,0); box-shadow:0 0 9px var(--signal) }
 .pipe-outs { display:grid;gap:24px;min-width:19% }
 .branches { width:14%;height:180px;fill:none;stroke:var(--border2) }
 .branches path { vector-effect:non-scaling-stroke }
-.pipe-step.active+.branches { stroke:var(--signal); stroke-dasharray:5 4; animation:pipe-split 1.2s linear }
-@keyframes pipe-split { to{stroke-dashoffset:-44} }
 .pipe-log ol { list-style:none; padding:0; min-height:84px; margin:8px 0 0 }
 .pipe-log li { color:var(--muted); padding:4px 0; line-height:20px }
 .pipe-log li::before { content:"✓"; color:var(--signal); margin-right:12px }
@@ -95,11 +91,7 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
 .pipe-link span { font-size:19px; color:var(--signal,currentColor) }
 .pipeline .play-toggle { margin-left:auto }
 .pipe-log>div { gap:12px }
-.running .pipe-map>i::before { animation:pipe-travel 1.9s linear infinite; box-shadow:0 0 9px var(--signal) }
-.running .pipe-map>i:nth-of-type(2)::before { animation-delay:.65s }
-.running .branches { stroke:var(--signal); stroke-dasharray:5 6; animation:pipe-split 1.6s linear infinite }
-.running .pipe-step.active { box-shadow:0 0 20px #3d9fff35; background:color-mix(in srgb,var(--signal) 8%,var(--card)) }
-.pipeline:not(.running) .pipe-map * { animation:none }
+.pipeline .pipe-step.active { box-shadow:0 0 20px #3d9fff35; background:color-mix(in srgb,var(--signal) 8%,var(--card)) }
 .pipe-log li { animation:log-enter .4s ease-out }
 @keyframes log-enter { from { opacity:0; transform:translateY(4px) } }
 @media(max-width:960px){
@@ -115,10 +107,17 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
  .pipe-map>i { width:100% }
  .pipe-outs { grid-column:1/-1;grid-template-columns:repeat(3,1fr);gap:6px }
  .branches { grid-column:1/-1; width:100%; height:36px }
- .branches path { d:path("M86 0 V38 Q86 85 76 85 H27 Q16 85 16 135 V180 M50 85 V180 M84 70 V180") }
  .pipe-step { font-size:11px;padding:4px }
  .pipe-log { font-size:12px }
  .pipe-log button { font-size:11px; padding-inline:0 }
  .pipe-log>div { gap:7px }
 }
 @media(prefers-reduced-motion:reduce){.pipeline *,.pipeline *::before { animation:none!important; transition:none!important }}
+.branches .trace { stroke:var(--signal); stroke-dasharray:1; stroke-dashoffset:var(--remaining,1); transition:opacity .4s }
+.pipe-outs { width:max(19%,185px); flex:none }
+.pipe-outs .pipe-step { min-width:0 }
+.pipe-options button { transition:background-color .4s,color .4s,box-shadow .4s }
+@media(max-width:960px){.pipe-outs { width:23% }}
+@media(max-width:600px){.pipe-outs { width:100% }.pipe-outs .pipe-step { font-size:clamp(10px,2.8vw,11px) }}
+
+.pipe-outs span,.pipe-outs svg,.pipe-log ol,.branches .trace { opacity:var(--fade,1) }

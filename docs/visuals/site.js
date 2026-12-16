@@ -259,7 +259,28 @@ updateThemeButton();
 const lens = document.createElement('div');
 lens.className = 'glass-lens';
 lens.setAttribute('aria-hidden','true');
+// Map each pixel to a point closer to the centre, tapering to zero at the rim.
+function installRefraction() {
+  if (!CSS.supports('backdrop-filter','url(#glass-optics)')) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 104;
+  const ctx = canvas.getContext('2d');
+  const map = ctx.createImageData(104,104);
+  for(let i=0;i<104*104;i++) {
+    const x=i%104-51.5, y=Math.floor(i/104)-51.5;
+    const strength=.29*Math.max(0,1-((x*x+y*y)/2704)**3);
+    map.data.set([128-x*strength*8,128-y*strength*8,0,255],i*4);
+  }
+  ctx.putImageData(map,0,0);
+  lens.innerHTML = `<svg width="0" height="0"><defs>
+    <filter id="glass-optics" filterUnits="userSpaceOnUse" x="0" y="0" width="104" height="104" color-interpolation-filters="sRGB">
+      <feImage href="${canvas.toDataURL()}" x="0" y="0" width="104" height="104" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></defs></svg>`;
+  lens.style.backdropFilter='url(#glass-optics) saturate(1.2)';
+}
 document.body.append(lens);
+if(matchMedia('(hover:hover)').matches) installRefraction();
 function hideLens() { lens.classList.remove('visible'); }
 window.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || reduced.matches) return hideLens();
@@ -283,49 +304,117 @@ const scenarios = ru ? [
 const choices = [...pipeline.querySelectorAll('.pipe-options button')];
 const steps = [...pipeline.querySelectorAll('.pipe-step')];
 const logList = pipeline.querySelector('ol');
-let scenario = 0, pipelineTimer, inView = false, paused = false;
 const pauseButton = pipeline.querySelector('.play-toggle');
-function syncPipeline() {
-  clearTimeout(pipelineTimer);
-  const running = inView && !document.hidden && !paused && !reduced.matches;
-  pipeline.classList.toggle('running',running);
-  pauseButton.hidden = reduced.matches;
-  pauseButton.textContent = paused ? (ru?'Продолжить':'Resume') : (ru?'Пауза':'Pause');
-  if (running || reduced.matches) runPipeline(scenario);
+const rails = [...pipeline.querySelectorAll('.pipe-map>i')];
+const fork = pipeline.querySelector('.branches');
+const compact = matchMedia('(max-width:600px)');
+const routes = [
+  ['M0 90H18C60 90 40 12 82 12H100','M0 90H100','M0 90H18C60 90 40 168 82 168H100'],
+  ['M86 0V36Q86 85 76 85H26Q16 85 16 135V180','M86 0V36Q86 85 76 85H60Q50 85 50 135V180','M86 0C86 90 84 90 84 180']
+];
+function layoutFork() {
+  const paths = routes[+compact.matches].map(d=>{
+    const path=document.createElementNS(fork.namespaceURI,'path');
+    path.setAttribute('d',d);
+    path.setAttribute('pathLength','1');
+    return path;
+  });
+  fork.replaceChildren(...paths,...paths.map(path=>{
+    const trace=path.cloneNode();
+    trace.classList.add('trace');
+    return trace;
+  }));
 }
-pauseButton.onclick = () => { paused = !paused; syncPipeline(); };
-document.addEventListener('visibilitychange',syncPipeline);
-reduced.addEventListener('change',syncPipeline);
-function runPipeline(index) {
-  clearTimeout(pipelineTimer);
-  scenario = index;
-  const data = scenarios[index];
-  choices.forEach((button,i) => button.setAttribute('aria-pressed',String(i===index)));
-  steps[3].querySelector('span').textContent = data[0];
-  steps[4].querySelector('span').textContent = data[1];
+layoutFork();
+compact.addEventListener('change',layoutFork);
+const symbols = [
+  ['M4 5h16v15H4zM8 12l3 3 5-6','M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20h4'],
+  ['M8 21V4h6a5 5 0 0 1 0 10H5M5 17h10','M3 3h9l10 10-9 9L3 12zM8 7v2'],
+  ['M3 5h18v16H3zM3 10h18M8 3v4M16 3v4','M12 3 2 21h20zM12 9v5M12 17v1']
+];
+let scenario=0, elapsed=0, last=0, frame=0, stage=-1, inView=false, paused=false;
+const duration=6100;
+let pending=null, fade=1;
+function setFade(value) {
+  fade=value;
+  pipeline.style.setProperty('--fade',value*value*(3-2*value));
+}
+const clamp=n=>Math.max(0,Math.min(1,n));
+function selectScene(index) {
+  scenario=index;
+  stage=-1;
+  choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  symbols[index].forEach((d,i)=>{
+    steps[i+3].querySelector('path').setAttribute('d',d);
+    steps[i+3].querySelector('span').textContent=scenarios[index][i];
+  });
   logList.replaceChildren();
-  function advance(stage) {
-    steps.forEach((step,i) => step.classList.toggle('active',stage===3 ? i>=3 : i===stage));
-    if(stage !== 1) {
-      const line = document.createElement('li');
-      line.textContent = data[stage===0 ? 2 : stage+1];
+}
+function paint(t) {
+  const next=t<1100?0:t<2200?1:t<3500?2:3;
+  if(next!==stage) {
+    stage=next;
+    steps.forEach((step,i)=>step.classList.toggle('active',stage===3?i>=3:i===stage));
+    while(logList.children.length < [1,1,2,3][stage]) {
+      const line=document.createElement('li');
+      line.textContent=scenarios[scenario][2+logList.children.length];
       logList.append(line);
     }
-    if(stage<3) {
-      if(reduced.matches || paused) advance(stage+1);
-      else pipelineTimer = setTimeout(()=>advance(stage+1),950);
-    } else if (pipeline.classList.contains('running')) {
-      pipelineTimer = setTimeout(()=>runPipeline((index+1)%scenarios.length),2400);
-    }
   }
-  advance(0);
+  rails.forEach((rail,i)=>{
+    const progress=clamp((t-1100*i-150)/950);
+    rail.style.setProperty('--position',progress*100+'%');
+    rail.style.setProperty('--dot',Math.min(1,progress*12,(1-progress)*12));
+  });
+  fork.style.setProperty('--remaining',1-clamp((t-2350)/1150));
 }
-choices.forEach((button,i)=>button.onclick=()=>runPipeline(i));
-pipeline.querySelector('.rerun').onclick=()=>runPipeline(scenario);
-const pipelineObserver = new IntersectionObserver(([entry])=>{
-  inView = entry.isIntersecting;
+function tick(now) {
+  const delta=last?Math.min(64,now-last):0;
+  if(pending!==null) {
+    setFade(Math.max(0,fade-delta/360));
+    if(!fade) {
+      selectScene(pending);
+      pending=null;
+      elapsed=0;
+      if(paused) elapsed=3500;
+      paint(elapsed);
+    }
+  } else if(fade<1) setFade(Math.min(1,fade+delta/420));
+  else if(!paused) elapsed+=delta;
+  last=now;
+  if(elapsed>=duration) {
+    pending=(scenario+1)%choices.length;
+  }
+  if(!paused) paint(elapsed);
+  if(!paused || pending!==null || fade<1) frame=requestAnimationFrame(tick);
+}
+function syncPipeline() {
+  cancelAnimationFrame(frame);
+  last=0;
+  pauseButton.hidden=reduced.matches;
+  pauseButton.textContent=paused?(ru?'Продолжить':'Resume'):(ru?'Пауза':'Pause');
+  const running=inView && !document.hidden && !paused && !reduced.matches;
+  pipeline.classList.toggle('running',running);
+  if(reduced.matches) {
+    if(pending!==null) selectScene(pending);
+    pending=null;
+    setFade(1);
+    elapsed=3500;
+  }
+  paint(elapsed);
+  if(running || (inView && !document.hidden && (pending!==null || fade<1))) frame=requestAnimationFrame(tick);
+}
+function restart(index) {
+  pending=index;
   syncPipeline();
-});
-pipelineObserver.observe(pipeline);
-steps[3].querySelector('span').textContent = scenarios[0][0];
-steps[4].querySelector('span').textContent = scenarios[0][1];
+}
+pauseButton.onclick=()=>{paused=!paused;syncPipeline()};
+choices.forEach((button,i)=>button.onclick=()=>restart(i));
+pipeline.querySelector('.rerun').onclick=()=>restart(scenario);
+document.addEventListener('visibilitychange',syncPipeline);
+reduced.addEventListener('change',syncPipeline);
+selectScene(0);
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  syncPipeline();
+}).observe(pipeline);
