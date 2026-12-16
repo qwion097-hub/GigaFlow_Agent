@@ -215,8 +215,8 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
 <link rel="stylesheet" href="../visuals/site.css?v=25">
 <link rel="stylesheet" href="../visuals/phone.css?v=23">
 <link rel="stylesheet" href="../visuals/widgets.css?v=25">
-<link rel="stylesheet" href="../visuals/theme.css?v=8">
-<script defer src="../visuals/site.js?v=31"></script>
+<link rel="stylesheet" href="../visuals/theme.css?v=9">
+<script defer src="../visuals/site.js?v=32"></script>
 </head>
 <body>
 <header class="nav"><div class="wrap nav-in">
@@ -374,7 +374,7 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
       <p>Сфотографируй чек и подтверди сумму. В мини-приложении можно сравнить расходы по дням.</p>
       <details>
         <summary><span class="expand-label">Пример</span><span class="collapse-label">Свернуть</span></summary>
-        <p>Кофе за 220 ₽ и круассан за 130 ₽ → расход 350 ₽.</p>
+        <p>Кофе за 220 ₽ и круассан за 130 ₽ → расход 350 ₽.</p>
       </details>
     </div>
     <div class="card">
@@ -473,30 +473,11 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
       <div class="ink-frame" data-chart>
         <span class="ink-c ink-tl"></span><span class="ink-c ink-tr"></span><span class="ink-c ink-bl"></span><span class="ink-c ink-br"></span>
         <div class="ink-card">
-          <svg class="ink-diagram ink-chart" viewBox="0 0 300 176" role="img" aria-label="Пример расходов за неделю" data-unit="₽"
-            data-x="14.0,59.3,104.7,150.0,195.3,240.7,286.0" data-y="70.8,55.2,62.0,40.5,47.3,25.8,34.6" data-vals="42,58,51,73,66,88,79">
-            <defs>
-              <linearGradient id="inkArea" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="var(--ink-ink)" stop-opacity=".14"/><stop offset="1" stop-color="var(--ink-ink)" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line x1="14" x2="286" y1="31.5" y2="31.5" stroke="var(--ink-line)"/><line x1="14" x2="286" y1="63.0" y2="63.0" stroke="var(--ink-line)"/><line x1="14" x2="286" y1="94.5" y2="94.5" stroke="var(--ink-line)"/>
-            <path d="M14.0,70.8C36.7,70.8 36.7,55.2 59.3,55.2C82.0,55.2 82.0,62.0 104.7,62.0C127.3,62.0 127.3,40.5 150.0,40.5C172.7,40.5 172.7,47.3 195.3,47.3C218.0,47.3 218.0,25.8 240.7,25.8C263.3,25.8 263.3,34.6 286.0,34.6 L286.0,112 L14.0,112 Z" fill="url(#inkArea)"/>
-            <path d="M14.0,70.8C36.7,70.8 36.7,55.2 59.3,55.2C82.0,55.2 82.0,62.0 104.7,62.0C127.3,62.0 127.3,40.5 150.0,40.5C172.7,40.5 172.7,47.3 195.3,47.3C218.0,47.3 218.0,25.8 240.7,25.8C263.3,25.8 263.3,34.6 286.0,34.6" fill="none" stroke="var(--ink-ink)" stroke-width="1.5" opacity=".85"/>
-            <line x1="14" x2="286" y1="14" y2="14" stroke="var(--ink-line2)" stroke-dasharray="3 4"/>
-            <text x="14" y="10" font-size="9" fill="var(--ink-faint)" font-family="var(--ink-mono)">₽/день</text>
-            <text x="286" y="10" text-anchor="end" font-size="9" fill="var(--ink-faint)" font-family="var(--ink-mono)">100 ₽</text>
-            <circle cx="286.0" cy="34.6" r="3.2" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
-            <g class="ink-cursor">
-              <line class="ink-cur-line" x1="286.0" x2="286.0" y1="8" y2="112" stroke="var(--ink-ink)" stroke-opacity=".35"/>
-              <circle class="ink-cur-dot" cx="286.0" cy="34.6" r="3.4" fill="var(--ink-raise)" stroke="var(--ink-ink)" stroke-width="1.5"/>
-              <g class="ink-cur-label" transform="translate(286.0,22.6)">
-                <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ink-inv)"/>
-                <text x="0" y="-1" text-anchor="middle" font-size="9" fill="var(--ink-inv-ink)" font-family="var(--ink-mono)">79 ₽</text>
-              </g>
-            </g>
-          </svg>
-          <div><h3>Расходы за неделю</h3><p>На графике показан пример. Чтобы увидеть свои расходы по дням, отправь <code class="command">/app</code>.</p></div>
+          <div class="spending">
+            <div class="spending-head"><strong>457 ₽</strong><span>За неделю</span></div>
+            <div class="bars" role="group" aria-label="Расходы за неделю"><button type="button" style="--amount:0.42" aria-pressed="false"><span>42</span><i></i><span>Пн</span></button><button type="button" style="--amount:0.58" aria-pressed="false"><span>58</span><i></i><span>Вт</span></button><button type="button" style="--amount:0.51" aria-pressed="false"><span>51</span><i></i><span>Ср</span></button><button type="button" style="--amount:0.73" aria-pressed="false"><span>73</span><i></i><span>Чт</span></button><button type="button" style="--amount:0.66" aria-pressed="false"><span>66</span><i></i><span>Пт</span></button><button type="button" style="--amount:0.88" aria-pressed="false"><span>88</span><i></i><span>Сб</span></button><button type="button" style="--amount:0.79" aria-pressed="false"><span>79</span><i></i><span>Вс</span></button></div>
+          </div>
+          <div><h3>Расходы за неделю</h3><p>Это пример. Свои расходы открой через <code class="command">/app</code>.</p></div>
         </div>
       </div>
     </div>
@@ -552,25 +533,6 @@ footer{padding:36px 0;border-top:1px solid var(--border)}
       t.addEventListener("blur", resume);
     });
     if(rm){ act(-1); } else { act(0); start(); }
-  });
-  document.querySelectorAll("[data-chart]").forEach(function(card){
-    var svg = card.querySelector(".ink-chart");
-    if(!svg || !svg.dataset.x) return;
-    var xs = svg.dataset.x.split(",").map(Number), ys = svg.dataset.y.split(",").map(Number), vs = svg.dataset.vals.split(",");
-    var line = svg.querySelector(".ink-cur-line"), dot = svg.querySelector(".ink-cur-dot"), label = svg.querySelector(".ink-cur-label");
-    var txt = label && label.querySelector("text");
-    if(!line || !dot || !label) return;
-    function move(e){
-      var r = svg.getBoundingClientRect();
-      var x = ((e.clientX - r.left) / r.width) * 300;
-      var best = 0;
-      for(var i = 1; i < xs.length; i++) if(Math.abs(xs[i] - x) < Math.abs(xs[best] - x)) best = i;
-      line.setAttribute("x1", xs[best]); line.setAttribute("x2", xs[best]);
-      dot.setAttribute("cx", xs[best]); dot.setAttribute("cy", ys[best]);
-      label.setAttribute("transform", "translate(" + Math.min(Math.max(xs[best], 40), 260) + "," + (ys[best] > 34 ? ys[best] - 12 : ys[best] + 22) + ")");
-      if(txt) txt.textContent = vs[best] + " " + (svg.dataset.unit || "");
-    }
-    if(!rm) svg.addEventListener("pointermove", move);
   });
 })();
 </script>

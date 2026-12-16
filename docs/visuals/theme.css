@@ -169,9 +169,23 @@ code.command { font: .9em/1.5 ui-monospace,Consolas,monospace; background:var(--
 }
 
 @media(prefers-reduced-motion:no-preference){
-  #club .card.enter > :is(h3,p), #features details[open] p, .pipe-log li {
+  #club .card.enter > :is(h3,p), .pipe-log li {
     animation-name:rise;
     animation-duration:.48s;
     animation-timing-function:cubic-bezier(.22,.61,.36,1);
   }
 }
+
+[data-theme=light] .glass-lens {
+  background:linear-gradient(145deg,#ffffff99 0%,#87baff16 34%,transparent 62%,#6ea3f037);
+  box-shadow:inset 1px 2px 4px white,inset -2px -3px 9px #407cb951,0 0 0 1px #507eab59,0 6px 20px #143a692b;
+}
+#features details[open] p { animation:none; overflow:hidden }
+.spending { display:flex; flex-direction:column; aspect-ratio:300/176; min-height:174px; gap:12px }
+.spending-head { display:flex; align-items:baseline; gap:12px; color:var(--ink-soft); font-size:14px }
+.spending-head strong { font-size:clamp(25px,2.4vw,36px); letter-spacing:-.04em; color:var(--ink-ink); font-variant-numeric:tabular-nums }
+.bars { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); flex:1; gap:4px }
+.bars button { display:flex; flex-direction:column; justify-content:end; align-items:center; gap:6px; font:500 clamp(11px,1vw,14px) Geologica,sans-serif; color:var(--ink-soft); background:none; border:none; padding:0; cursor:pointer }
+.bars i { width:64%; max-width:42px; height:calc((100% - 38px)*var(--amount)); border-radius:6px 6px 2px 2px; background:color-mix(in srgb,var(--ink-ink) 22%,transparent); transition:background .3s }
+.bars button:is(:hover,:focus-visible,[aria-pressed=true]) i { background:var(--signal,#459cea) }
+.bars button:is(:hover,:focus-visible,[aria-pressed=true]) { color:var(--ink-ink) }

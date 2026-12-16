@@ -523,3 +523,50 @@ new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting;
   syncPipeline();
 }).observe(pipeline);
+
+// Keep the native disclosure and its keyboard behavior. Close only after the last frame.
+document.querySelectorAll('#features details').forEach(details=>{
+  const content=details.querySelector('p');
+  let motion;
+  details.querySelector('summary').addEventListener('click',event=>{
+    if(reduced.matches) return;
+    event.preventDefault();
+    if(motion) {
+      motion.reverse();
+      return;
+    }
+    const opening=!details.open;
+    details.open=true;
+    const height=content.offsetHeight;
+    motion=content.animate([
+      {height:'0px',marginTop:'0px',opacity:0},
+      {height:height+'px',marginTop:getComputedStyle(content).marginTop,opacity:1}
+    ],{duration:480,easing:'cubic-bezier(.4,0,.6,1)',direction:opening?'normal':'reverse'});
+    const current=motion;
+    motion.onfinish=()=>{
+      details.open=current.playbackRate>0 ? opening : !opening;
+      motion=null;
+    };
+  });
+  reduced.addEventListener('change',()=>motion?.finish());
+});
+
+document.querySelectorAll('.spending').forEach(chart=>{
+  const buttons=[...chart.querySelectorAll('button')];
+  const total=chart.querySelector('strong');
+  const label=chart.querySelector('.spending-head span');
+  const original=[total.textContent,label.textContent];
+  const days=ru ? ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье']
+                : ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  buttons.forEach((button,index)=>{
+    const value=button.firstElementChild.textContent;
+    const amount=ru ? value+' ₽' : '₽'+value;
+    button.setAttribute('aria-label',days[index]+', '+amount);
+    button.onclick=()=>{
+      const selected=button.getAttribute('aria-pressed')!=='true';
+      buttons.forEach(b=>b.setAttribute('aria-pressed',String(selected && b===button)));
+      total.textContent=selected ? amount : original[0];
+      label.textContent=selected ? days[index] : original[1];
+    };
+  });
+});
