@@ -170,7 +170,18 @@
 .iva-card .v7w-wx-note { font-size:12px; line-height:1.4 }
 .iva-card .v7w-wx-curve { margin-top:10px }
 .v7-composer button,.demo-preview button { cursor:pointer; border:0; padding:0; color:white }
-.v7-composer button:hover,.v7-composer button[aria-expanded=true],.demo-preview button:hover { background:#385678 }
+.v7-composer button { -webkit-tap-highlight-color:transparent }
+.v7-composer button:is(:active,[aria-expanded=true]),.demo-preview button:hover { background:#000; box-shadow:none }
+.v7-composer button:is(:active,[aria-expanded=true]) svg { stroke:white }
+.v7-field { cursor:text }
+.v7-field input { font:inherit; flex:1; width:0; min-width:0; border:0; background:transparent; outline:none; color:#fff; padding:0; caret-color:#66baff }
+[data-theme=light] .v7-field input { color:#000 }
+.v7-field input::placeholder { color:#aeb5c3; opacity:1 }
+[data-theme=light] .v7-field input::placeholder { color:#566578 }
+.v7-field:focus-within { box-shadow:inset 0 0 0 1px #568ec8 }
+.v7-field svg { pointer-events:none }
+.demo-preview { cursor:pointer }
+.demo-preview section { cursor:auto }
 .v7-composer button:focus-visible,.demo-preview button:focus-visible { outline:2px solid #91caff }
 .demo-preview { position:absolute; inset:calc(121*var(--vp)) 0 calc(78*var(--vp)); background:#06080dbf; backdrop-filter:blur(5px); display:flex; align-items:flex-end; padding:10px }
 .demo-preview[hidden],.demo-preview section[hidden] { display:none }

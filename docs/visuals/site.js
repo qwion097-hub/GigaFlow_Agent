@@ -79,7 +79,35 @@ function bindCalendar(root) {
 let next = 0, timer, visible = false;
 const panel = device.querySelector('.demo-preview');
 const triggers = [...device.querySelectorAll('[data-preview]')];
+const draft = device.querySelector('.v7-field input');
+const hint = draft.placeholder;
+let draftTimer;
+function stopDraft() {
+  clearTimeout(draftTimer);
+  draft.placeholder = hint;
+}
+function previewDraft(delay) {
+  const card=originals[next]?.querySelector('.sent:not(.with-file)');
+  if (!card || card.querySelector('b') || draft.value) return;
+  const text=card.firstChild.textContent;
+  const interval=Math.min(50,delay*.65/text.length);
+  let n=0;
+  function type() {
+    draft.placeholder=text.slice(0,++n);
+    if(n<text.length) draftTimer=setTimeout(type,interval);
+  }
+  draftTimer=setTimeout(type,delay*.23);
+}
+draft.parentElement.onclick=()=>draft.focus();
+draft.addEventListener('focus',()=>{
+  clearTimeout(timer);
+  stopDraft();
+  setTyping(false);
+  if(!panel.hidden) showPreview(null);
+});
+draft.addEventListener('blur',()=>schedule(1800));
 function showPreview(active) {
+  stopDraft();
   clearTimeout(timer);
   setTyping(false);
   panel.hidden = !active;
@@ -89,7 +117,9 @@ function showPreview(active) {
   } else schedule(1800);
 }
 triggers.forEach(button => button.onclick = () => showPreview(button.getAttribute('aria-expanded') === 'true' ? null : button));
-panel.querySelector('button').onclick = () => showPreview(null);
+panel.addEventListener('click',event=>{
+  if(event.target===panel || event.target.closest('button')) showPreview(null);
+});
 device.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !panel.hidden) {
     triggers.find(b => b.getAttribute('aria-expanded') === 'true')?.focus();
@@ -130,8 +160,9 @@ function setTyping(active) {
   statusLabel.classList.toggle('typing',active);
 }
 function schedule(delay) {
+  stopDraft();
   clearTimeout(timer);
-  if (visible && panel.hidden && !reduced.matches && next < originals.length) {
+  if (document.activeElement!==draft && visible && panel.hidden && !reduced.matches && next < originals.length) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
         showStatus(ru ? 'Думаю' : 'Thinking');
@@ -144,6 +175,7 @@ function schedule(delay) {
       }, 650);
       return;
     }
+    previewDraft(delay);
     timer = setTimeout(() => addMessage(true), delay);
   }
 }
@@ -151,6 +183,7 @@ feed.addEventListener('click', event => {
   if (event.target.closest('.widget')) schedule(3500);
 });
 function addMessage(animate) {
+  stopDraft();
   const row = originals[next++].cloneNode(true);
   if (row.querySelector('.v7w-day')) bindCalendar(row);
   const toggle = row.querySelector('.risk-toggle');
@@ -181,6 +214,7 @@ function addMessage(animate) {
   schedule(2350);
 }
 function resetChat() {
+  stopDraft();
   clearTimeout(timer);
   feed.getAnimations().forEach(animation => animation.cancel());
   setTyping(false);
@@ -191,13 +225,13 @@ function resetChat() {
     viewport.scrollTop = 0;
   } else if (visible) {
     device.classList.add('play');
-    addMessage(true);
+    schedule(1400);
   }
 }
 const entrance = new IntersectionObserver(([entry]) => {
   if (visible === entry.isIntersecting) return;
   visible = entry.isIntersecting;
-  if (!visible) { clearTimeout(timer); setTyping(false); }
+  if (!visible) { stopDraft(); clearTimeout(timer); setTyping(false); }
   else if (!next) resetChat();
   else schedule(1650);
 });
