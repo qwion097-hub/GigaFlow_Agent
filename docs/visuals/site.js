@@ -99,29 +99,51 @@ device.addEventListener('keydown', event => {
 
 // Measure the previous bubble once, then animate the whole feed on the compositor.
 function appendBubble(node, animate) {
-  const anchor = feed.lastElementChild;
+  const anchor = thinking.isConnected ? thinking.previousElementSibling : feed.lastElementChild;
   const before = anchor.getBoundingClientRect().bottom;
   feed.getAnimations().forEach(animation => animation.cancel());
-  setTyping(false);
+  if (node !== thinking) setTyping(false);
   feed.append(node);
   if (!animate) return;
   viewport.scrollTop = viewport.scrollHeight;
   const offset = before - anchor.getBoundingClientRect().bottom;
-  const duration = Math.min(900, 480 + Math.abs(offset)*1.5);
+  const duration = node === thinking ? 310 : Math.min(900, 480 + Math.abs(offset)*1.5);
   feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
     {duration, easing:'cubic-bezier(.32,0,.18,1)'});
   node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
 }
+const thinking = document.createElement('div');
+thinking.className = 'v7-thinking';
+thinking.setAttribute('role','status');
 const statusLabel = device.querySelector('.v7-sub');
 const idleLabel = statusLabel.textContent;
 function setTyping(active) {
+  if (!active) thinking.remove();
   statusLabel.textContent = active ? (ru ? 'печатает…' : 'typing…') : idleLabel;
   statusLabel.classList.toggle('typing',active);
 }
 function schedule(delay) {
   clearTimeout(timer);
   if (visible && panel.hidden && !reduced.matches && next < originals.length) {
-    setTyping(!!feed.lastElementChild?.querySelector('.sent'));
+    if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
+      timer = setTimeout(() => {
+        thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
+        appendBubble(thinking, true);
+        timer = setTimeout(() => {
+          setTyping(true);
+          thinking.textContent = ru ? 'Печатает' : 'Typing';
+          for (let i = 0; i < 3; i++) {
+            const dot = document.createElement('span');
+            dot.textContent = '.';
+            dot.animate([{opacity:.35}, {opacity:1}, {opacity:.35}],
+              {duration:600, delay:100*i, iterations:1});
+            thinking.append(dot);
+          }
+          timer = setTimeout(() => addMessage(true), 800);
+        }, 700);
+      }, 320);
+      return;
+    }
     timer = setTimeout(() => addMessage(true), delay);
   }
 }
@@ -140,7 +162,7 @@ function addMessage(animate) {
   time.prepend(formatTime.format(new Date()));
   appendBubble(row, animate);
   if (!animate) return;
-  schedule(row.querySelector(".sent") ? 1050 : 2350);
+  schedule(2350);
 }
 function resetChat() {
   clearTimeout(timer);

@@ -181,3 +181,12 @@
 .demo-preview div:last-child { border-top:1px dashed #ffffff44; padding-top:12px }
 .demo-preview p { font:inherit; margin:14px 0; color:#d8dde6 }
 .demo-preview small { margin-top:4px }
+.v7-feed { --inset:3% }
+.v7-feed .v7-card { margin-inline:var(--inset); padding-inline:12px }
+.v7-feed .v7-thinking { margin-left:var(--inset); animation:none }
+.v7-feed .with-file { width:89%; padding-block:10px 8px }
+.chat-file { display:flex; align-items:center; gap:10px; padding-bottom:9px; margin-bottom:8px; border-bottom:1px solid #ffffff29; font-weight:600 }
+.chat-file > svg { width:34px; height:42px; flex:none; margin:0; float:none }
+.v7-card.sent .chat-file small { font-size:12px; font-weight:400; margin-top:2px }
+.v7-card.with-file time { display:flex; justify-content:flex-end; align-items:center; margin:5px 0 0; float:none }
+.v7-card.with-file time svg { margin:0 0 0 4px }
