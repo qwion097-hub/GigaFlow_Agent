@@ -81,6 +81,7 @@ const panel = device.querySelector('.demo-preview');
 const triggers = [...device.querySelectorAll('[data-preview]')];
 function showPreview(active) {
   clearTimeout(timer);
+  setTyping(false);
   panel.hidden = !active;
   triggers.forEach(button => button.setAttribute('aria-expanded', String(button === active)));
   if (active) {
@@ -98,33 +99,30 @@ device.addEventListener('keydown', event => {
 
 // Measure the previous bubble once, then animate the whole feed on the compositor.
 function appendBubble(node, animate) {
-  const anchor = thinking.isConnected ? thinking.previousElementSibling : feed.lastElementChild;
+  const anchor = feed.lastElementChild;
   const before = anchor.getBoundingClientRect().bottom;
   feed.getAnimations().forEach(animation => animation.cancel());
-  thinking.remove();
+  setTyping(false);
   feed.append(node);
   if (!animate) return;
   viewport.scrollTop = viewport.scrollHeight;
   const offset = before - anchor.getBoundingClientRect().bottom;
-  const duration = node === thinking ? 370 : Math.min(900, 480 + Math.abs(offset)*1.5);
+  const duration = Math.min(900, 480 + Math.abs(offset)*1.5);
   feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
     {duration, easing:'cubic-bezier(.32,0,.18,1)'});
-  if (node !== thinking) node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
+  node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
 }
-const thinking = document.createElement('div');
-thinking.className = 'v7-thinking';
-thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
+const statusLabel = device.querySelector('.v7-sub');
+const idleLabel = statusLabel.textContent;
+function setTyping(active) {
+  statusLabel.textContent = active ? (ru ? 'печатает…' : 'typing…') : idleLabel;
+  statusLabel.classList.toggle('typing',active);
+}
 function schedule(delay) {
   clearTimeout(timer);
   if (visible && panel.hidden && !reduced.matches && next < originals.length) {
-    if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
-      timer = setTimeout(() => {
-        appendBubble(thinking, true);
-        schedule(delay - 800);
-      }, 800);
-    } else {
-      timer = setTimeout(() => addMessage(true), delay);
-    }
+    setTyping(!!feed.lastElementChild?.querySelector('.sent'));
+    timer = setTimeout(() => addMessage(true), delay);
   }
 }
 feed.addEventListener('click', event => {
@@ -133,11 +131,16 @@ feed.addEventListener('click', event => {
 function addMessage(animate) {
   const row = originals[next++].cloneNode(true);
   if (row.querySelector('.v7w-day')) bindCalendar(row);
+  const details = row.querySelector('details');
+  if (details) details.addEventListener('toggle', () => {
+    const extra = row.getBoundingClientRect().bottom - viewport.getBoundingClientRect().bottom + 6;
+    if (extra > 0) viewport.scrollBy({top:extra, behavior: reduced.matches ? 'instant' : 'smooth'});
+  });
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   appendBubble(row, animate);
   if (!animate) return;
-  schedule(row.querySelector(".widget") ? 2450 : 1650);
+  schedule(row.querySelector(".sent") ? 1050 : 2350);
 }
 function resetChat() {
   clearTimeout(timer);
@@ -155,7 +158,7 @@ function resetChat() {
 const entrance = new IntersectionObserver(([entry]) => {
   if (visible === entry.isIntersecting) return;
   visible = entry.isIntersecting;
-  if (!visible) clearTimeout(timer);
+  if (!visible) { clearTimeout(timer); setTyping(false); }
   else if (!next) resetChat();
   else schedule(1650);
 });
@@ -184,3 +187,18 @@ document.addEventListener('keydown', event => {
   }
 });
 matchMedia('(max-width: 1080px)').addEventListener('change', closeMenu);
+const header = document.querySelector('header.nav');
+const links = header.querySelector('.links');
+function updateGlass() {
+  header.classList.toggle('floating', window.scrollY > 36);
+}
+window.addEventListener('scroll', updateGlass, {passive:true});
+updateGlass();
+function highlightLink(event) {
+  const link = event.target.closest('a');
+  if (!link) return;
+  links.style.setProperty('--lens-width', (link.offsetWidth + 20)+'px');
+  links.style.setProperty('--lens-x', (link.offsetLeft - 10)+'px');
+}
+links.addEventListener('pointerover', highlightLink);
+links.addEventListener('focusin', highlightLink);
