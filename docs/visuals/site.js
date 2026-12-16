@@ -229,10 +229,49 @@ matchMedia('(max-width: 1080px)').addEventListener('change', closeMenu);
 const header = document.querySelector('header.nav');
 const links = header.querySelector('.links');
 function updateGlass() {
-  header.classList.toggle('floating', window.scrollY > 36);
+  const t=Math.max(0,Math.min(1,window.scrollY/120));
+  header.style.setProperty('--glass-progress',t*t*(3-2*t));
 }
 window.addEventListener('scroll', updateGlass, {passive:true});
 updateGlass();
+// Smooth discrete mouse-wheel steps only. Keep touch, zoom, trackpad and nested scrolling native.
+let wheelFrame=0, destination=0, lastTick=0;
+function stopWheel() {
+  cancelAnimationFrame(wheelFrame);
+  wheelFrame=0;
+}
+function glide(now) {
+  const dt=lastTick ? Math.min(64,Math.max(1,now-lastTick)) : 16;
+  lastTick=now;
+  const remaining=destination-window.scrollY;
+  const step=remaining*(1-Math.exp(-dt/85));
+  const done=Math.abs(remaining)<1;
+  const previous=window.scrollY;
+  window.scrollTo({top:done?destination:previous+Math.sign(step)*Math.max(1,Math.abs(step)),behavior:'instant'});
+  wheelFrame=done || previous===window.scrollY ? 0 : requestAnimationFrame(glide);
+}
+window.addEventListener('wheel',event=>{
+  const {deltaX,deltaY,deltaMode}=event;
+  if(reduced.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey ||
+     event.shiftKey || event.metaKey || deltaX || !deltaY || deltaMode===2 ||
+     (!deltaMode && Math.abs(deltaY)<80) ||
+     event.target.closest('.v7-device,.links,.table-scroll,textarea,select,[contenteditable]')) {
+    stopWheel();
+    return;
+  }
+  const delta=deltaY*(deltaMode===1?16:1);
+  const start=wheelFrame && (destination-window.scrollY)*delta>0 ? destination : window.scrollY;
+  destination=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,start+delta));
+  event.preventDefault();
+  if(!wheelFrame) {
+    lastTick=0;
+    wheelFrame=requestAnimationFrame(glide);
+  }
+},{passive:false});
+for(const type of ['pointerdown','touchstart','keydown','blur','hashchange']) {
+  window.addEventListener(type,stopWheel,{passive:true});
+}
+reduced.addEventListener('change',stopWheel);
 function highlightLink(event) {
   const link = event.target.closest('a');
   if (!link) return;
