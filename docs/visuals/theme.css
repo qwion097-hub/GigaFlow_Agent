@@ -13,7 +13,7 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
 [data-theme=light] .brand-name { background-image:linear-gradient(100deg,#008152,#007da6 54%,#5744c7) }
 [data-theme=light] .btn.primary { background:#141d2b; color:#fff }
 [data-theme=light] .btn.primary:hover { background:#283951 }
-[data-theme=light] .nav-in::before { background:#ffffffca; box-shadow:inset 0 1px 0 white,inset 0 0 0 1px #15263819,0 8px 30px #17253612 }
+[data-theme=light] .nav-in::before { background:#ffffff52; box-shadow:inset 0 1px 0 #ffffffad,inset 0 0 0 1px #15263819,0 8px 30px #17253612 }
 [data-theme=light] .nav .links::before { background:#243b5c10 }
 [data-theme=light] #features .ic svg { stroke:#243246 }
 [data-theme=light] .showcase::before { background:radial-gradient(ellipse closest-side,#bfd2ec80,transparent) }
@@ -124,7 +124,8 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
 
 .branches:not(.receiving) .trace { visibility:hidden }
 @media(min-width:961px) {
-  .pipe-map { display:grid; grid-template-columns: 1fr .54fr 1fr .54fr 1fr .68fr 1.22fr; padding:30px 4% }
+  .pipe-map { display:grid; grid-template-columns: 1fr .31fr 1fr .31fr 1fr .46fr 1.22fr; padding:24px 6% }
+  .pipe-map .pipe-outs { gap:14px }
   .pipe-map .branches,.pipe-map .pipe-outs { width:100% }
   .pipe-map .pipe-step { font-size:clamp(14px,1.3vw,17px); padding:10px; justify-content:center; height:62px }
   .pipe-outs .pipe-step { justify-content:flex-start; padding-left:12% }
@@ -158,3 +159,11 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
   .pipeline .play-toggle { margin-left:0 }
 }
 code.command { font: .9em/1.5 ui-monospace,Consolas,monospace; background:var(--card2); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:.1em .35em; white-space:nowrap }
+
+@media(min-width:601px) and (max-width:960px){
+  .pipe-map>.pipe-step { width:18% }
+  .pipe-map .branches { width:11% }
+}
+@media(max-width:600px){
+  .pipe-map { grid-template-columns:1fr 5% 1fr 5% 1fr }
+}
