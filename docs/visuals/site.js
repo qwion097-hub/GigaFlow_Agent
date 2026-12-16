@@ -79,7 +79,35 @@ function bindCalendar(root) {
 let next = 0, timer, visible = false;
 const panel = device.querySelector('.demo-preview');
 const triggers = [...device.querySelectorAll('[data-preview]')];
+const draft = device.querySelector('.v7-field input');
+const hint = draft.placeholder;
+let draftTimer;
+function stopDraft() {
+  clearTimeout(draftTimer);
+  draft.placeholder = hint;
+}
+function previewDraft(delay) {
+  const card=originals[next]?.querySelector('.sent:not(.with-file)');
+  if (!card || card.querySelector('b') || draft.value) return;
+  const text=card.firstChild.textContent;
+  const interval=Math.min(50,delay*.65/text.length);
+  let n=0;
+  function type() {
+    draft.placeholder=text.slice(0,++n);
+    if(n<text.length) draftTimer=setTimeout(type,interval);
+  }
+  draftTimer=setTimeout(type,delay*.23);
+}
+draft.parentElement.onclick=()=>draft.focus();
+draft.addEventListener('focus',()=>{
+  clearTimeout(timer);
+  stopDraft();
+  setTyping(false);
+  if(!panel.hidden) showPreview(null);
+});
+draft.addEventListener('blur',()=>schedule(1800));
 function showPreview(active) {
+  stopDraft();
   clearTimeout(timer);
   setTyping(false);
   panel.hidden = !active;
@@ -89,7 +117,9 @@ function showPreview(active) {
   } else schedule(1800);
 }
 triggers.forEach(button => button.onclick = () => showPreview(button.getAttribute('aria-expanded') === 'true' ? null : button));
-panel.querySelector('button').onclick = () => showPreview(null);
+panel.addEventListener('click',event=>{
+  if(event.target===panel || event.target.closest('button')) showPreview(null);
+});
 device.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !panel.hidden) {
     triggers.find(b => b.getAttribute('aria-expanded') === 'true')?.focus();
@@ -130,8 +160,9 @@ function setTyping(active) {
   statusLabel.classList.toggle('typing',active);
 }
 function schedule(delay) {
+  stopDraft();
   clearTimeout(timer);
-  if (visible && panel.hidden && !reduced.matches && next < originals.length) {
+  if (document.activeElement!==draft && visible && panel.hidden && !reduced.matches && next < originals.length) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
         showStatus(ru ? 'Думаю' : 'Thinking');
@@ -144,6 +175,7 @@ function schedule(delay) {
       }, 650);
       return;
     }
+    previewDraft(delay);
     timer = setTimeout(() => addMessage(true), delay);
   }
 }
@@ -151,6 +183,7 @@ feed.addEventListener('click', event => {
   if (event.target.closest('.widget')) schedule(3500);
 });
 function addMessage(animate) {
+  stopDraft();
   const row = originals[next++].cloneNode(true);
   if (row.querySelector('.v7w-day')) bindCalendar(row);
   const toggle = row.querySelector('.risk-toggle');
@@ -181,6 +214,7 @@ function addMessage(animate) {
   schedule(2350);
 }
 function resetChat() {
+  stopDraft();
   clearTimeout(timer);
   feed.getAnimations().forEach(animation => animation.cancel());
   setTyping(false);
@@ -191,13 +225,13 @@ function resetChat() {
     viewport.scrollTop = 0;
   } else if (visible) {
     device.classList.add('play');
-    addMessage(true);
+    schedule(1400);
   }
 }
 const entrance = new IntersectionObserver(([entry]) => {
   if (visible === entry.isIntersecting) return;
   visible = entry.isIntersecting;
-  if (!visible) { clearTimeout(timer); setTyping(false); }
+  if (!visible) { stopDraft(); clearTimeout(timer); setTyping(false); }
   else if (!next) resetChat();
   else schedule(1650);
 });
@@ -489,3 +523,139 @@ new IntersectionObserver(([entry])=>{
   inView=entry.isIntersecting;
   syncPipeline();
 }).observe(pipeline);
+
+// Keep the native disclosure and its keyboard behavior. Close only after the last frame.
+document.querySelectorAll('#features details').forEach(details=>{
+  const content=details.querySelector('p');
+  let motion;
+  details.querySelector('summary').addEventListener('click',event=>{
+    if(reduced.matches) return;
+    event.preventDefault();
+    if(motion) {
+      motion.reverse();
+      return;
+    }
+    const opening=!details.open;
+    details.open=true;
+    const height=content.offsetHeight;
+    motion=content.animate([
+      {height:'0px',marginTop:'0px',opacity:0},
+      {height:height+'px',marginTop:getComputedStyle(content).marginTop,opacity:1}
+    ],{duration:480,easing:'cubic-bezier(.4,0,.6,1)',direction:opening?'normal':'reverse'});
+    const current=motion;
+    motion.onfinish=()=>{
+      details.open=current.playbackRate>0 ? opening : !opening;
+      motion=null;
+    };
+  });
+  reduced.addEventListener('change',()=>motion?.finish());
+});
+
+document.querySelectorAll('.spending').forEach(chart=>{
+  const buttons=[...chart.querySelectorAll('button')];
+  const total=chart.querySelector('strong');
+  const label=chart.querySelector('.spending-head span');
+  const original=[total.textContent,label.textContent];
+  const days=ru ? ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье']
+                : ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const bars=chart.querySelector('.bars');
+  const values=buttons.map(b=>Number(b.firstElementChild.textContent));
+  const money=n=>ru ? n+' ₽' : '₽'+n;
+  const marker=document.createElement('div');
+  marker.className='playhead';
+  marker.setAttribute('aria-hidden','true');
+  bars.append(marker);
+  const change=document.createElement('small');
+  const pause=document.createElement('button');
+  pause.className='chart-pause';
+  pause.type='button';
+  label.parentElement.append(change,pause);
+  const average=values.reduce((sum,value)=>sum+value,0)/values.length;
+  const baseline=document.createElement('div');
+  baseline.className='average-label';
+  baseline.textContent=(ru?'Среднее за день · ':'Daily average · ')+money(Math.round(average));
+  bars.before(baseline);
+  bars.style.setProperty('--average',average/100);
+  let day=-1, playing=true, onScreen=false, task, drag=null;
+  const phase=n=>((n+.5)*100/7)+'%';
+  let revision=0;
+  function show(n){
+    day=n;
+    const request=++revision;
+    marker.style.left=phase(Math.max(0,n));
+    marker.style.setProperty('--level',values[Math.max(0,n)]/100);
+    marker.classList.toggle('overview',n<0);
+    function arrive(){
+      if(request!==revision) return;
+      if(n>=0) buttons.slice(0,n+1).forEach(b=>b.classList.add('reached'));
+      updateReadout(n);
+    }
+    const travel=marker.getAnimations().find(a=>a.transitionProperty==='left');
+    if(travel && !reduced.matches) travel.finished.then(arrive,()=>{});
+    else arrive();
+  }
+  function updateReadout(n){
+    const delta=n>=0 ? values[n]-Math.round(average) : 0;
+    total.textContent=n<0 ? original[0] : money(values[n]);
+    label.textContent=n<0 ? original[1] : days[n];
+    change.textContent=delta ? (delta>0?'+':'−')+money(Math.abs(delta)) : '';
+    change.title=ru?'Отклонение от среднего за день':'Difference from daily average';
+    change.dataset.down=delta<0;
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  }
+  function scheduleDay(){
+    clearTimeout(task);
+    pause.hidden=reduced.matches;
+    pause.textContent=playing?'Ⅱ':'▶';
+    pause.setAttribute('aria-label',playing?(ru?'Приостановить график':'Pause chart'):(ru?'Продолжить показ':'Play chart'));
+    if(!onScreen || !playing || reduced.matches || document.hidden) return;
+    task=setTimeout(()=>{
+      show(day===6?-1:day+1);
+      scheduleDay();
+    },day<0?(buttons[0].classList.contains('reached')?1750:550):1750);
+  }
+  function choose(n){
+    playing=false;
+    show(n);
+    scheduleDay();
+  }
+  buttons.forEach((button,i)=>{
+    button.dataset.level=values[i]>average?'over':values[i]<average?'under':'equal';
+
+    button.setAttribute('aria-label',days[i]+', '+money(values[i]));
+    button.onclick=event=>{
+      if(event.detail && drag?.moved) return;
+      choose(!playing && day===i ? -1 : i);
+    };
+  });
+  pause.onclick=()=>{playing=!playing;scheduleDay()};
+  bars.onpointerdown=e=>{
+    if(e.button!==0) return;
+    drag={id:e.pointerId,x:e.clientX,moved:false};
+  };
+  bars.onpointermove=e=>{
+    if(drag?.id!==e.pointerId || !(e.buttons&1)) return;
+    if(!drag.moved && Math.abs(e.clientX-drag.x)<4) return;
+    drag.moved=true;
+    bars.setPointerCapture(e.pointerId);
+    const r=bars.getBoundingClientRect();
+    const n=Math.max(0,Math.min(6,Math.floor((e.clientX-r.left)*7/r.width)));
+    chart.classList.add('scrubbing');
+    if(day!==n || playing) choose(n);
+  };
+  bars.onlostpointercapture=bars.onpointercancel=()=>chart.classList.remove('scrubbing');
+  chart.classList.add('staged');
+  show(-1);
+  new IntersectionObserver(([entry])=>{
+    onScreen=entry.intersectionRatio>=.65;
+    if(!entry.isIntersecting && playing){
+      chart.classList.remove('revealed');
+      buttons.forEach(b=>b.classList.remove('reached'));
+      show(-1);
+    }
+    if(onScreen) chart.classList.add('revealed');
+    scheduleDay();
+  },{threshold:[0,.65]}).observe(chart);
+  document.addEventListener('visibilitychange',scheduleDay);
+  reduced.addEventListener('change',()=>{show(day);scheduleDay()});
+});
