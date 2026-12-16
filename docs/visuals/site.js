@@ -240,3 +240,181 @@ function highlightLink(event) {
 }
 links.addEventListener('pointerover', highlightLink);
 links.addEventListener('focusin', highlightLink);
+
+const themeSwitch = document.querySelector('.theme-switch');
+function updateThemeButton() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const label = dark ? (ru ? 'Светлая тема' : 'Light mode') : (ru ? 'Тёмная тема' : 'Dark mode');
+  themeSwitch.title = label;
+  themeSwitch.setAttribute('aria-label', label);
+}
+themeSwitch.onclick = () => {
+  const root = document.documentElement;
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('gf-theme', root.dataset.theme); } catch {}
+  updateThemeButton();
+};
+updateThemeButton();
+
+const lens = document.createElement('div');
+lens.className = 'glass-lens';
+lens.setAttribute('aria-hidden','true');
+// Map each pixel to a point closer to the centre, tapering to zero at the rim.
+function installRefraction() {
+  if (!CSS.supports('backdrop-filter','url(#glass-optics)')) return;
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 104;
+  const ctx = canvas.getContext('2d');
+  const map = ctx.createImageData(104,104);
+  for(let i=0;i<104*104;i++) {
+    const x=i%104-51.5, y=Math.floor(i/104)-51.5;
+    const strength=.29*Math.max(0,1-((x*x+y*y)/2704)**3);
+    map.data.set([128-x*strength*8,128-y*strength*8,0,255],i*4);
+  }
+  ctx.putImageData(map,0,0);
+  lens.innerHTML = `<svg width="0" height="0"><defs>
+    <filter id="glass-optics" filterUnits="userSpaceOnUse" x="0" y="0" width="104" height="104" color-interpolation-filters="sRGB">
+      <feImage href="${canvas.toDataURL()}" x="0" y="0" width="104" height="104" preserveAspectRatio="none" result="map"/>
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+    </filter></defs></svg>`;
+  lens.style.backdropFilter='url(#glass-optics) saturate(1.2)';
+}
+document.body.append(lens);
+if(matchMedia('(hover:hover)').matches) installRefraction();
+function hideLens() { lens.classList.remove('visible'); }
+window.addEventListener('pointermove', event => {
+  if (event.pointerType !== 'mouse' || reduced.matches) return hideLens();
+  lens.style.transform = 'translate3d('+event.clientX+'px,'+event.clientY+'px,0) translate(-50%,-50%)';
+  lens.classList.add('visible');
+}, {passive:true});
+document.documentElement.addEventListener('pointerleave', hideLens);
+window.addEventListener('blur',hideLens);
+window.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse') hideLens()});
+
+const pipeline = document.querySelector('.pipeline');
+const scenarios = ru ? [
+  ['Задача','Напоминание','Голосовое из Telegram','В заметках найден проект Марка','«Отправить макеты Марку» · завтра в 10:00'],
+  ['Сумма','Категория','Фото чека из Telegram','В чеке две позиции · 250 ₽ и 320 ₽','Кафе · 570 ₽ к подтверждению'],
+  ['Срок','Риски','Файл «Договор.pdf»','Оплата 10 000 ₽ до 15 января','Пеня 5% в день и автопродление']
+] : [
+  ['Task','Reminder','Voice note from Telegram','Found Mark’s project in notes','Send Mark the designs tomorrow at 10'],
+  ['Total','Category','Receipt photo from Telegram','Two items · ₽250 and ₽320','Café · ₽570 pending confirmation'],
+  ['Deadline','Risks','Contract.pdf','Payment of ₽10,000 by January 15','5% daily penalty and automatic renewal']
+];
+const choices = [...pipeline.querySelectorAll('.pipe-options button')];
+const steps = [...pipeline.querySelectorAll('.pipe-step')];
+const logList = pipeline.querySelector('ol');
+const pauseButton = pipeline.querySelector('.play-toggle');
+const rails = [...pipeline.querySelectorAll('.pipe-map>i')];
+const fork = pipeline.querySelector('.branches');
+const compact = matchMedia('(max-width:600px)');
+const routes = [
+  ['M0 90H18C60 90 40 12 82 12H100','M0 90H100','M0 90H18C60 90 40 168 82 168H100'],
+  ['M86 0V36Q86 85 76 85H26Q16 85 16 135V180','M86 0V36Q86 85 76 85H60Q50 85 50 135V180','M86 0C86 90 84 90 84 180']
+];
+function layoutFork() {
+  const paths = routes[+compact.matches].map(d=>{
+    const path=document.createElementNS(fork.namespaceURI,'path');
+    path.setAttribute('d',d);
+    path.setAttribute('pathLength','1');
+    return path;
+  });
+  fork.replaceChildren(...paths,...paths.map(path=>{
+    const trace=path.cloneNode();
+    trace.classList.add('trace');
+    return trace;
+  }));
+}
+layoutFork();
+compact.addEventListener('change',layoutFork);
+const symbols = [
+  ['M4 5h16v15H4zM8 12l3 3 5-6','M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20h4'],
+  ['M8 21V4h6a5 5 0 0 1 0 10H5M5 17h10','M3 3h9l10 10-9 9L3 12zM8 7v2'],
+  ['M3 5h18v16H3zM3 10h18M8 3v4M16 3v4','M12 3 2 21h20zM12 9v5M12 17v1']
+];
+let scenario=0, elapsed=0, last=0, frame=0, stage=-1, inView=false, paused=false;
+const duration=6100;
+let pending=null, fade=1;
+function setFade(value) {
+  fade=value;
+  pipeline.style.setProperty('--fade',value*value*(3-2*value));
+}
+const clamp=n=>Math.max(0,Math.min(1,n));
+function selectScene(index) {
+  scenario=index;
+  stage=-1;
+  choices.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+  symbols[index].forEach((d,i)=>{
+    steps[i+3].querySelector('path').setAttribute('d',d);
+    steps[i+3].querySelector('span').textContent=scenarios[index][i];
+  });
+  logList.replaceChildren();
+}
+function paint(t) {
+  const next=t<1100?0:t<2200?1:t<3500?2:3;
+  if(next!==stage) {
+    stage=next;
+    steps.forEach((step,i)=>step.classList.toggle('active',stage===3?i>=3:i===stage));
+    while(logList.children.length < [1,1,2,3][stage]) {
+      const line=document.createElement('li');
+      line.textContent=scenarios[scenario][2+logList.children.length];
+      logList.append(line);
+    }
+  }
+  rails.forEach((rail,i)=>{
+    const progress=clamp((t-1100*i-150)/950);
+    rail.style.setProperty('--position',progress*100+'%');
+    rail.style.setProperty('--dot',Math.min(1,progress*12,(1-progress)*12));
+  });
+  fork.style.setProperty('--remaining',1-clamp((t-2350)/1150));
+}
+function tick(now) {
+  const delta=last?Math.min(64,now-last):0;
+  if(pending!==null) {
+    setFade(Math.max(0,fade-delta/360));
+    if(!fade) {
+      selectScene(pending);
+      pending=null;
+      elapsed=0;
+      if(paused) elapsed=3500;
+      paint(elapsed);
+    }
+  } else if(fade<1) setFade(Math.min(1,fade+delta/420));
+  else if(!paused) elapsed+=delta;
+  last=now;
+  if(elapsed>=duration) {
+    pending=(scenario+1)%choices.length;
+  }
+  if(!paused) paint(elapsed);
+  if(!paused || pending!==null || fade<1) frame=requestAnimationFrame(tick);
+}
+function syncPipeline() {
+  cancelAnimationFrame(frame);
+  last=0;
+  pauseButton.hidden=reduced.matches;
+  pauseButton.textContent=paused?(ru?'Продолжить':'Resume'):(ru?'Пауза':'Pause');
+  const running=inView && !document.hidden && !paused && !reduced.matches;
+  pipeline.classList.toggle('running',running);
+  if(reduced.matches) {
+    if(pending!==null) selectScene(pending);
+    pending=null;
+    setFade(1);
+    elapsed=3500;
+  }
+  paint(elapsed);
+  if(running || (inView && !document.hidden && (pending!==null || fade<1))) frame=requestAnimationFrame(tick);
+}
+function restart(index) {
+  pending=index;
+  syncPipeline();
+}
+pauseButton.onclick=()=>{paused=!paused;syncPipeline()};
+choices.forEach((button,i)=>button.onclick=()=>restart(i));
+pipeline.querySelector('.rerun').onclick=()=>restart(scenario);
+document.addEventListener('visibilitychange',syncPipeline);
+reduced.addEventListener('change',syncPipeline);
+selectScene(0);
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting;
+  syncPipeline();
+}).observe(pipeline);
