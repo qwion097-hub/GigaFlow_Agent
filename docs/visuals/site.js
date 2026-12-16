@@ -107,16 +107,23 @@ function appendBubble(node, animate) {
   if (!animate) return;
   viewport.scrollTop = viewport.scrollHeight;
   const offset = before - anchor.getBoundingClientRect().bottom;
-  const duration = node === thinking ? 310 : Math.min(1050, 550 + Math.abs(offset)*1.8);
+  const duration = 480;
+  const easing = 'cubic-bezier(.22,.61,.36,1)';
   feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
-    {duration, easing:'cubic-bezier(.4,0,.3,1)'});
-  node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
+    {duration, easing});
+  node.animate([{opacity:0},{opacity:1}], {duration,easing});
 }
 const thinking = document.createElement('div');
 thinking.className = 'v7-thinking';
 thinking.setAttribute('role','status');
 const statusLabel = device.querySelector('.v7-sub');
 const idleLabel = statusLabel.textContent;
+function showStatus(label) {
+  const dots = document.createElement('span');
+  dots.textContent = '…';
+  thinking.replaceChildren(label,dots);
+  dots.animate([{opacity:.35},{opacity:1},{opacity:.35}], {duration:600, easing:'ease-in-out'});
+}
 function setTyping(active) {
   if (!active) thinking.remove();
   statusLabel.textContent = active ? (ru ? 'печатает…' : 'typing…') : idleLabel;
@@ -127,21 +134,14 @@ function schedule(delay) {
   if (visible && panel.hidden && !reduced.matches && next < originals.length) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
-        thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
+        showStatus(ru ? 'Думаю' : 'Thinking');
         appendBubble(thinking, true);
         timer = setTimeout(() => {
           setTyping(true);
-          thinking.textContent = ru ? 'Печатает' : 'Typing';
-          for (let i = 0; i < 3; i++) {
-            const dot = document.createElement('span');
-            dot.textContent = '.';
-            dot.animate([{opacity:.35}, {opacity:1}, {opacity:.35}],
-              {duration:600, delay:100*i, iterations:1});
-            thinking.append(dot);
-          }
+          showStatus(ru ? 'Печатает' : 'Typing');
           timer = setTimeout(() => addMessage(true), 630);
-        }, 540);
-      }, 790);
+        }, 630);
+      }, 650);
       return;
     }
     timer = setTimeout(() => addMessage(true), delay);
@@ -183,6 +183,7 @@ function addMessage(animate) {
 function resetChat() {
   clearTimeout(timer);
   feed.getAnimations().forEach(animation => animation.cancel());
+  setTyping(false);
   feed.replaceChildren(dateLabel);
   next = 0;
   if (reduced.matches) {
@@ -228,10 +229,49 @@ matchMedia('(max-width: 1080px)').addEventListener('change', closeMenu);
 const header = document.querySelector('header.nav');
 const links = header.querySelector('.links');
 function updateGlass() {
-  header.classList.toggle('floating', window.scrollY > 36);
+  const t=Math.max(0,Math.min(1,window.scrollY/120));
+  header.style.setProperty('--glass-progress',t*t*(3-2*t));
 }
 window.addEventListener('scroll', updateGlass, {passive:true});
 updateGlass();
+// Smooth discrete mouse-wheel steps only. Keep touch, zoom, trackpad and nested scrolling native.
+let wheelFrame=0, destination=0, lastTick=0;
+function stopWheel() {
+  cancelAnimationFrame(wheelFrame);
+  wheelFrame=0;
+}
+function glide(now) {
+  const dt=lastTick ? Math.min(64,Math.max(1,now-lastTick)) : 16;
+  lastTick=now;
+  const remaining=destination-window.scrollY;
+  const step=remaining*(1-Math.exp(-dt/85));
+  const done=Math.abs(remaining)<1;
+  const previous=window.scrollY;
+  window.scrollTo({top:done?destination:previous+Math.sign(step)*Math.max(1,Math.abs(step)),behavior:'instant'});
+  wheelFrame=done || previous===window.scrollY ? 0 : requestAnimationFrame(glide);
+}
+window.addEventListener('wheel',event=>{
+  const {deltaX,deltaY,deltaMode}=event;
+  if(reduced.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey ||
+     event.shiftKey || event.metaKey || deltaX || !deltaY || deltaMode===2 ||
+     (!deltaMode && Math.abs(deltaY)<80) ||
+     event.target.closest('.v7-device,.links,.table-scroll,textarea,select,[contenteditable]')) {
+    stopWheel();
+    return;
+  }
+  const delta=deltaY*(deltaMode===1?16:1);
+  const start=wheelFrame && (destination-window.scrollY)*delta>0 ? destination : window.scrollY;
+  destination=Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,start+delta));
+  event.preventDefault();
+  if(!wheelFrame) {
+    lastTick=0;
+    wheelFrame=requestAnimationFrame(glide);
+  }
+},{passive:false});
+for(const type of ['pointerdown','touchstart','keydown','blur','hashchange']) {
+  window.addEventListener(type,stopWheel,{passive:true});
+}
+reduced.addEventListener('change',stopWheel);
 function highlightLink(event) {
   const link = event.target.closest('a');
   if (!link) return;
@@ -268,7 +308,7 @@ function installRefraction() {
   const map = ctx.createImageData(104,104);
   for(let i=0;i<104*104;i++) {
     const x=i%104-51.5, y=Math.floor(i/104)-51.5;
-    const strength=.29*Math.max(0,1-((x*x+y*y)/2704)**3);
+    const strength=.16*Math.max(0,1-((x*x+y*y)/2704)**3);
     map.data.set([128-x*strength*8,128-y*strength*8,0,255],i*4);
   }
   ctx.putImageData(map,0,0);
@@ -281,10 +321,30 @@ function installRefraction() {
 }
 document.body.append(lens);
 if(matchMedia('(hover:hover)').matches) installRefraction();
-function hideLens() { lens.classList.remove('visible'); }
+let lensFrame=0, lensTime=0, x=0, y=0, targetX=0, targetY=0;
+function followPointer(now) {
+  const blend=1-Math.exp(-Math.max(1,now-lensTime)/75);
+  lensTime=now;
+  x+=(targetX-x)*blend;
+  y+=(targetY-y)*blend;
+  lens.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+  lensFrame=Math.hypot(targetX-x,targetY-y)>.15 ? requestAnimationFrame(followPointer) : 0;
+}
+function hideLens() {
+  cancelAnimationFrame(lensFrame);
+  lensFrame=0;
+  lens.classList.remove('visible');
+}
+reduced.addEventListener('change',hideLens);
 window.addEventListener('pointermove', event => {
   if (event.pointerType !== 'mouse' || reduced.matches) return hideLens();
-  lens.style.transform = 'translate3d('+event.clientX+'px,'+event.clientY+'px,0) translate(-50%,-50%)';
+  targetX=event.clientX;
+  targetY=event.clientY;
+  if(!lens.classList.contains('visible')) { x=targetX; y=targetY; }
+  if(!lensFrame) {
+    lensTime=performance.now();
+    lensFrame=requestAnimationFrame(followPointer);
+  }
   lens.classList.add('visible');
 }, {passive:true});
 document.documentElement.addEventListener('pointerleave', hideLens);
@@ -293,12 +353,12 @@ window.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse') hi
 
 const pipeline = document.querySelector('.pipeline');
 const scenarios = ru ? [
-  ['Задача','Напоминание','Голосовое из Telegram','В заметках найден проект Марка','«Отправить макеты Марку» · завтра в 10:00'],
-  ['Сумма','Категория','Фото чека из Telegram','В чеке две позиции · 250 ₽ и 320 ₽','Кафе · 570 ₽ к подтверждению'],
-  ['Срок','Риски','Файл «Договор.pdf»','Оплата 10 000 ₽ до 15 января','Пеня 5% в день и автопродление']
+  ['Задача','Напоминание','Голосовое сообщение из Telegram','В заметках есть проект Марка','«Отправить макеты Марку» · завтра в 10:00'],
+  ['Сумма','Категория','Фото чека из Telegram','Кофе за 250 ₽ и сэндвич за 320 ₽','Подтверди расход в кафе на сумму 570 ₽'],
+  ['Срок','Риски','Файл «Договор.pdf»','Нужно заплатить 10 000 ₽ до 15 января','Пеня за просрочку — 5% в день. Договор продлевается автоматически.']
 ] : [
-  ['Task','Reminder','Voice note from Telegram','Found Mark’s project in notes','Send Mark the designs tomorrow at 10'],
-  ['Total','Category','Receipt photo from Telegram','Two items · ₽250 and ₽320','Café · ₽570 pending confirmation'],
+  ['Task','Reminder','Voice note from Telegram','Found Mark’s project in notes','Send Mark the designs tomorrow at 10:00'],
+  ['Total','Category','Receipt photo from Telegram','Coffee for ₽250 and a sandwich for ₽320','Café · ₽570 pending confirmation'],
   ['Deadline','Risks','Contract.pdf','Payment of ₽10,000 by January 15','5% daily penalty and automatic renewal']
 ];
 const choices = [...pipeline.querySelectorAll('.pipe-options button')];
@@ -308,14 +368,24 @@ const pauseButton = pipeline.querySelector('.play-toggle');
 const rails = [...pipeline.querySelectorAll('.pipe-map>i')];
 const fork = pipeline.querySelector('.branches');
 const compact = matchMedia('(max-width:600px)');
-const routes = [
-  ['M0 90H18C60 90 40 12 82 12H100','M0 90H100','M0 90H18C60 90 40 168 82 168H100'],
-  ['M86 0V36Q86 85 76 85H26Q16 85 16 135V180','M86 0V36Q86 85 76 85H60Q50 85 50 135V180','M86 0C86 90 84 90 84 180']
-];
+// Render in CSS pixels so the reveal and the path use the same distance.
 function layoutFork() {
-  const paths = routes[+compact.matches].map(d=>{
+  const {width:w,height:h}=fork.getBoundingClientRect();
+  if(!w || !h) return;
+  fork.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  const box=fork.getBoundingClientRect();
+  const paths=steps.slice(3).map(step=>{
+    const end=step.getBoundingClientRect();
     const path=document.createElementNS(fork.namespaceURI,'path');
-    path.setAttribute('d',d);
+    const cy=end.top-box.top+end.height/2;
+    const cx=end.left-box.left+end.width/2;
+    if(compact.matches) {
+      const start=steps[2].getBoundingClientRect();
+      const sx=start.left-box.left+start.width/2;
+      path.setAttribute('d',`M${sx} 0 C${sx} ${h*.85} ${cx} ${h*.15} ${cx} ${h}`);
+    } else {
+      path.setAttribute('d',`M0 ${h/2} H${w*.14} C${w*.55} ${h/2} ${w*.45} ${cy} ${w*.86} ${cy} H${w}`);
+    }
     path.setAttribute('pathLength','1');
     return path;
   });
@@ -325,8 +395,7 @@ function layoutFork() {
     return trace;
   }));
 }
-layoutFork();
-compact.addEventListener('change',layoutFork);
+new ResizeObserver(layoutFork).observe(fork);
 const symbols = [
   ['M4 5h16v15H4zM8 12l3 3 5-6','M4 17h16l-2-3V9a6 6 0 0 0-12 0v5zM10 20h4'],
   ['M8 21V4h6a5 5 0 0 1 0 10H5M5 17h10','M3 3h9l10 10-9 9L3 12zM8 7v2'],
@@ -366,7 +435,9 @@ function paint(t) {
     rail.style.setProperty('--position',progress*100+'%');
     rail.style.setProperty('--dot',Math.min(1,progress*12,(1-progress)*12));
   });
-  fork.style.setProperty('--remaining',1-clamp((t-2350)/1150));
+  const travel=clamp((t-2350)/1150);
+  fork.style.setProperty('--remaining',1-travel);
+  fork.classList.toggle('receiving',travel>0);
 }
 function tick(now) {
   const delta=last?Math.min(64,now-last):0;

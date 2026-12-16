@@ -183,7 +183,7 @@
 .demo-preview small { margin-top:4px }
 .v7-feed { --inset:3% }
 .v7-feed .v7-card { margin-inline:var(--inset); padding-inline:12px }
-.v7-feed .v7-thinking { margin-left:var(--inset); animation:none }
+.v7-feed .v7-thinking { margin-inline:var(--inset); padding-inline:12px; animation:none; width:8em; text-align:left; white-space:nowrap; flex:none }
 .v7-feed .with-file { width:89%; padding-block:10px 8px }
 .chat-file { display:flex; align-items:center; gap:10px; padding-bottom:9px; margin-bottom:8px; border-bottom:1px solid #ffffff29; font-weight:600 }
 .chat-file > svg { width:34px; height:42px; flex:none; margin:0; float:none }
@@ -193,7 +193,7 @@
 .v7-device :is(button,summary,label,input[type=checkbox],.v7w-tabs button) { cursor:pointer }
 .v7-device button:hover { color:#b8dcff }
 .v7-device .v7w-tabs button:hover { background:#354863 }
-.v7-thinking { min-width:102px; text-align:center }
+.v7-header .v7-peer { width:max(108px,32cqw); padding-inline:6px; text-align:center }
 .result label span {
   background:linear-gradient(currentColor,currentColor) left center / 0% 1px no-repeat;
   transition:background-size .38s ease-in-out,color .38s;
