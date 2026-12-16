@@ -81,6 +81,7 @@ const panel = device.querySelector('.demo-preview');
 const triggers = [...device.querySelectorAll('[data-preview]')];
 function showPreview(active) {
   clearTimeout(timer);
+  setTyping(false);
   panel.hidden = !active;
   triggers.forEach(button => button.setAttribute('aria-expanded', String(button === active)));
   if (active) {
@@ -101,30 +102,49 @@ function appendBubble(node, animate) {
   const anchor = thinking.isConnected ? thinking.previousElementSibling : feed.lastElementChild;
   const before = anchor.getBoundingClientRect().bottom;
   feed.getAnimations().forEach(animation => animation.cancel());
-  thinking.remove();
+  if (node !== thinking) setTyping(false);
   feed.append(node);
   if (!animate) return;
   viewport.scrollTop = viewport.scrollHeight;
   const offset = before - anchor.getBoundingClientRect().bottom;
-  const duration = node === thinking ? 370 : Math.min(900, 480 + Math.abs(offset)*1.5);
+  const duration = node === thinking ? 310 : Math.min(1050, 550 + Math.abs(offset)*1.8);
   feed.animate([{transform:'translateY('+offset+'px)'},{transform:'translateY(0)'}],
-    {duration, easing:'cubic-bezier(.32,0,.18,1)'});
-  if (node !== thinking) node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
+    {duration, easing:'cubic-bezier(.4,0,.3,1)'});
+  node.animate([{opacity:0},{opacity:1}], {duration:duration*.8,easing:'ease-out'});
 }
 const thinking = document.createElement('div');
 thinking.className = 'v7-thinking';
-thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
+thinking.setAttribute('role','status');
+const statusLabel = device.querySelector('.v7-sub');
+const idleLabel = statusLabel.textContent;
+function setTyping(active) {
+  if (!active) thinking.remove();
+  statusLabel.textContent = active ? (ru ? 'печатает…' : 'typing…') : idleLabel;
+  statusLabel.classList.toggle('typing',active);
+}
 function schedule(delay) {
   clearTimeout(timer);
   if (visible && panel.hidden && !reduced.matches && next < originals.length) {
     if (!thinking.isConnected && feed.lastElementChild?.querySelector('.sent')) {
       timer = setTimeout(() => {
+        thinking.textContent = ru ? 'Думаю…' : 'Thinking…';
         appendBubble(thinking, true);
-        schedule(delay - 800);
-      }, 800);
-    } else {
-      timer = setTimeout(() => addMessage(true), delay);
+        timer = setTimeout(() => {
+          setTyping(true);
+          thinking.textContent = ru ? 'Печатает' : 'Typing';
+          for (let i = 0; i < 3; i++) {
+            const dot = document.createElement('span');
+            dot.textContent = '.';
+            dot.animate([{opacity:.35}, {opacity:1}, {opacity:.35}],
+              {duration:600, delay:100*i, iterations:1});
+            thinking.append(dot);
+          }
+          timer = setTimeout(() => addMessage(true), 630);
+        }, 540);
+      }, 790);
+      return;
     }
+    timer = setTimeout(() => addMessage(true), delay);
   }
 }
 feed.addEventListener('click', event => {
@@ -133,11 +153,32 @@ feed.addEventListener('click', event => {
 function addMessage(animate) {
   const row = originals[next++].cloneNode(true);
   if (row.querySelector('.v7w-day')) bindCalendar(row);
+  const toggle = row.querySelector('.risk-toggle');
+  if (toggle) toggle.onclick = () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    const list = row.querySelector('#risk-list');
+    toggle.setAttribute('aria-expanded', String(open));
+    list.setAttribute('aria-hidden', String(!open));
+    const start = list.getBoundingClientRect().height;
+    const end = open ? list.firstElementChild.scrollHeight : 0;
+    list.getAnimations().forEach(a => a.cancel());
+    list.style.height = end + 'px';
+    const animation = list.animate([{height:start+'px'}, {height:end+'px'}],
+      {duration:reduced.matches ? 0 : 420, easing:'ease-in-out'});
+    function follow() {
+      if (animation.playState === 'idle') return;
+      const extra = row.getBoundingClientRect().bottom - viewport.getBoundingClientRect().bottom + 6;
+      if (extra > 0) viewport.scrollTop += Math.ceil(extra);
+      if (animation.playState !== 'finished') requestAnimationFrame(follow);
+      else if (open) list.style.height = 'auto';
+    }
+    requestAnimationFrame(follow);
+  };
   const time = row.querySelector('time');
   time.prepend(formatTime.format(new Date()));
   appendBubble(row, animate);
   if (!animate) return;
-  schedule(row.querySelector(".widget") ? 2450 : 1650);
+  schedule(2350);
 }
 function resetChat() {
   clearTimeout(timer);
@@ -155,7 +196,7 @@ function resetChat() {
 const entrance = new IntersectionObserver(([entry]) => {
   if (visible === entry.isIntersecting) return;
   visible = entry.isIntersecting;
-  if (!visible) clearTimeout(timer);
+  if (!visible) { clearTimeout(timer); setTyping(false); }
   else if (!next) resetChat();
   else schedule(1650);
 });
@@ -184,3 +225,18 @@ document.addEventListener('keydown', event => {
   }
 });
 matchMedia('(max-width: 1080px)').addEventListener('change', closeMenu);
+const header = document.querySelector('header.nav');
+const links = header.querySelector('.links');
+function updateGlass() {
+  header.classList.toggle('floating', window.scrollY > 36);
+}
+window.addEventListener('scroll', updateGlass, {passive:true});
+updateGlass();
+function highlightLink(event) {
+  const link = event.target.closest('a');
+  if (!link) return;
+  links.style.setProperty('--lens-width', (link.offsetWidth + 20)+'px');
+  links.style.setProperty('--lens-x', (link.offsetLeft - 10)+'px');
+}
+links.addEventListener('pointerover', highlightLink);
+links.addEventListener('focusin', highlightLink);
