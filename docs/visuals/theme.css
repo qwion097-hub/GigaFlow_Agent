@@ -78,7 +78,7 @@ html[data-theme=light] body { background:var(--bg); color:var(--text) }
 .pipe-log li { color:var(--muted); padding:4px 0; line-height:20px }
 .pipe-log li::before { content:"✓"; color:var(--signal); margin-right:12px }
 .pipe-log button { padding-right:0 }
-.pipe-link { display:inline-flex; align-items:center; gap:5px; margin-top:18px; font:500 14px/1.45 Geologica,system-ui,sans-serif; color:var(--muted) }
+.pipe-link { display:inline-flex; align-items:center; gap:4px; margin-top:12px; font:500 14px/1.45 Geologica,system-ui,sans-serif; color:var(--muted) }
 .pipe-link:hover { color:var(--text) }
 .pipe-link svg { width:15px; height:15px; flex:none; stroke:currentColor; fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
 .pipeline .play-toggle { margin-left:auto }

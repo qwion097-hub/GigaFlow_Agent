@@ -79,18 +79,34 @@ function bindCalendar(root) {
 let next = 0, timer, visible = false;
 const panel = device.querySelector('.demo-preview');
 const triggers = [...device.querySelectorAll('[data-preview]')];
-const draft = device.querySelector('.v7-field input');
+const draft = device.querySelector('.v7-field textarea');
 const hint = draft.placeholder;
 const ghost = document.createElement('span');
 ghost.className = 'draft-preview';
 ghost.setAttribute('aria-hidden','true');
+ghost.hidden=true;
 draft.after(ghost);
+function fitDraft(){
+  const atBottom=viewport.scrollHeight-viewport.clientHeight-viewport.scrollTop<3;
+  const field=draft.parentElement;
+  field.classList.toggle('is-preview',!ghost.hidden);
+  const source=ghost.hidden?draft:ghost;
+  const line=parseFloat(getComputedStyle(source).lineHeight);
+  if(ghost.hidden) draft.style.height='0px';
+  const lines=Math.max(1,Math.min(4,Math.round(source.scrollHeight/line)));
+  draft.style.height=lines*line+'px';
+  device.style.setProperty('--extra',(lines-1)*line+'px');
+  if(atBottom) viewport.scrollTop=viewport.scrollHeight;
+}
+draft.addEventListener('input',fitDraft);
+new ResizeObserver(fitDraft).observe(device);
 let draftTimer;
 function stopDraft() {
   clearTimeout(draftTimer);
   ghost.hidden = true;
   ghost.textContent = '';
   draft.placeholder = hint;
+  fitDraft();
 }
 function previewDraft(delay) {
   const card=originals[next]?.querySelector('.sent:not(.with-file)');
@@ -102,13 +118,15 @@ function previewDraft(delay) {
     draft.placeholder = '';
     ghost.hidden = false;
     ghost.textContent = text.slice(0,++n);
-    ghost.scrollLeft = ghost.scrollWidth;
-    ghost.classList.toggle('has-prefix',ghost.scrollLeft > 0);
+    fitDraft();
     if(n<text.length) draftTimer=setTimeout(type,interval);
   }
   draftTimer=setTimeout(type,delay*.23);
 }
-draft.parentElement.onclick=()=>draft.focus();
+draft.parentElement.onclick=()=>{
+  if(!ghost.hidden) stopDraft();
+  draft.focus();
+};
 draft.addEventListener('focus',()=>{
   clearTimeout(timer);
   stopDraft();
