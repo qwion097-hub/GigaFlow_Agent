@@ -86,6 +86,21 @@ ghost.className = 'draft-preview';
 ghost.setAttribute('aria-hidden','true');
 ghost.hidden=true;
 draft.after(ghost);
+let draftFrame=0, draftHeight=0, draftTarget=0;
+function resizeComposer(target,follow){
+  if(target===draftTarget && !reduced.matches) return;
+  cancelAnimationFrame(draftFrame);
+  draftTarget=target;
+  const from=draftHeight, started=performance.now();
+  function draw(now){
+    const t=reduced.matches?1:Math.max(0,Math.min(1,(now-started)/250));
+    draftHeight=from+(target-from)*t*t*(3-2*t);
+    device.style.setProperty('--extra',draftHeight+'px');
+    if(follow) viewport.scrollTop=viewport.scrollHeight;
+    if(t<1) draftFrame=requestAnimationFrame(draw);
+  }
+  draw(started);
+}
 function fitDraft(){
   const atBottom=viewport.scrollHeight-viewport.clientHeight-viewport.scrollTop<3;
   const field=draft.parentElement;
@@ -95,8 +110,7 @@ function fitDraft(){
   if(ghost.hidden) draft.style.height='0px';
   const lines=Math.max(1,Math.min(4,Math.round(source.scrollHeight/line)));
   draft.style.height=lines*line+'px';
-  device.style.setProperty('--extra',(lines-1)*line+'px');
-  if(atBottom) viewport.scrollTop=viewport.scrollHeight;
+  resizeComposer((lines-1)*line,atBottom);
 }
 draft.addEventListener('input',fitDraft);
 new ResizeObserver(fitDraft).observe(device);

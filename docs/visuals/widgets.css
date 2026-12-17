@@ -189,6 +189,7 @@
 .draft-preview { pointer-events:none; overflow:hidden }
 .v7-field.is-preview textarea { position:absolute; width:1px; opacity:0 }
 .v7-composer > .v7-field {
+  overflow:hidden; align-items:flex-start; padding-top:calc(20 * var(--vp) - .65em);
   top:calc(789 * var(--vp) - var(--extra,0px));
   height:calc(40 * var(--vp) + var(--extra,0px));
 }
@@ -238,3 +239,6 @@
 @media(prefers-reduced-motion:reduce){
   .result label span,.risk-toggle::before { transition:none }
 }
+
+.v7-composer > .v7-field svg { position:absolute; right:calc(10*var(--vp)); bottom:calc(9.5*var(--vp)) }
+.v7-composer > .v7-field { padding-right:calc(31*var(--vp) + 7px) }
