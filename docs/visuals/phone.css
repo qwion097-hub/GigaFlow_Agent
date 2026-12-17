@@ -67,6 +67,10 @@
 
 .brand-name {
   font-weight: 750;
+  display:inline-block;
+  line-height:1.26;
+  padding:.04em .09em .08em;
+  margin:-.04em -.09em -.08em;
   color: #55d8ef;
 }
 @supports (background-clip: text) {

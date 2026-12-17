@@ -79,12 +79,48 @@ function bindCalendar(root) {
 let next = 0, timer, visible = false;
 const panel = device.querySelector('.demo-preview');
 const triggers = [...device.querySelectorAll('[data-preview]')];
-const draft = device.querySelector('.v7-field input');
+const draft = device.querySelector('.v7-field textarea');
 const hint = draft.placeholder;
+const ghost = document.createElement('span');
+ghost.className = 'draft-preview';
+ghost.setAttribute('aria-hidden','true');
+ghost.hidden=true;
+draft.after(ghost);
+let draftFrame=0, draftHeight=0, draftTarget=0;
+function resizeComposer(target,follow){
+  if(target===draftTarget && !reduced.matches) return;
+  cancelAnimationFrame(draftFrame);
+  draftTarget=target;
+  const from=draftHeight, started=performance.now();
+  function draw(now){
+    const t=reduced.matches?1:Math.max(0,Math.min(1,(now-started)/250));
+    draftHeight=from+(target-from)*t*t*(3-2*t);
+    device.style.setProperty('--extra',draftHeight+'px');
+    if(follow) viewport.scrollTop=viewport.scrollHeight;
+    if(t<1) draftFrame=requestAnimationFrame(draw);
+  }
+  draw(started);
+}
+function fitDraft(){
+  const atBottom=viewport.scrollHeight-viewport.clientHeight-viewport.scrollTop<3;
+  const field=draft.parentElement;
+  field.classList.toggle('is-preview',!ghost.hidden);
+  const source=ghost.hidden?draft:ghost;
+  const line=parseFloat(getComputedStyle(source).lineHeight);
+  if(ghost.hidden) draft.style.height='0px';
+  const lines=Math.max(1,Math.min(4,Math.round(source.scrollHeight/line)));
+  draft.style.height=lines*line+'px';
+  resizeComposer((lines-1)*line,atBottom);
+}
+draft.addEventListener('input',fitDraft);
+new ResizeObserver(fitDraft).observe(device);
 let draftTimer;
 function stopDraft() {
   clearTimeout(draftTimer);
+  ghost.hidden = true;
+  ghost.textContent = '';
   draft.placeholder = hint;
+  fitDraft();
 }
 function previewDraft(delay) {
   const card=originals[next]?.querySelector('.sent:not(.with-file)');
@@ -93,12 +129,18 @@ function previewDraft(delay) {
   const interval=Math.min(50,delay*.65/text.length);
   let n=0;
   function type() {
-    draft.placeholder=text.slice(0,++n);
+    draft.placeholder = '';
+    ghost.hidden = false;
+    ghost.textContent = text.slice(0,++n);
+    fitDraft();
     if(n<text.length) draftTimer=setTimeout(type,interval);
   }
   draftTimer=setTimeout(type,delay*.23);
 }
-draft.parentElement.onclick=()=>draft.focus();
+draft.parentElement.onclick=()=>{
+  if(!ghost.hidden) stopDraft();
+  draft.focus();
+};
 draft.addEventListener('focus',()=>{
   clearTimeout(timer);
   stopDraft();
@@ -106,7 +148,10 @@ draft.addEventListener('focus',()=>{
   if(!panel.hidden) showPreview(null);
 });
 draft.addEventListener('blur',()=>schedule(1800));
+let savedScroll = 0;
+const panelHome = panel.parentNode;
 function showPreview(active) {
+  if (active && panel.hidden) savedScroll = viewport.scrollTop;
   stopDraft();
   clearTimeout(timer);
   setTyping(false);
@@ -114,7 +159,17 @@ function showPreview(active) {
   triggers.forEach(button => button.setAttribute('aria-expanded', String(button === active)));
   if (active) {
     panel.querySelectorAll('section').forEach(section => section.hidden = section.id !== active.dataset.preview);
-  } else schedule(1800);
+    feed.append(panel);
+    viewport.scrollTop = viewport.scrollHeight;
+    if (!reduced.matches) panel.animate(
+      [{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
+      {duration:280,easing:'ease-out'}
+    );
+  } else {
+    panelHome.append(panel);
+    viewport.scrollTop = savedScroll;
+    schedule(1800);
+  }
 }
 triggers.forEach(button => button.onclick = () => showPreview(button.getAttribute('aria-expanded') === 'true' ? null : button));
 panel.addEventListener('click',event=>{
@@ -214,6 +269,7 @@ function addMessage(animate) {
   schedule(2350);
 }
 function resetChat() {
+  if (!panel.hidden) showPreview(null);
   stopDraft();
   clearTimeout(timer);
   feed.getAnimations().forEach(animation => animation.cancel());
@@ -232,7 +288,7 @@ const entrance = new IntersectionObserver(([entry]) => {
   if (visible === entry.isIntersecting) return;
   visible = entry.isIntersecting;
   if (!visible) { stopDraft(); clearTimeout(timer); setTyping(false); }
-  else if (!next) resetChat();
+  else if (!next && panel.hidden) resetChat();
   else schedule(1650);
 });
 entrance.observe(device);
@@ -329,61 +385,6 @@ themeSwitch.onclick = () => {
   updateThemeButton();
 };
 updateThemeButton();
-
-const lens = document.createElement('div');
-lens.className = 'glass-lens';
-lens.setAttribute('aria-hidden','true');
-// Map each pixel to a point closer to the centre, tapering to zero at the rim.
-function installRefraction() {
-  if (!CSS.supports('backdrop-filter','url(#glass-optics)')) return;
-  const canvas = document.createElement('canvas');
-  canvas.width = canvas.height = 104;
-  const ctx = canvas.getContext('2d');
-  const map = ctx.createImageData(104,104);
-  for(let i=0;i<104*104;i++) {
-    const x=i%104-51.5, y=Math.floor(i/104)-51.5;
-    const strength=.16*Math.max(0,1-((x*x+y*y)/2704)**3);
-    map.data.set([128-x*strength*8,128-y*strength*8,0,255],i*4);
-  }
-  ctx.putImageData(map,0,0);
-  lens.innerHTML = `<svg width="0" height="0"><defs>
-    <filter id="glass-optics" filterUnits="userSpaceOnUse" x="0" y="0" width="104" height="104" color-interpolation-filters="sRGB">
-      <feImage href="${canvas.toDataURL()}" x="0" y="0" width="104" height="104" preserveAspectRatio="none" result="map"/>
-      <feDisplacementMap in="SourceGraphic" in2="map" scale="32" xChannelSelector="R" yChannelSelector="G"/>
-    </filter></defs></svg>`;
-  lens.style.backdropFilter='url(#glass-optics) saturate(1.2)';
-}
-document.body.append(lens);
-if(matchMedia('(hover:hover)').matches) installRefraction();
-let lensFrame=0, lensTime=0, x=0, y=0, targetX=0, targetY=0;
-function followPointer(now) {
-  const blend=1-Math.exp(-Math.max(1,now-lensTime)/75);
-  lensTime=now;
-  x+=(targetX-x)*blend;
-  y+=(targetY-y)*blend;
-  lens.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
-  lensFrame=Math.hypot(targetX-x,targetY-y)>.15 ? requestAnimationFrame(followPointer) : 0;
-}
-function hideLens() {
-  cancelAnimationFrame(lensFrame);
-  lensFrame=0;
-  lens.classList.remove('visible');
-}
-reduced.addEventListener('change',hideLens);
-window.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse' || reduced.matches) return hideLens();
-  targetX=event.clientX;
-  targetY=event.clientY;
-  if(!lens.classList.contains('visible')) { x=targetX; y=targetY; }
-  if(!lensFrame) {
-    lensTime=performance.now();
-    lensFrame=requestAnimationFrame(followPointer);
-  }
-  lens.classList.add('visible');
-}, {passive:true});
-document.documentElement.addEventListener('pointerleave', hideLens);
-window.addEventListener('blur',hideLens);
-window.addEventListener('pointerdown',event=>{if(event.pointerType!=='mouse') hideLens()});
 
 const pipeline = document.querySelector('.pipeline');
 const scenarios = ru ? [
@@ -539,8 +540,8 @@ document.querySelectorAll('#features details').forEach(details=>{
     details.open=true;
     const height=content.offsetHeight;
     motion=content.animate([
-      {height:'0px',marginTop:'0px',opacity:0},
-      {height:height+'px',marginTop:getComputedStyle(content).marginTop,opacity:1}
+      {height:'0px',marginTop:'0px',opacity:0,transform:'translateY(-5px)'},
+      {height:height+'px',marginTop:getComputedStyle(content).marginTop,opacity:1,transform:'translateY(0)'}
     ],{duration:480,easing:'cubic-bezier(.4,0,.6,1)',direction:opening?'normal':'reverse'});
     const current=motion;
     motion.onfinish=()=>{
